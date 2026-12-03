@@ -59,13 +59,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = LocaleController.l10nOf(context);
+    final textScale = MediaQuery.textScalerOf(context).scale(1.0);
     final contacts = _contactsService.contacts;
     final selectedCount = _contactsService.selectedContacts.length;
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
       appBar: AppBar(
-        title: Text(l10n.profileTitle),
+        toolbarHeight: textScale > 1.1 ? 64 : null,
+        title: Text(
+          l10n.profileTitle,
+          maxLines: 2,
+          textAlign: TextAlign.center,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(height: 1.18),
+        ),
         actions: [
           IconButton(
             key: const ValueKey('profile_settings_icon_btn'),

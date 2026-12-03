@@ -125,33 +125,18 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const ValueKey('home_ai_assistant_fab'),
-        heroTag: 'home_ai_assistant_fab',
-        tooltip: l10n.homeAiFabTooltip,
-        backgroundColor: AppTheme.primaryNavy,
-        foregroundColor: Colors.white,
-        elevation: 4,
-        onPressed: _openAiAssistant,
-        icon: const Icon(
-          Icons.auto_awesome_rounded,
-          color: AppTheme.accentTeal,
-          size: 20,
-        ),
-        label: Text(
-          l10n.homeAiFabLabel,
-          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
-        ),
-      ),
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 92),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 540),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
+        child: Column(
+          children: [
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 540),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
                   // 1. Greeting & Live Backend Status Pill
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -345,36 +330,69 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         const SizedBox(height: 14),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: SafeMetricTile(
-                                icon: Icons.lightbulb_outline_rounded,
-                                label: l10n.homeMetricLightingLabel,
-                                value: l10n.homeMetricLightingValue,
-                                centered: true,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: SafeMetricTile(
-                                icon: Icons.local_police_outlined,
-                                label: l10n.homeMetricHelpLabel,
-                                value: l10n.homeMetricHelpValue,
-                                centered: true,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: SafeMetricTile(
-                                icon: Icons.report_problem_outlined,
-                                label: l10n.homeMetricReportsLabel,
-                                value: l10n.homeMetricReportsValue,
-                                accentColor: AppTheme.warningAmber,
-                                centered: true,
-                              ),
-                            ),
-                          ],
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final lightingTile = SafeMetricTile(
+                              icon: Icons.lightbulb_outline_rounded,
+                              label: l10n.homeMetricLightingLabel,
+                              value: l10n.homeMetricLightingValue,
+                              centered: true,
+                            );
+                            final helpTile = SafeMetricTile(
+                              icon: Icons.local_police_outlined,
+                              label: l10n.homeMetricHelpLabel,
+                              value: l10n.homeMetricHelpValue,
+                              centered: true,
+                            );
+
+                            if (constraints.maxWidth >= 440) {
+                              return IntrinsicHeight(
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    Expanded(child: lightingTile),
+                                    const SizedBox(width: 8),
+                                    Expanded(child: helpTile),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: SafeMetricTile(
+                                        icon: Icons.report_problem_outlined,
+                                        label: l10n.homeMetricReportsLabel,
+                                        value: l10n.homeMetricReportsValue,
+                                        accentColor: AppTheme.warningAmber,
+                                        centered: true,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }
+
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                IntrinsicHeight(
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Expanded(child: lightingTile),
+                                      const SizedBox(width: 8),
+                                      Expanded(child: helpTile),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                SafeMetricTile(
+                                  icon: Icons.report_problem_outlined,
+                                  label: l10n.homeMetricReportsLabel,
+                                  value: l10n.homeMetricReportsValue,
+                                  accentColor: AppTheme.warningAmber,
+                                  centered: false,
+                                ),
+                              ],
+                            );
+                          },
                         ),
                       ],
                     ),
@@ -539,6 +557,51 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
+        ),
+            ),
+            // Dedicated non-overlapping Safety AI action dock
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 10),
+              decoration: BoxDecoration(
+                color: AppTheme.backgroundLight,
+                border: Border(
+                  top: BorderSide(
+                    color: AppTheme.borderHairline.withValues(alpha: 0.7),
+                  ),
+                ),
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 540),
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: FloatingActionButton.extended(
+                      key: const ValueKey('home_ai_assistant_fab'),
+                      heroTag: 'home_ai_assistant_fab',
+                      tooltip: l10n.homeAiFabTooltip,
+                      backgroundColor: AppTheme.primaryNavy,
+                      foregroundColor: Colors.white,
+                      elevation: 3,
+                      onPressed: _openAiAssistant,
+                      icon: const Icon(
+                        Icons.auto_awesome_rounded,
+                        color: AppTheme.accentTeal,
+                        size: 20,
+                      ),
+                      label: Text(
+                        l10n.homeAiFabLabel,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13.5,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
