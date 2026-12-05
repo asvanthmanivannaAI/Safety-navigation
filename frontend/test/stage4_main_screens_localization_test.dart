@@ -434,7 +434,7 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          expect(find.text(l10n.homeGreeting), findsOneWidget);
+          expect(find.text('Hello, Guest 👋'), findsOneWidget);
           expect(find.text(l10n.homeApiConnected), findsOneWidget);
           expect(find.text(l10n.homeAiFabLabel), findsOneWidget);
           expect(find.text(l10n.homeGuideCardTitle), findsOneWidget);

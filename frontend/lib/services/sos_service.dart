@@ -234,7 +234,7 @@ class SosService {
   /// language followed by concise English while preserving coordinates, Maps link,
   /// custom note, and manual-Send disclosure.
   static String buildSosMessage({
-    String userName = 'Ananya Sharma',
+    String userName = 'SafeRoute User',
     LatLng? location,
     required bool includeLocation,
     String? customNote,

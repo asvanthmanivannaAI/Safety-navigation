@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../services/ai_assistant_service.dart';
 import '../services/api_service.dart';
+import '../services/auth_service.dart';
 import '../services/language_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/safe_common_widgets.dart';
@@ -145,14 +146,26 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              l10n.homeGreeting,
-                              style: const TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w800,
-                                color: AppTheme.primaryNavy,
-                                letterSpacing: -0.3,
-                              ),
+                            ListenableBuilder(
+                              listenable: AuthService.instance,
+                              builder: (context, _) {
+                                final auth = AuthService.instance;
+                                final firstName =
+                                    auth.currentSession?.firstName ?? '';
+                                final greeting = (auth.isAuthenticated &&
+                                        firstName.isNotEmpty)
+                                    ? 'Hello, $firstName 👋'
+                                    : 'Hello, Guest 👋';
+                                return Text(
+                                  greeting,
+                                  style: const TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppTheme.primaryNavy,
+                                    letterSpacing: -0.3,
+                                  ),
+                                );
+                              },
                             ),
                             const SizedBox(height: 4),
                             Text(

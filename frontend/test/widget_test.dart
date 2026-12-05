@@ -586,7 +586,7 @@ void main() {
     await tester.tap(find.widgetWithText(NavigationDestination, 'Home'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Hello, Ananya 👋'), findsOneWidget);
+    expect(find.text('Hello, Guest 👋'), findsOneWidget);
   });
 
   testWidgets('Multi-route selection updates displayed factor breakdown and overall safety score', (WidgetTester tester) async {

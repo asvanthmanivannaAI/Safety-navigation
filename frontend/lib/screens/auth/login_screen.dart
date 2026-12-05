@@ -1,7 +1,11 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
+import '../../services/api_service.dart';
 import '../../services/auth_service.dart';
+import '../../services/emergency_contacts_service.dart';
 import '../../services/language_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common/safe_common_widgets.dart';
@@ -9,7 +13,14 @@ import '../main_navigation.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  final http.Client? httpClient;
+  final Future<Map<String, dynamic>> Function()? healthChecker;
+
+  const LoginScreen({
+    super.key,
+    this.httpClient,
+    this.healthChecker,
+  });
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -17,10 +28,29 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController(text: 'ananya@example.com');
-  final _passwordController = TextEditingController(text: 'password123');
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
   bool _obscurePassword = true;
   bool _isLoading = false;
+  bool? _isBackendOnline;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkBackend();
+  }
+
+  Future<void> _checkBackend() async {
+    final checker = widget.healthChecker ?? ApiService.checkHealth;
+    try {
+      final res = await checker();
+      if (!mounted) return;
+      setState(() => _isBackendOnline = res['success'] == true);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isBackendOnline = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -35,18 +65,40 @@ class _LoginScreenState extends State<LoginScreen> {
     final result = await AuthService.instance.login(
       email: _emailController.text,
       password: _passwordController.text,
+      client: widget.httpClient,
+      allowOfflineDemoFallback: false,
     );
     if (!mounted) return;
     setState(() => _isLoading = false);
     if (!result.success) {
+      setState(() {
+        if ((result.errorMessage ?? '').toLowerCase().contains('unreachable')) {
+          _isBackendOnline = false;
+        }
+      });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(result.errorMessage ?? 'Sign-in failed.'),
+          content: Text(
+            result.errorMessage ??
+                'Sign-in failed. A live backend connection is required.',
+          ),
           backgroundColor: AppTheme.alertRed,
         ),
       );
       return;
     }
+    Navigator.pushReplacement(
+      context,
+      safeFadeSlideRoute(const MainNavigation()),
+    );
+  }
+
+  void _continueAsGuest() {
+    EmergencyContactsService.instance.setAuthContext(
+      userId: null,
+      isOfflineDemo: false,
+      syncFromBackend: false,
+    );
     Navigator.pushReplacement(
       context,
       safeFadeSlideRoute(const MainNavigation()),
@@ -77,9 +129,19 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         Flexible(
                           child: SafeStatusPill(
-                            label: l10n.loginDemoBadge,
-                            tone: SafeStatusTone.blue,
-                            icon: Icons.info_outline_rounded,
+                            label: _isBackendOnline == null
+                                ? l10n.homeApiChecking
+                                : (_isBackendOnline == true
+                                    ? l10n.homeApiConnected
+                                    : l10n.homeApiOffline),
+                            tone: _isBackendOnline == null
+                                ? SafeStatusTone.blue
+                                : (_isBackendOnline == true
+                                    ? SafeStatusTone.teal
+                                    : SafeStatusTone.amber),
+                            icon: _isBackendOnline == false
+                                ? Icons.cloud_off_rounded
+                                : Icons.verified_user_outlined,
                             maxLines: 2,
                           ),
                         ),
@@ -101,12 +163,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 18),
 
-                    SafeNoticeBanner(
-                      title: l10n.loginDemoNoticeTitle,
-                      message: l10n.loginDemoNoticeMessage,
-                      tone: SafeNoticeTone.info,
-                    ),
-                    const SizedBox(height: 20),
+                    if (_isBackendOnline == false) ...[
+                      const SafeNoticeBanner(
+                        key: ValueKey('login_offline_banner'),
+                        title: 'Backend Connection Required',
+                        message:
+                            'Signing in requires a live connection to the SafeRoute server. Check your connection or continue in Guest Mode below.',
+                        tone: SafeNoticeTone.warning,
+                      ),
+                      const SizedBox(height: 18),
+                    ],
 
                     SafeSurfaceCard(
                       padding: const EdgeInsets.all(20),
@@ -241,6 +307,20 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      key: const ValueKey('login_guest_btn'),
+                      onPressed: _continueAsGuest,
+                      child: Text(
+                        l10n.welcomeExploreGuest,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: AppTheme.accentTealDark,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                   ],
                 ),

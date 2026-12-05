@@ -1,7 +1,11 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
+import '../../services/api_service.dart';
 import '../../services/auth_service.dart';
+import '../../services/emergency_contacts_service.dart';
 import '../../services/language_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common/safe_common_widgets.dart';
@@ -9,7 +13,14 @@ import '../main_navigation.dart';
 import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key});
+  final http.Client? httpClient;
+  final Future<Map<String, dynamic>> Function()? healthChecker;
+
+  const RegisterScreen({
+    super.key,
+    this.httpClient,
+    this.healthChecker,
+  });
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -24,6 +35,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _obscurePassword = true;
   bool _agreedToTerms = true;
   bool _isLoading = false;
+  bool? _isBackendOnline;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkBackend();
+  }
+
+  Future<void> _checkBackend() async {
+    final checker = widget.healthChecker ?? ApiService.checkHealth;
+    try {
+      final res = await checker();
+      if (!mounted) return;
+      setState(() => _isBackendOnline = res['success'] == true);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isBackendOnline = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -53,18 +83,40 @@ class _RegisterScreenState extends State<RegisterScreen> {
       phone: _phoneController.text,
       password: _passwordController.text,
       preferredLanguage: LocaleController.instance.currentLanguage.code,
+      client: widget.httpClient,
+      allowOfflineDemoFallback: false,
     );
     if (!mounted) return;
     setState(() => _isLoading = false);
     if (!result.success) {
+      setState(() {
+        if ((result.errorMessage ?? '').toLowerCase().contains('unreachable')) {
+          _isBackendOnline = false;
+        }
+      });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(result.errorMessage ?? 'Registration failed.'),
+          content: Text(
+            result.errorMessage ??
+                'Registration failed. A live backend connection is required.',
+          ),
           backgroundColor: AppTheme.alertRed,
         ),
       );
       return;
     }
+    Navigator.pushReplacement(
+      context,
+      safeFadeSlideRoute(const MainNavigation()),
+    );
+  }
+
+  void _continueAsGuest() {
+    EmergencyContactsService.instance.setAuthContext(
+      userId: null,
+      isOfflineDemo: false,
+      syncFromBackend: false,
+    );
     Navigator.pushReplacement(
       context,
       safeFadeSlideRoute(const MainNavigation()),
@@ -95,9 +147,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       children: [
                         Flexible(
                           child: SafeStatusPill(
-                            label: l10n.registerDemoBadge,
-                            tone: SafeStatusTone.blue,
-                            icon: Icons.info_outline_rounded,
+                            label: _isBackendOnline == null
+                                ? l10n.homeApiChecking
+                                : (_isBackendOnline == true
+                                    ? l10n.homeApiConnected
+                                    : l10n.homeApiOffline),
+                            tone: _isBackendOnline == null
+                                ? SafeStatusTone.blue
+                                : (_isBackendOnline == true
+                                    ? SafeStatusTone.teal
+                                    : SafeStatusTone.amber),
+                            icon: _isBackendOnline == false
+                                ? Icons.cloud_off_rounded
+                                : Icons.verified_user_outlined,
                             maxLines: 2,
                           ),
                         ),
@@ -119,12 +181,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     const SizedBox(height: 16),
 
-                    SafeNoticeBanner(
-                      title: l10n.registerDemoNoticeTitle,
-                      message: l10n.registerDemoNoticeMessage,
-                      tone: SafeNoticeTone.info,
-                    ),
-                    const SizedBox(height: 18),
+                    if (_isBackendOnline == false) ...[
+                      const SafeNoticeBanner(
+                        key: ValueKey('register_offline_banner'),
+                        title: 'Backend Connection Required',
+                        message:
+                            'Creating an account requires a live connection to the SafeRoute server. Check your connection or continue in Guest Mode below.',
+                        tone: SafeNoticeTone.warning,
+                      ),
+                      const SizedBox(height: 18),
+                    ],
 
                     SafeSurfaceCard(
                       padding: const EdgeInsets.all(20),
@@ -287,6 +353,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      key: const ValueKey('register_guest_btn'),
+                      onPressed: _continueAsGuest,
+                      child: Text(
+                        l10n.welcomeExploreGuest,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: AppTheme.accentTealDark,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                   ],
                 ),

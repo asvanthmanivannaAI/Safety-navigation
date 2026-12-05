@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import '../services/emergency_contacts_service.dart';
 import '../services/language_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/safe_common_widgets.dart';
@@ -296,6 +297,11 @@ class WelcomeScreen extends StatelessWidget {
                       TextButton(
                         key: const ValueKey('welcome_guest_btn'),
                         onPressed: () {
+                          EmergencyContactsService.instance.setAuthContext(
+                            userId: null,
+                            isOfflineDemo: false,
+                            syncFromBackend: false,
+                          );
                           Navigator.pushReplacement(
                             ctx,
                             safeFadeSlideRoute(const MainNavigation()),

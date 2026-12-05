@@ -2,10 +2,16 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:saferoute_app/services/api_service.dart';
 import 'package:saferoute_app/services/auth_service.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    AuthService.instance.clearSession();
+  });
+
   tearDown(() {
     ApiService.setBaseUrlOverride(null);
     AuthService.instance.clearSession();
@@ -17,6 +23,18 @@ void main() {
 
     ApiService.setBaseUrlOverride(null);
     expect(ApiService.baseUrl.endsWith('/api/v1'), isTrue);
+  });
+
+  test('ApiService persists and restores runtime baseUrl override via SharedPreferences', () async {
+    await ApiService.saveBaseUrlOverride('http://192.168.23.5:8000/api/v1///');
+    expect(ApiService.baseUrl, 'http://192.168.23.5:8000/api/v1');
+
+    ApiService.setBaseUrlOverride(null);
+    await ApiService.loadSavedBaseUrlOverride();
+    expect(ApiService.baseUrl, 'http://192.168.23.5:8000/api/v1');
+
+    await ApiService.saveBaseUrlOverride(null);
+    expect(ApiService.baseUrl, ApiService.defaultBaseUrl);
   });
 
   test('AuthService.login stores JWT session on 200 and rejects 401 honestly', () async {
@@ -80,5 +98,90 @@ void main() {
     );
     expect(res.success, isFalse);
     expect(res.errorMessage, contains('already exists'));
+  });
+
+  test('AuthService.register persists user details without password, restoreSession loads it, fetchProfile updates it, and logout clears it', () async {
+    final registerClient = MockClient((request) async {
+      expect(request.url.path, endsWith('/auth/register'));
+      return http.Response(
+        jsonEncode({
+          'access_token': 'reg.jwt.token',
+          'token_type': 'bearer',
+          'expires_in_seconds': 3600,
+          'user': {
+            'id': 'usr_asvanth',
+            'email': 'asvanth@example.com',
+            'full_name': 'Asvanth Kumar',
+            'phone': '+91 90000 12345',
+            'preferred_language': 'en',
+            'created_at': '2026-12-05T00:00:00Z',
+          },
+        }),
+        201,
+      );
+    });
+
+    final reg = await AuthService.instance.register(
+      fullName: 'Asvanth Kumar',
+      email: 'asvanth@example.com',
+      phone: '+91 90000 12345',
+      password: 'SuperSecretPassword123',
+      client: registerClient,
+    );
+    expect(reg.success, isTrue);
+    expect(reg.isOfflineDemo, isFalse);
+    expect(AuthService.instance.isAuthenticated, isTrue);
+    expect(AuthService.instance.currentSession?.fullName, 'Asvanth Kumar');
+    expect(AuthService.instance.currentSession?.firstName, 'Asvanth');
+    expect(AuthService.instance.currentSession?.initials, 'AK');
+
+    final prefs = await SharedPreferences.getInstance();
+    final storedRaw = prefs.getString('saferoute_auth_session_v1');
+    expect(storedRaw, isNotNull);
+    expect(storedRaw, contains('Asvanth Kumar'));
+    expect(storedRaw, isNot(contains('SuperSecretPassword123')));
+
+    // Clear memory & simulate fresh startup by re-seeding prefs and calling restoreSession
+    await AuthService.instance.logout();
+    await prefs.setString('saferoute_auth_session_v1', storedRaw!);
+    await AuthService.instance.restoreSession();
+    expect(AuthService.instance.isAuthenticated, isTrue);
+    expect(AuthService.instance.currentSession?.email, 'asvanth@example.com');
+    expect(AuthService.instance.currentSession?.fullName, 'Asvanth Kumar');
+
+    // fetchProfile updates session from GET /profile/me
+    final profileClient = MockClient((request) async {
+      expect(request.url.path, endsWith('/profile/me'));
+      expect(request.headers['Authorization'], 'Bearer reg.jwt.token');
+      return http.Response(
+        jsonEncode({
+          'user': {
+            'id': 'usr_asvanth',
+            'email': 'asvanth@example.com',
+            'full_name': 'Asvanth K.',
+            'phone': null,
+            'preferred_language': 'ta',
+            'created_at': '2026-12-05T00:00:00Z',
+          },
+          'contacts': [],
+          'preferences': {},
+          'route_history': [],
+        }),
+        200,
+      );
+    });
+
+    final fetched = await AuthService.instance.fetchProfile(client: profileClient);
+    expect(fetched.success, isTrue);
+    expect(AuthService.instance.currentSession?.fullName, 'Asvanth K.');
+    expect(AuthService.instance.currentSession?.phone, isNull);
+
+    // 401 logs out cleanly
+    final expiredClient = MockClient((_) async => http.Response('{"detail":"Expired"}', 401));
+    final expired = await AuthService.instance.fetchProfile(client: expiredClient);
+    expect(expired.success, isFalse);
+    expect(AuthService.instance.isAuthenticated, isFalse);
+    expect(AuthService.instance.currentSession, isNull);
+    expect(prefs.getString('saferoute_auth_session_v1'), isNull);
   });
 }

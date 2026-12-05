@@ -1,7 +1,9 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
+import '../services/auth_service.dart';
 import '../services/emergency_contacts_service.dart';
 import '../services/language_service.dart';
 import '../theme/app_theme.dart';
@@ -12,8 +14,15 @@ import 'welcome_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   final EmergencyContactsService? contactsService;
+  final AuthService? authService;
+  final http.Client? httpClient;
 
-  const ProfileScreen({super.key, this.contactsService});
+  const ProfileScreen({
+    super.key,
+    this.contactsService,
+    this.authService,
+    this.httpClient,
+  });
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -21,24 +30,51 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   late final EmergencyContactsService _contactsService;
+  late final AuthService _authService;
+  bool _isLoadingProfile = false;
+  String? _profileError;
 
   @override
   void initState() {
     super.initState();
     _contactsService =
         widget.contactsService ?? EmergencyContactsService.instance;
+    _authService = widget.authService ?? AuthService.instance;
     _contactsService.addListener(_onContactsChanged);
+    _authService.addListener(_onAuthChanged);
     _contactsService.ensureLoaded();
+    if (_authService.isAuthenticated) {
+      _refreshProfile();
+    }
   }
 
   @override
   void dispose() {
     _contactsService.removeListener(_onContactsChanged);
+    _authService.removeListener(_onAuthChanged);
     super.dispose();
   }
 
   void _onContactsChanged() {
     if (mounted) setState(() {});
+  }
+
+  void _onAuthChanged() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _refreshProfile() async {
+    if (!_authService.isAuthenticated) return;
+    setState(() {
+      _isLoadingProfile = true;
+      _profileError = null;
+    });
+    final res = await _authService.fetchProfile(client: widget.httpClient);
+    if (!mounted) return;
+    setState(() {
+      _isLoadingProfile = false;
+      _profileError = res.success ? null : res.errorMessage;
+    });
   }
 
   void _addContactDialog() {
@@ -62,6 +98,56 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final textScale = MediaQuery.textScalerOf(context).scale(1.0);
     final contacts = _contactsService.contacts;
     final selectedCount = _contactsService.selectedContacts.length;
+    final session = _authService.currentSession;
+    final isAuthenticated = _authService.isAuthenticated;
+    final isOfflineDemo = _authService.isOfflineDemo;
+
+    final String displayName;
+    final String initials;
+    final String badgeLabel;
+    final SafeStatusTone badgeTone;
+    final String displayPhone;
+    final String displayEmail;
+    final String identityNote;
+
+    if (isAuthenticated && session != null) {
+      displayName = session.fullName.trim().isNotEmpty
+          ? session.fullName.trim()
+          : 'SafeRoute User';
+      initials = session.initials;
+      badgeLabel = 'AUTHENTICATED';
+      badgeTone = SafeStatusTone.teal;
+      displayPhone = (session.phone?.trim().isNotEmpty ?? false)
+          ? session.phone!.trim()
+          : 'No phone number added';
+      displayEmail = session.email.trim().isNotEmpty
+          ? session.email.trim()
+          : 'No email available';
+      identityNote = 'Signed in with your verified SafeRoute account.';
+    } else if (isOfflineDemo && session != null) {
+      displayName = session.fullName.trim().isNotEmpty
+          ? session.fullName.trim()
+          : 'Guest Demo User';
+      initials = session.initials;
+      badgeLabel = l10n.profileDemoBadge;
+      badgeTone = SafeStatusTone.blue;
+      displayPhone = (session.phone?.trim().isNotEmpty ?? false)
+          ? session.phone!.trim()
+          : 'Offline demo session';
+      displayEmail = session.email.trim().isNotEmpty
+          ? session.email.trim()
+          : 'Not synced with server';
+      identityNote = l10n.profileDemoIdentityNote;
+    } else {
+      displayName = 'Guest User';
+      initials = 'G';
+      badgeLabel = 'GUEST MODE';
+      badgeTone = SafeStatusTone.amber;
+      displayPhone = 'Not signed in';
+      displayEmail = 'Sign in or register to sync your profile';
+      identityNote =
+          'Guest mode active. Sign in with an account to load your saved profile.';
+    }
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
@@ -98,73 +184,100 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CircleAvatar(
-                          radius: 32,
-                          backgroundColor:
-                              AppTheme.accentTeal.withValues(alpha: 0.14),
-                          child: const Text(
-                            'AS',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
-                              color: AppTheme.accentTealDark,
-                            ),
-                          ),
+                    CircleAvatar(
+                      radius: 32,
+                      backgroundColor:
+                          AppTheme.accentTeal.withValues(alpha: 0.14),
+                      child: Text(
+                        initials,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          color: AppTheme.accentTealDark,
                         ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
-                              Wrap(
-                                spacing: 8,
-                                runSpacing: 4,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: [
-                                  const Text(
-                                    'Ananya Sharma',
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppTheme.primaryNavy,
-                                    ),
-                                  ),
-                                  SafeStatusPill(
-                                    label: l10n.profileDemoBadge,
-                                    tone: SafeStatusTone.blue,
-                                    maxLines: 2,
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 4),
-                              const Text(
-                                '+91 98765 43210',
-                                style: TextStyle(
-                                  fontSize: 13.5,
-                                  color: AppTheme.textDark,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              const Text(
-                                'ananya.sharma@example.com',
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  color: AppTheme.textMuted,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
                               Text(
-                                l10n.profileDemoIdentityNote,
+                                displayName,
                                 style: const TextStyle(
-                                  fontSize: 12,
-                                  color: AppTheme.textMuted,
-                                  height: 1.3,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppTheme.primaryNavy,
                                 ),
+                              ),
+                              SafeStatusPill(
+                                label: badgeLabel,
+                                tone: badgeTone,
+                                maxLines: 2,
                               ),
                             ],
                           ),
-                        ),
+                          const SizedBox(height: 4),
+                          Text(
+                            displayPhone,
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              color: AppTheme.textDark,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            displayEmail,
+                            style: const TextStyle(
+                              fontSize: 12.5,
+                              color: AppTheme.textMuted,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          if (_isLoadingProfile)
+                            const Padding(
+                              padding: EdgeInsets.only(bottom: 4),
+                              child: LinearProgressIndicator(minHeight: 2),
+                            ),
+                          if (_profileError != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 4),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      _profileError!,
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        color: AppTheme.alertRed,
+                                        height: 1.3,
+                                      ),
+                                    ),
+                                  ),
+                                  TextButton(
+                                    onPressed: _refreshProfile,
+                                    child: const Text('Retry'),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          Text(
+                            identityNote,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppTheme.textMuted,
+                              height: 1.3,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                       ],
                     ),
                   ),
@@ -330,7 +443,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         width: 1.5,
                       ),
                     ),
-                    onPressed: () {
+                    onPressed: () async {
+                      await _authService.logout();
+                      if (!context.mounted) return;
                       Navigator.pushAndRemoveUntil(
                         context,
                         safeFadeSlideRoute(const WelcomeScreen()),

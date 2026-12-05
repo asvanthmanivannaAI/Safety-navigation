@@ -1,17 +1,33 @@
 // ignore_for_file: deprecated_member_use
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:saferoute_app/screens/home_screen.dart';
 import 'package:saferoute_app/screens/profile_screen.dart';
 import 'package:saferoute_app/screens/settings_screen.dart';
+import 'package:saferoute_app/services/api_service.dart';
+import 'package:saferoute_app/services/auth_service.dart';
 import 'package:saferoute_app/services/emergency_contacts_service.dart';
 import 'package:saferoute_app/theme/app_theme.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    AuthService.instance.clearSession();
+  });
+
+  tearDown(() {
+    AuthService.instance.clearSession();
+  });
+
   testWidgets(
-      'HomeScreen displays live API pill, honest sample overview, and navigation triggers without overflow',
+      'HomeScreen displays live API pill, guest greeting when unauthenticated, and navigation triggers without overflow',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.625;
@@ -33,7 +49,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Hello, Ananya 👋'), findsOneWidget);
+    expect(find.text('Hello, Guest 👋'), findsOneWidget);
     expect(find.text('API Connected'), findsOneWidget);
     expect(find.text('SAMPLE / MODEL INFO'), findsOneWidget);
     expect(find.text('Emergency SOS'), findsOneWidget);
@@ -71,8 +87,8 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('DEMO PROFILE'), findsOneWidget);
-    expect(find.text('Ananya Sharma'), findsOneWidget);
+    expect(find.text('GUEST MODE'), findsOneWidget);
+    expect(find.text('Guest User'), findsOneWidget);
     expect(find.text('Trusted Emergency Contacts'), findsOneWidget);
 
     // Add a trusted contact using existing AddTrustedContactDialog ValueKeys
@@ -165,5 +181,119 @@ void main() {
       find.byKey(const ValueKey('settings_open_satellite_poc_btn')),
       findsOneWidget,
     );
+
+    // Editable Backend API URL field updates and resets ApiService.baseUrl
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('settings_backend_url_field')),
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('settings_backend_url_field')),
+      'http://192.168.23.5:8000/api/v1',
+    );
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('settings_save_backend_url_btn')),
+    );
+    await tester.tap(find.byKey(const ValueKey('settings_save_backend_url_btn')));
+    await tester.pumpAndSettle();
+    expect(ApiService.baseUrl, 'http://192.168.23.5:8000/api/v1');
+
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('settings_reset_backend_url_btn')),
+    );
+    await tester.tap(find.byKey(const ValueKey('settings_reset_backend_url_btn')));
+    await tester.pumpAndSettle();
+    expect(ApiService.baseUrl, ApiService.defaultBaseUrl);
+  });
+
+  testWidgets(
+      'HomeScreen and ProfileScreen display authenticated user details, AUTHENTICATED badge, and clear session on logout',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(() => tester.view.resetPhysicalSize());
+
+    final loginClient = MockClient((_) async {
+      return http.Response(
+        jsonEncode({
+          'access_token': 'real.jwt.token',
+          'token_type': 'bearer',
+          'expires_in_seconds': 3600,
+          'user': {
+            'id': 'usr_karthik',
+            'email': 'karthik@example.com',
+            'full_name': 'Karthik Subramanian',
+            'phone': '+91 91234 56789',
+            'preferred_language': 'en',
+            'created_at': '2026-12-05T00:00:00Z',
+          },
+        }),
+        200,
+      );
+    });
+
+    await AuthService.instance.login(
+      email: 'karthik@example.com',
+      password: 'Password123',
+      client: loginClient,
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: HomeScreen(
+          healthChecker: () async => {'success': true, 'data': {}},
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('Hello, Karthik 👋'), findsOneWidget);
+    expect(find.text('Hello, Ananya 👋'), findsNothing);
+
+    final profileClient = MockClient((_) async {
+      return http.Response(
+        jsonEncode({
+          'user': {
+            'id': 'usr_karthik',
+            'email': 'karthik@example.com',
+            'full_name': 'Karthik Subramanian',
+            'phone': null,
+            'preferred_language': 'en',
+            'created_at': '2026-12-05T00:00:00Z',
+          },
+          'contacts': [],
+          'preferences': {},
+          'route_history': [],
+        }),
+        200,
+      );
+    });
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: ProfileScreen(
+          contactsService: EmergencyContactsService.forTest(),
+          httpClient: profileClient,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('AUTHENTICATED'), findsOneWidget);
+    expect(find.text('KS'), findsOneWidget);
+    expect(find.text('Karthik Subramanian'), findsOneWidget);
+    expect(find.text('karthik@example.com'), findsOneWidget);
+    expect(find.text('No phone number added'), findsOneWidget);
+    expect(find.text('Ananya Sharma'), findsNothing);
+
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('profile_logout_btn')),
+    );
+    await tester.tap(find.byKey(const ValueKey('profile_logout_btn')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+
+    expect(AuthService.instance.isAuthenticated, isFalse);
+    expect(AuthService.instance.currentSession, isNull);
   });
 }

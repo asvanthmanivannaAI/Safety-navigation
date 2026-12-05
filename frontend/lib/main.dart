@@ -4,12 +4,16 @@ import 'package:flutter/material.dart';
 
 import 'l10n/app_localizations.dart';
 import 'screens/welcome_screen.dart';
+import 'services/api_service.dart';
+import 'services/auth_service.dart';
 import 'services/language_service.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await ApiService.loadSavedBaseUrlOverride();
   await LocaleController.instance.loadSavedLanguage();
+  await AuthService.instance.restoreSession();
   runApp(SafeRouteApp(localeController: LocaleController.instance));
 }
 

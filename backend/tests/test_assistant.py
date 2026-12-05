@@ -246,6 +246,7 @@ def test_nearby_help_opt_in_enforced_and_gps_not_sent_to_gemini(monkeypatch):
         (httpx.ReadTimeout("timeout"), "provider_timeout"),
         (429, "provider_rate_limited"),
         (403, "provider_auth_error"),
+        (404, "provider_error"),
         (502, "provider_error"),
     ],
 )

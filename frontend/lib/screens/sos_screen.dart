@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
+import '../services/auth_service.dart';
 import '../services/emergency_contacts_service.dart';
 import '../services/location_service.dart';
 import '../services/sos_service.dart';
@@ -15,6 +16,15 @@ import '../theme/app_theme.dart';
 import '../widgets/add_trusted_contact_dialog.dart';
 import '../widgets/common/safe_common_widgets.dart';
 import 'sos_practice_screen.dart';
+
+String _resolveSosUserName() {
+  final auth = AuthService.instance;
+  final fullName = auth.currentSession?.fullName.trim() ?? '';
+  if (auth.isAuthenticated && fullName.isNotEmpty) {
+    return fullName;
+  }
+  return 'SafeRoute User';
+}
 
 class SosScreen extends StatefulWidget {
   final EmergencyContactsService? contactsService;
@@ -209,7 +219,7 @@ class _SosScreenState extends State<SosScreen> {
             ? SosService.buildGoogleMapsLink(location)
             : null,
         preparedMessage: SosService.buildSosMessage(
-          userName: 'Ananya Sharma',
+          userName: _resolveSosUserName(),
           location: location,
           includeLocation: includeLocation,
           customNote: customNote,
@@ -224,7 +234,7 @@ class _SosScreenState extends State<SosScreen> {
 
     try {
       final result = await SosService.triggerSosAlert(
-        userName: 'Ananya Sharma',
+        userName: _resolveSosUserName(),
         location: location,
         accuracyMeters: accuracyMeters,
         includeLocation: includeLocation,
@@ -1458,7 +1468,7 @@ class _ExplicitConsentSosDialogState extends State<_ExplicitConsentSosDialog> {
     final LatLng? coords = _currentGps.position;
     final bool willIncludeCoords = _attachLocation && coords != null;
     final String previewMsg = SosService.buildSosMessage(
-      userName: 'Ananya Sharma',
+      userName: _resolveSosUserName(),
       location: coords,
       includeLocation: willIncludeCoords,
       customNote: _noteController.text,

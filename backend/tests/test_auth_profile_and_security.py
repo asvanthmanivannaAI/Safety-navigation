@@ -169,20 +169,28 @@ def test_auth_profile_contacts_and_consent_gated_history_with_sqlite(tmp_path):
 
 def test_auth_in_memory_fallback():
     UserService.clear_in_memory()
-    client = TestClient(app)
-    reg = client.post(
-        "/api/v1/auth/register",
-        json={
-            "email": "guest_sync@example.com",
-            "password": "Password1234",
-            "full_name": "Guest Sync",
-        },
-    )
-    assert reg.status_code == 201
-    token = reg.json()["access_token"]
-    me = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"})
-    assert me.status_code == 200
-    assert me.json()["email"] == "guest_sync@example.com"
+
+    def _no_db():
+        yield None
+
+    app.dependency_overrides[get_optional_db] = _no_db
+    try:
+        client = TestClient(app)
+        reg = client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": "guest_sync@example.com",
+                "password": "Password1234",
+                "full_name": "Guest Sync",
+            },
+        )
+        assert reg.status_code == 201
+        token = reg.json()["access_token"]
+        me = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"})
+        assert me.status_code == 200
+        assert me.json()["email"] == "guest_sync@example.com"
+    finally:
+        app.dependency_overrides.pop(get_optional_db, None)
 
 
 def test_sos_events_audit_persists_in_sqlite(tmp_path):

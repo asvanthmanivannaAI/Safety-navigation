@@ -40,11 +40,46 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   bool _isCheckingApi = false;
   Map<String, dynamic>? _apiStatus;
+  late final TextEditingController _backendUrlController;
+  String? _backendUrlError;
 
   @override
   void initState() {
     super.initState();
+    _backendUrlController = TextEditingController(text: ApiService.baseUrl);
     _fetchApiHealth();
+  }
+
+  @override
+  void dispose() {
+    _backendUrlController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveAndTestBackendUrl() async {
+    final raw = _backendUrlController.text.trim();
+    final parsed = Uri.tryParse(raw);
+    if (raw.isEmpty ||
+        parsed == null ||
+        !(parsed.scheme == 'http' || parsed.scheme == 'https') ||
+        parsed.host.isEmpty) {
+      setState(() {
+        _backendUrlError =
+            'Enter a valid URL (e.g. http://192.168.23.5:8000/api/v1)';
+      });
+      return;
+    }
+    setState(() => _backendUrlError = null);
+    await ApiService.saveBaseUrlOverride(raw);
+    _backendUrlController.text = ApiService.baseUrl;
+    await _fetchApiHealth();
+  }
+
+  Future<void> _resetBackendUrl() async {
+    setState(() => _backendUrlError = null);
+    await ApiService.saveBaseUrlOverride(null);
+    _backendUrlController.text = ApiService.baseUrl;
+    await _fetchApiHealth();
   }
 
   Future<void> _fetchApiHealth() async {
@@ -303,25 +338,72 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               ),
                             ),
                             const SizedBox(height: 12),
-                            OutlinedButton.icon(
-                              key: const ValueKey('settings_test_connection_btn'),
-                              onPressed:
-                                  _isCheckingApi ? null : _fetchApiHealth,
-                              icon: _isCheckingApi
-                                  ? const SizedBox(
-                                      width: 14,
-                                      height: 14,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: AppTheme.accentTealDark,
-                                      ),
-                                    )
-                                  : const Icon(Icons.refresh_rounded, size: 17),
-                              label: Text(
-                                _isCheckingApi
-                                    ? l10n.settingsCheckingBtn
-                                    : l10n.settingsTestConnectionBtn,
+                            TextField(
+                              key: const ValueKey('settings_backend_url_field'),
+                              controller: _backendUrlController,
+                              keyboardType: TextInputType.url,
+                              autocorrect: false,
+                              decoration: InputDecoration(
+                                labelText: 'Backend API URL',
+                                hintText: 'http://192.168.23.5:8000/api/v1',
+                                errorText: _backendUrlError,
+                                isDense: true,
+                                border: const OutlineInputBorder(),
                               ),
+                            ),
+                            const SizedBox(height: 10),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                ElevatedButton.icon(
+                                  key: const ValueKey(
+                                    'settings_save_backend_url_btn',
+                                  ),
+                                  onPressed: _isCheckingApi
+                                      ? null
+                                      : _saveAndTestBackendUrl,
+                                  icon: const Icon(Icons.save_rounded, size: 17),
+                                  label: const Text('Save & Test'),
+                                ),
+                                OutlinedButton.icon(
+                                  key: const ValueKey(
+                                    'settings_reset_backend_url_btn',
+                                  ),
+                                  onPressed:
+                                      _isCheckingApi ? null : _resetBackendUrl,
+                                  icon: const Icon(
+                                    Icons.restart_alt_rounded,
+                                    size: 17,
+                                  ),
+                                  label: const Text('Reset'),
+                                ),
+                                OutlinedButton.icon(
+                                  key: const ValueKey(
+                                    'settings_test_connection_btn',
+                                  ),
+                                  onPressed:
+                                      _isCheckingApi ? null : _fetchApiHealth,
+                                  icon: _isCheckingApi
+                                      ? const SizedBox(
+                                          width: 14,
+                                          height: 14,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: AppTheme.accentTealDark,
+                                          ),
+                                        )
+                                      : const Icon(
+                                          Icons.refresh_rounded,
+                                          size: 17,
+                                        ),
+                                  label: Text(
+                                    _isCheckingApi
+                                        ? l10n.settingsCheckingBtn
+                                        : l10n.settingsTestConnectionBtn,
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),

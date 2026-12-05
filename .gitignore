@@ -41,3 +41,8 @@ frontend/android/app/release/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local SQLite database files
+*.db
+*.sqlite
+*.sqlite3
