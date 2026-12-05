@@ -36,7 +36,7 @@ extension SosStatusMetadata on SosStatus {
       case SosStatus.demoOnly:
         return 'DEMO ONLY';
       case SosStatus.sent:
-        return 'SENT (DEVICE HANDOFF)';
+        return 'OPENED IN APP (PRESS SEND)';
       case SosStatus.failed:
         return 'FAILED';
       case SosStatus.cancelled:
@@ -55,7 +55,7 @@ extension SosStatusMetadata on SosStatus {
       case SosStatus.demoOnly:
         return const Color(0xFF7C3AED); // Honest Purple indicator for Demo Mode
       case SosStatus.sent:
-        return AppTheme.accentTeal;
+        return AppTheme.infoBlue;
       case SosStatus.failed:
         return AppTheme.alertRed;
       case SosStatus.cancelled:
@@ -73,7 +73,7 @@ extension SosStatusMetadata on SosStatus {
       case SosStatus.demoOnly:
         return Icons.science_outlined;
       case SosStatus.sent:
-        return Icons.check_circle_outline_rounded;
+        return Icons.open_in_new_rounded;
       case SosStatus.failed:
         return Icons.error_outline_rounded;
       case SosStatus.cancelled:

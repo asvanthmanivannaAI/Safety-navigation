@@ -88,13 +88,29 @@ class NearbyHelpPointsResult {
   final bool dataAvailable;
   final String sourceNotice;
   final String? errorMessage;
+  final bool isCached;
 
   const NearbyHelpPointsResult({
     required this.places,
     required this.dataAvailable,
     required this.sourceNotice,
     this.errorMessage,
+    this.isCached = false,
   });
+
+  NearbyHelpPointsResult asCached() => NearbyHelpPointsResult(
+        places: places,
+        dataAvailable: dataAvailable,
+        sourceNotice: 'Cached OpenStreetMap results (refreshing in background). $sourceNotice',
+        errorMessage: errorMessage,
+        isCached: true,
+      );
+}
+
+class _CachedHelpPointsEntry {
+  final NearbyHelpPointsResult result;
+  final DateTime cachedAt;
+  const _CachedHelpPointsEntry(this.result, this.cachedAt);
 }
 
 /// Service fetching genuine nearby police stations and hospitals from SafeRoute backend
@@ -114,10 +130,93 @@ class HelpPointsService {
   static const Distance _distance = Distance();
   static const MethodChannel _deviceChannel = MethodChannel('com.saferoute.saferoute_app/device_actions');
 
+  static final Map<String, _CachedHelpPointsEntry> _cache = {};
+  static final Map<String, Future<NearbyHelpPointsResult>> _inFlight = {};
+  static const Duration cacheTtl = Duration(minutes: 10);
+
+  static void clearCache() {
+    _cache.clear();
+    _inFlight.clear();
+  }
+
+  static String _cacheKey(LatLng loc, int radiusMeters, String? categoryFilter) =>
+      '${loc.latitude.toStringAsFixed(2)},${loc.longitude.toStringAsFixed(2)}:$radiusMeters:${categoryFilter ?? 'all'}';
+
+  /// Returns unexpired cached help points immediately if available.
+  static NearbyHelpPointsResult? getCachedNearbyHelpPoints({
+    required LatLng userLocation,
+    int radiusMeters = 8000,
+    String? categoryFilter,
+    DateTime? now,
+  }) {
+    final entry = _cache[_cacheKey(userLocation, radiusMeters, categoryFilter)];
+    if (entry == null) return null;
+    final currentTime = now ?? DateTime.now();
+    if (currentTime.difference(entry.cachedAt) > cacheTtl) {
+      return null;
+    }
+    return entry.result.asCached();
+  }
+
+  /// Seeds cache for deterministic testing or pre-warmed results.
+  static void putCachedNearbyHelpPoints({
+    required LatLng userLocation,
+    int radiusMeters = 8000,
+    String? categoryFilter,
+    required NearbyHelpPointsResult result,
+    DateTime? cachedAt,
+  }) {
+    _cache[_cacheKey(userLocation, radiusMeters, categoryFilter)] =
+        _CachedHelpPointsEntry(result, cachedAt ?? DateTime.now());
+  }
+
   static Future<NearbyHelpPointsResult> fetchNearbyHelpPoints({
     required LatLng userLocation,
     int radiusMeters = 8000,
     String? categoryFilter, // 'police' or 'hospital' or null
+    http.Client? client,
+    bool allowDirectOsmFallback = true,
+  }) async {
+    final key = _cacheKey(userLocation, radiusMeters, categoryFilter);
+    if (client == null) {
+      final existing = _inFlight[key];
+      if (existing != null) return existing;
+    }
+
+    final future = _fetchNearbyHelpPointsInternal(
+      userLocation: userLocation,
+      radiusMeters: radiusMeters,
+      categoryFilter: categoryFilter,
+      client: client,
+      allowDirectOsmFallback: allowDirectOsmFallback,
+    );
+
+    if (client == null) {
+      _inFlight[key] = future;
+    }
+
+    try {
+      final res = await future;
+      if (res.dataAvailable && res.places.isNotEmpty) {
+        putCachedNearbyHelpPoints(
+          userLocation: userLocation,
+          radiusMeters: radiusMeters,
+          categoryFilter: categoryFilter,
+          result: res,
+        );
+      }
+      return res;
+    } finally {
+      if (client == null) {
+        _inFlight.remove(key);
+      }
+    }
+  }
+
+  static Future<NearbyHelpPointsResult> _fetchNearbyHelpPointsInternal({
+    required LatLng userLocation,
+    int radiusMeters = 8000,
+    String? categoryFilter,
     http.Client? client,
     bool allowDirectOsmFallback = true,
   }) async {
@@ -132,7 +231,7 @@ class HelpPointsService {
         Uri.parse('${ApiService.baseUrl}/help-points/nearby').replace(queryParameters: queryParams);
 
     try {
-      final response = await httpClient.get(backendUri).timeout(const Duration(seconds: 15));
+      final response = await httpClient.get(backendUri).timeout(const Duration(milliseconds: 2500));
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
         final placesJson = data['places'] as List<dynamic>? ?? [];
@@ -228,7 +327,7 @@ class HelpPointsService {
               headers: {'User-Agent': _userAgent, 'Accept': 'application/json'},
               body: {'data': query},
             )
-            .timeout(const Duration(seconds: 6));
+            .timeout(const Duration(milliseconds: 3500));
 
         if (response.statusCode == 200) {
           final payload = jsonDecode(response.body) as Map<String, dynamic>;

@@ -1,9 +1,11 @@
 """
 SafeRoute - FastAPI Backend Entrypoint
 """
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from app.core.config import settings
+from app.core.security import InMemoryRateLimiter
 from app.api.v1 import api_router
 
 app = FastAPI(
@@ -15,11 +17,32 @@ app = FastAPI(
     redoc_url=f"{settings.API_V1_STR}/redoc",
 )
 
-# Configure CORS so Flutter (mobile, web, emulator) can connect seamlessly
+_rate_limiter = InMemoryRateLimiter(settings.RATE_LIMIT_REQUESTS_PER_MINUTE)
+
+
+@app.middleware("http")
+async def rate_limit_middleware(request: Request, call_next):
+    # Never block health probes or OpenAPI docs
+    path = request.url.path
+    if path.startswith(f"{settings.API_V1_STR}/health") or path.endswith("/openapi.json"):
+        return await call_next(request)
+    client_host = request.client.host if request.client else "unknown"
+    allowed, retry_after = _rate_limiter.check_and_record(client_host)
+    if not allowed:
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "Rate limit exceeded. Please slow down and try again."},
+            headers={"Retry-After": str(retry_after)},
+        )
+    return await call_next(request)
+
+
+# Configure CORS: avoid allow_credentials=True with wildcard "*"
+_allow_wildcard = "*" in settings.BACKEND_CORS_ORIGINS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.BACKEND_CORS_ORIGINS,
-    allow_credentials=True,
+    allow_credentials=not _allow_wildcard,
     allow_methods=["*"],
     allow_headers=["*"],
 )

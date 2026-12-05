@@ -4,10 +4,29 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  /// Resolves the correct backend URL depending on the platform:
-  /// - Android emulator uses 10.0.2.2 to reach host machine
-  /// - Web / Windows desktop uses 127.0.0.1
+  static const String _envBaseUrl = String.fromEnvironment(
+    'SAFEROUTE_API_BASE_URL',
+    defaultValue: '',
+  );
+  static String? _runtimeBaseUrlOverride;
+
+  /// Optional runtime override for physical devices or custom hackathon endpoints.
+  static void setBaseUrlOverride(String? url) {
+    final trimmed = (url ?? '').trim().replaceAll(RegExp(r'/+$'), '');
+    _runtimeBaseUrlOverride = trimmed.isEmpty ? null : trimmed;
+  }
+
+  /// Resolves the backend API base URL in priority order:
+  /// 1. Runtime override (e.g., Settings / test override)
+  /// 2. Compile-time `--dart-define=SAFEROUTE_API_BASE_URL=...`
+  /// 3. Platform default (10.0.2.2 for Android emulator, 127.0.0.1 otherwise)
   static String get baseUrl {
+    if (_runtimeBaseUrlOverride != null) {
+      return _runtimeBaseUrlOverride!;
+    }
+    if (_envBaseUrl.trim().isNotEmpty) {
+      return _envBaseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+    }
     if (kIsWeb) {
       return 'http://127.0.0.1:8000/api/v1';
     }

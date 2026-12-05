@@ -3,23 +3,47 @@ Core configuration and settings for SafeRoute
 """
 from pydantic import BaseModel
 import os
+from typing import Optional
 from dotenv import load_dotenv
 
 load_dotenv()
 
+def _parse_cors_origins() -> list[str]:
+    raw = (os.getenv("SAFEROUTE_CORS_ORIGINS") or os.getenv("BACKEND_CORS_ORIGINS") or "").strip()
+    if not raw:
+        env = os.getenv("ENVIRONMENT", "development").strip().lower()
+        if env == "production":
+            return ["http://localhost", "http://127.0.0.1"]
+        return ["*"]
+    if raw.startswith("["):
+        import json
+        try:
+            parsed = json.loads(raw)
+            if isinstance(parsed, list):
+                return [str(o).strip() for o in parsed if str(o).strip()]
+        except Exception:
+            pass
+    return [origin.strip() for origin in raw.split(",") if origin.strip()]
+
+
 class Settings(BaseModel):
     PROJECT_NAME: str = os.getenv("PROJECT_NAME", "SafeRoute API")
     API_V1_STR: str = os.getenv("API_V1_STR", "/api/v1")
-    BACKEND_CORS_ORIGINS: list[str] = ["*"]
+    BACKEND_CORS_ORIGINS: list[str] = _parse_cors_origins()
     HOST: str = os.getenv("HOST", "0.0.0.0")
     PORT: int = int(os.getenv("PORT", "8000"))
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
     MODERATOR_KEY: str = os.getenv("SAFEROUTE_MODERATOR_KEY", "saferoute-mod-demo")
     OVERPASS_URL: str = os.getenv("SAFEROUTE_OVERPASS_URL", "https://overpass-api.de/api/interpreter")
+    DATABASE_URL: Optional[str] = (os.getenv("DATABASE_URL") or "").strip() or None
+    SEED_DEMO_REPORTS: bool = os.getenv("SAFEROUTE_SEED_DEMO_REPORTS", "true").strip().lower() in ("1", "true", "yes")
+    AUTH_SECRET_KEY: str = os.getenv("SAFEROUTE_AUTH_SECRET_KEY", "saferoute-dev-jwt-secret-change-in-prod")
+    AUTH_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("SAFEROUTE_AUTH_EXPIRE_MINUTES", "10080"))
+    RATE_LIMIT_REQUESTS_PER_MINUTE: int = int(os.getenv("SAFEROUTE_RATE_LIMIT_RPM", "120"))
 
     # Stage 3 - AI Safety Assistant (Backend-Only Credentials & Configurable Adapter)
     AI_PROVIDER: str = os.getenv("SAFEROUTE_AI_PROVIDER", "gemini").strip().lower()
-    AI_MODEL: str = os.getenv("SAFEROUTE_AI_MODEL", "gemini-2.5-flash").strip()
+    AI_MODEL: str = os.getenv("SAFEROUTE_AI_MODEL", "gemini-3.5-flash-lite").strip()
     AI_API_KEY: str = os.getenv("SAFEROUTE_AI_API_KEY", "").strip()
     AI_GEMINI_BASE_URL: str = (
         os.getenv(
@@ -43,5 +67,19 @@ class Settings(BaseModel):
         if self.AI_PROVIDER == "openai_compatible" and not self.AI_OPENAI_BASE_URL.strip():
             return False
         return bool(self.AI_MODEL.strip())
+
+    @property
+    def sqlalchemy_database_url(self) -> Optional[str]:
+        raw = (self.DATABASE_URL or "").strip()
+        if not raw:
+            return None
+        if raw.startswith("postgres://"):
+            return "postgresql+psycopg://" + raw[len("postgres://"):]
+        if raw.startswith("postgresql://"):
+            return "postgresql+psycopg://" + raw[len("postgresql://"):]
+        return raw
+
+    def is_database_configured(self) -> bool:
+        return bool(self.sqlalchemy_database_url)
 
 settings = Settings()

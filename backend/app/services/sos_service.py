@@ -1,14 +1,23 @@
 """
-Emergency SOS Management Service (Stage 8).
+Emergency SOS Management Service (Stage 8 / Phase 3 Stage 1 Step 4).
 Handles consent-verified SOS alert preparation, Google Maps link formatting,
 honest delivery status reporting (demo_only / pending / sent / failed),
-and clean cancellation/stopping without false claims of carrier/police dispatch.
+and persistent storage via SQLAlchemy 2.x (with in-memory fallback when
+DATABASE_URL is not configured) without false claims of carrier/police dispatch.
 """
 from datetime import datetime, timezone
 import os
 from typing import Dict, Optional
 import uuid
 
+from sqlalchemy import delete, inspect, select
+from sqlalchemy.orm import Session, selectinload
+
+from app.models.sos import (
+    SosAlert as SosAlertModel,
+    SosContactStatusRecord,
+)
+from app.models.user_data import EmergencyEventRecord
 from app.schemas.sos import (
     SosAlertResponse,
     SosContactStatus,
@@ -30,14 +39,36 @@ NO_AUTO_POLICE_NOTICE = (
 )
 
 
+def _ensure_utc(dt: datetime) -> datetime:
+    """Normalizes naive datetimes (e.g. from SQLite) to UTC-aware datetimes."""
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _point_ewkt(location: Optional[SosLocationSchema]) -> Optional[str]:
+    if location is None:
+        return None
+    return f"SRID=4326;POINT({location.longitude} {location.latitude})"
+
+
 class SosService:
-    """In-memory session store and business logic for Stage 8 SOS alerts."""
+    """Session-backed repository and business logic for Stage 8 SOS alerts."""
 
     _alerts: Dict[str, SosAlertResponse] = {}
 
     @classmethod
-    def clear_alerts(cls) -> None:
+    def clear_alerts(cls, db: Optional[Session] = None) -> None:
         """Clears stored alerts (intended for automated tests)."""
+        if db is not None:
+            try:
+                db.execute(delete(SosContactStatusRecord))
+                db.execute(delete(SosAlertModel))
+                db.commit()
+            except Exception:
+                db.rollback()
+                raise
+            return
         cls._alerts.clear()
 
     @staticmethod
@@ -80,9 +111,40 @@ class SosService:
         parts.append("Please contact me immediately.")
         return " ".join(parts), maps_link
 
+    @staticmethod
+    def _model_to_response(row: SosAlertModel) -> SosAlertResponse:
+        contact_statuses = [
+            SosContactStatus(
+                contact_id=c.contact_id,
+                contact_name=c.contact_name,
+                phone=c.phone,
+                status=c.status,  # type: ignore[arg-type]
+                channel=c.channel,
+                detail=c.detail,
+            )
+            for c in row.contact_statuses
+        ]
+        return SosAlertResponse(
+            alert_id=row.alert_id,
+            status=row.status,  # type: ignore[arg-type]
+            status_label=row.status_label,
+            is_demo_mode=bool(row.is_demo_mode),
+            emergency_services_notified=bool(row.emergency_services_notified),
+            google_maps_link=row.google_maps_link,
+            prepared_message=row.prepared_message,
+            contact_statuses=contact_statuses,
+            honest_notice=row.honest_notice,
+            created_at=_ensure_utc(row.created_at).isoformat(),
+            updated_at=_ensure_utc(row.updated_at).isoformat(),
+        )
+
     @classmethod
-    def trigger_alert(cls, request: SosTriggerRequest) -> SosAlertResponse:
-        """Validates explicit consent, prepares message/link, and records honest delivery status."""
+    def trigger_alert(
+        cls,
+        request: SosTriggerRequest,
+        db: Optional[Session] = None,
+    ) -> SosAlertResponse:
+        """Validates explicit consent, prepares message/link, and records honest delivery state."""
         if not request.explicit_consent_confirmed:
             raise ValueError(
                 "Explicit user consent is required before sharing location or preparing an SOS alert."
@@ -90,7 +152,8 @@ class SosService:
         if not request.contacts:
             raise ValueError("At least one trusted emergency contact must be selected.")
 
-        now_iso = datetime.now(timezone.utc).isoformat()
+        now_dt = datetime.now(timezone.utc)
+        now_iso = now_dt.isoformat()
         alert_id = f"sos-{uuid.uuid4().hex[:10]}"
 
         prepared_message, maps_link = cls.build_prepared_message(
@@ -108,41 +171,106 @@ class SosService:
             if gateway_enabled
             else "Demo Only (Prepared — Use Device SMS/Share)"
         )
+        channel_val = "backend_sms_gateway" if gateway_enabled else "backend_demo_log"
+        detail_val = (
+            "Queued for external SMS gateway."
+            if gateway_enabled
+            else "Demo only: backend does not send carrier SMS automatically. Open Device SMS or Share to send."
+        )
 
-        contact_statuses = [
-            SosContactStatus(
-                contact_id=c.id,
-                contact_name=c.name,
-                phone=c.phone,
+        if db is None:
+            contact_statuses = [
+                SosContactStatus(
+                    contact_id=c.id,
+                    contact_name=c.name,
+                    phone=c.phone,
+                    status=status_val,
+                    channel=channel_val,
+                    detail=detail_val,
+                )
+                for c in request.contacts
+            ]
+            alert = SosAlertResponse(
+                alert_id=alert_id,
                 status=status_val,
-                channel="backend_sms_gateway" if gateway_enabled else "backend_demo_log",
-                detail=(
-                    "Queued for external SMS gateway."
-                    if gateway_enabled
-                    else "Demo only: backend does not send carrier SMS automatically. Open Device SMS or Share to send."
-                ),
+                status_label=status_label,
+                is_demo_mode=not gateway_enabled,
+                emergency_services_notified=False,
+                google_maps_link=maps_link,
+                prepared_message=prepared_message,
+                contact_statuses=contact_statuses,
+                honest_notice=HONEST_DEMO_NOTICE,
+                created_at=now_iso,
+                updated_at=now_iso,
             )
-            for c in request.contacts
-        ]
+            cls._alerts[alert_id] = alert
+            return alert
 
-        alert = SosAlertResponse(
+        clean_note = request.custom_note.strip() if request.custom_note else None
+        if clean_note == "":
+            clean_note = None
+
+        loc = request.location if request.include_location else None
+        alert_row = SosAlertModel(
             alert_id=alert_id,
+            user_name=request.user_name,
             status=status_val,
             status_label=status_label,
             is_demo_mode=not gateway_enabled,
             emergency_services_notified=False,
+            include_location=request.include_location,
+            latitude=loc.latitude if loc is not None else None,
+            longitude=loc.longitude if loc is not None else None,
+            accuracy_meters=loc.accuracy_meters if loc is not None else None,
+            location=_point_ewkt(loc),
             google_maps_link=maps_link,
             prepared_message=prepared_message,
-            contact_statuses=contact_statuses,
+            custom_note=clean_note,
+            explicit_consent_confirmed=True,
             honest_notice=HONEST_DEMO_NOTICE,
-            created_at=now_iso,
-            updated_at=now_iso,
+            created_at=now_dt,
+            updated_at=now_dt,
+            contact_statuses=[
+                SosContactStatusRecord(
+                    contact_id=c.id,
+                    contact_name=c.name,
+                    phone=c.phone,
+                    status=status_val,
+                    channel=channel_val,
+                    detail=detail_val,
+                    updated_at=now_dt,
+                )
+                for c in request.contacts
+            ],
         )
-        cls._alerts[alert_id] = alert
-        return alert
+        try:
+            db.add(alert_row)
+            if inspect(db.get_bind()).has_table(EmergencyEventRecord.__tablename__):
+                db.add(
+                    EmergencyEventRecord(
+                        id=f"evt_{uuid.uuid4().hex[:12]}",
+                        alert_id=alert_id,
+                        event_type="triggered",
+                        detail=f"Prepared alert for {len(request.contacts)} contact(s).",
+                        location_shared=loc is not None,
+                        created_at=now_dt,
+                    )
+                )
+            db.commit()
+            db.refresh(alert_row)
+        except Exception:
+            db.rollback()
+            raise
+
+        return cls._model_to_response(alert_row)
 
     @classmethod
-    def cancel_alert(cls, alert_id: str, reason: Optional[str] = None) -> SosAlertResponse:
+    def cancel_alert(
+        cls,
+        alert_id: str,
+        reason: Optional[str] = None,
+        db: Optional[Session] = None,
+    ) -> SosAlertResponse:
         """Cancels an active or demo SOS alert."""
         return cls._transition_status(
             alert_id=alert_id,
@@ -150,10 +278,16 @@ class SosService:
             status_label="Cancelled by User",
             detail=reason or "Cancelled before further sharing.",
             notice="SOS alert cancelled. No further automated alerts or background location updates are active.",
+            db=db,
         )
 
     @classmethod
-    def stop_alert(cls, alert_id: str, reason: Optional[str] = None) -> SosAlertResponse:
+    def stop_alert(
+        cls,
+        alert_id: str,
+        reason: Optional[str] = None,
+        db: Optional[Session] = None,
+    ) -> SosAlertResponse:
         """Stops an active SOS alert."""
         return cls._transition_status(
             alert_id=alert_id,
@@ -161,6 +295,7 @@ class SosService:
             status_label="Stopped by User",
             detail=reason or "Alert stopped by user.",
             notice="SOS alert stopped. Location sharing and alert activity have ended.",
+            db=db,
         )
 
     @classmethod
@@ -168,6 +303,7 @@ class SosService:
         cls,
         alert_id: str,
         channel: str = "device_sms",
+        db: Optional[Session] = None,
     ) -> SosAlertResponse:
         """Records user-confirmed handoff to the device's native messaging/share app."""
         return cls._transition_status(
@@ -180,11 +316,67 @@ class SosService:
                 "Police/112 emergency services are NOT notified automatically."
             ),
             channel_override=channel,
+            db=db,
         )
 
     @classmethod
-    def get_alert(cls, alert_id: str) -> Optional[SosAlertResponse]:
-        return cls._alerts.get(alert_id)
+    def get_alert(
+        cls,
+        alert_id: str,
+        db: Optional[Session] = None,
+    ) -> Optional[SosAlertResponse]:
+        if db is None:
+            return cls._alerts.get(alert_id)
+
+        stmt = (
+            select(SosAlertModel)
+            .options(selectinload(SosAlertModel.contact_statuses))
+            .where(SosAlertModel.alert_id == alert_id)
+        )
+        row = db.scalar(stmt)
+        if row is None:
+            return None
+        return cls._model_to_response(row)
+
+    @classmethod
+    def list_recent_events(
+        cls,
+        alert_id: Optional[str] = None,
+        limit: int = 25,
+        db: Optional[Session] = None,
+    ) -> list[dict]:
+        """Returns recent SOS audit events from DB (or empty list in memory-only mode)."""
+        if db is None:
+            alerts = list(cls._alerts.values())
+            if alert_id:
+                alerts = [a for a in alerts if a.alert_id == alert_id]
+            return [
+                {
+                    "id": f"mem_{a.alert_id}",
+                    "alert_id": a.alert_id,
+                    "event_type": a.status,
+                    "detail": a.status_label,
+                    "location_shared": bool(a.include_location and a.google_maps_link),
+                    "created_at": a.updated_at,
+                }
+                for a in reversed(alerts[-limit:])
+            ]
+
+        stmt = select(EmergencyEventRecord).order_by(EmergencyEventRecord.created_at.desc()).limit(limit)
+        if alert_id:
+            stmt = stmt.where(EmergencyEventRecord.alert_id == alert_id)
+        rows = db.scalars(stmt).all()
+        return [
+            {
+                "id": r.id,
+                "alert_id": r.alert_id,
+                "event_type": r.event_type,
+                "detail": r.detail,
+                "location_shared": r.location_shared,
+                "created_at": r.created_at.isoformat(),
+            }
+            for r in rows
+        ]
 
     @classmethod
     def get_gateway_status(cls) -> SosGatewayStatusResponse:
@@ -206,32 +398,76 @@ class SosService:
         detail: str,
         notice: str,
         channel_override: Optional[str] = None,
+        db: Optional[Session] = None,
     ) -> SosAlertResponse:
-        existing = cls._alerts.get(alert_id)
-        if existing is None:
+        if db is None:
+            existing = cls._alerts.get(alert_id)
+            if existing is None:
+                raise KeyError(f"SOS alert '{alert_id}' not found.")
+
+            now_iso = datetime.now(timezone.utc).isoformat()
+            updated_contacts = [
+                SosContactStatus(
+                    contact_id=c.contact_id,
+                    contact_name=c.contact_name,
+                    phone=c.phone,
+                    status=new_status,  # type: ignore[arg-type]
+                    channel=channel_override or c.channel,
+                    detail=detail,
+                )
+                for c in existing.contact_statuses
+            ]
+
+            updated = existing.model_copy(
+                update={
+                    "status": new_status,
+                    "status_label": status_label,
+                    "contact_statuses": updated_contacts,
+                    "honest_notice": notice,
+                    "updated_at": now_iso,
+                }
+            )
+            cls._alerts[alert_id] = updated
+            return updated
+
+        stmt = (
+            select(SosAlertModel)
+            .options(selectinload(SosAlertModel.contact_statuses))
+            .where(SosAlertModel.alert_id == alert_id)
+        )
+        row = db.scalar(stmt)
+        if row is None:
             raise KeyError(f"SOS alert '{alert_id}' not found.")
 
-        now_iso = datetime.now(timezone.utc).isoformat()
-        updated_contacts = [
-            SosContactStatus(
-                contact_id=c.contact_id,
-                contact_name=c.contact_name,
-                phone=c.phone,
-                status=new_status,  # type: ignore[arg-type]
-                channel=channel_override or c.channel,
-                detail=detail,
-            )
-            for c in existing.contact_statuses
-        ]
+        now_dt = datetime.now(timezone.utc)
+        try:
+            row.status = new_status
+            row.status_label = status_label
+            row.honest_notice = notice
+            row.emergency_services_notified = False
+            row.updated_at = now_dt
+            for c in row.contact_statuses:
+                c.status = new_status
+                if channel_override:
+                    c.channel = channel_override
+                c.detail = detail
+                c.updated_at = now_dt
+            if inspect(db.get_bind()).has_table(EmergencyEventRecord.__tablename__):
+                db.add(
+                    EmergencyEventRecord(
+                        id=f"evt_{uuid.uuid4().hex[:12]}",
+                        alert_id=alert_id,
+                        user_id=row.user_id,
+                        event_type=new_status,
+                        detail=detail[:500],
+                        location_shared=bool(row.include_location and row.latitude is not None),
+                        created_at=now_dt,
+                    )
+                )
+            db.commit()
+            db.refresh(row)
+        except Exception:
+            db.rollback()
+            raise
 
-        updated = existing.model_copy(
-            update={
-                "status": new_status,
-                "status_label": status_label,
-                "contact_statuses": updated_contacts,
-                "honest_notice": notice,
-                "updated_at": now_iso,
-            }
-        )
-        cls._alerts[alert_id] = updated
-        return updated
+        return cls._model_to_response(row)

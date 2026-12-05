@@ -124,6 +124,12 @@ class RoutingException implements Exception {
   String toString() => message;
 }
 
+class _CachedRouteEntry {
+  final List<RouteResult> routes;
+  final DateTime cachedAt;
+  const _CachedRouteEntry(this.routes, this.cachedAt);
+}
+
 /// Service that communicates with the OpenStreetMap OSRM foot routing endpoint.
 /// Strictly uses genuine pedestrian/foot walking profiles.
 /// Supports multiple alternative walking routes (Stage 7).
@@ -133,6 +139,15 @@ class RoutingService {
 
   // OpenStreetMap Deutschland dedicated OSRM routed-foot server
   static const String _osrmFootBaseUrl = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot';
+
+  static final Map<String, _CachedRouteEntry> _routeCache = {};
+  static const Duration _routeCacheTtl = Duration(minutes: 5);
+
+  static void clearCache() => _routeCache.clear();
+
+  static String _routeKey(LatLng start, LatLng dest) =>
+      '${start.latitude.toStringAsFixed(4)},${start.longitude.toStringAsFixed(4)}->'
+      '${dest.latitude.toStringAsFixed(4)},${dest.longitude.toStringAsFixed(4)}';
 
   /// Calculates a single walking route between [start] and [destination].
   /// Kept for backward compatibility.
@@ -162,6 +177,14 @@ class RoutingService {
           routeName: 'Direct Path',
         ),
       ];
+    }
+
+    final cacheKey = _routeKey(start, destination);
+    if (client == null) {
+      final cached = _routeCache[cacheKey];
+      if (cached != null && DateTime.now().difference(cached.cachedAt) <= _routeCacheTtl) {
+        return cached.routes;
+      }
     }
 
     final httpClient = client ?? http.Client();
@@ -219,6 +242,10 @@ class RoutingService {
           if (altRoute != null) {
             parsedRoutes.add(altRoute);
           }
+        }
+
+        if (client == null && parsedRoutes.isNotEmpty) {
+          _routeCache[cacheKey] = _CachedRouteEntry(parsedRoutes, DateTime.now());
         }
 
         return parsedRoutes;

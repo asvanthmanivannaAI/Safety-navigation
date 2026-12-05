@@ -2,8 +2,10 @@
 Community Safety Reports Endpoints (Stage 9).
 """
 from typing import Optional
-from fastapi import APIRouter, Header, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
+from sqlalchemy.orm import Session
 
+from app.db.session import get_optional_db
 from app.schemas.community_report import (
     CommunityReportCreateRequest,
     CommunityReportResponse,
@@ -25,10 +27,13 @@ router = APIRouter()
     status_code=status.HTTP_201_CREATED,
     summary="Submit an anonymous community safety report",
 )
-def submit_community_report(request: CommunityReportCreateRequest):
+def submit_community_report(
+    request: CommunityReportCreateRequest,
+    db: Optional[Session] = Depends(get_optional_db),
+):
     """Records a community safety report without storing reporter PII."""
     try:
-        return CommunityReportsService.submit_report(request)
+        return CommunityReportsService.submit_report(request, db=db)
     except DuplicateReportError as e:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -49,6 +54,7 @@ def get_nearby_reports(
     category: Optional[ReportCategoryLiteral] = Query(None, description="Optional category filter"),
     include_expired: bool = Query(False, description="Include expired reports"),
     include_demo: bool = Query(True, description="Include clearly labeled demo sample reports"),
+    db: Optional[Session] = Depends(get_optional_db),
 ):
     return CommunityReportsService.get_nearby_reports(
         latitude=lat,
@@ -57,6 +63,7 @@ def get_nearby_reports(
         category=category,
         include_expired=include_expired,
         include_demo=include_demo,
+        db=db,
     )
 
 
@@ -70,6 +77,7 @@ def update_report_status(
     report_id: str,
     request: ReportStatusUpdateRequest,
     x_moderator_token: Optional[str] = Header(default=None, alias="X-Moderator-Token"),
+    db: Optional[Session] = Depends(get_optional_db),
 ):
     """Transitions status between Pending, Reviewed, and Resolved with moderation guard."""
     try:
@@ -77,6 +85,8 @@ def update_report_status(
             report_id=report_id,
             new_status=request.status,
             moderator_token=x_moderator_token,
+            moderation_note=request.moderation_note,
+            db=db,
         )
     except PermissionError as e:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(e))

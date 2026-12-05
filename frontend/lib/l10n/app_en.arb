@@ -583,7 +583,7 @@
   "sosStatusReady": "READY",
   "sosStatusPending": "PENDING",
   "sosStatusDemoOnly": "DEMO ONLY",
-  "sosStatusSent": "SENT (DEVICE HANDOFF)",
+  "sosStatusSent": "OPENED IN APP (PRESS SEND)",
   "sosStatusFailed": "FAILED",
   "sosStatusCancelled": "CANCELLED",
   "sosStatusStopped": "STOPPED",

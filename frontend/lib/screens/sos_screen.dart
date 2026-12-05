@@ -418,7 +418,7 @@ class _SosScreenState extends State<SosScreen> {
       case SosStatus.demoOnly:
         return SafeStatusTone.amber;
       case SosStatus.sent:
-        return SafeStatusTone.teal;
+        return SafeStatusTone.blue;
       case SosStatus.failed:
         return SafeStatusTone.red;
       case SosStatus.cancelled:

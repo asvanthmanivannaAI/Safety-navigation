@@ -1,12 +1,13 @@
 // ignore_for_file: deprecated_member_use
 
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
+import 'package:maplibre_gl/maplibre_gl.dart' as ml;
 import '../l10n/l10n_helpers.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/safe_common_widgets.dart';
@@ -17,14 +18,25 @@ import '../services/routing_service.dart';
 import '../services/safety_service.dart';
 import '../services/community_reports_service.dart';
 import '../services/help_points_service.dart';
+import '../services/maplibre_overlay_builder.dart';
 import '../widgets/report_hazard_dialog.dart';
 import '../widgets/stage9_map_sheets.dart';
+
+typedef MapScreenWidgetBuilder = Widget Function({
+  required String styleString,
+  required ml.LatLng initialTarget,
+  required double initialZoom,
+  required void Function(ml.MapLibreMapController controller) onMapCreated,
+  required VoidCallback onStyleLoaded,
+  required void Function(math.Point<double> point, ml.LatLng coordinates) onMapClick,
+});
 
 class MapScreen extends StatefulWidget {
   final ValueNotifier<String?>? mapActionNotifier;
   final http.Client? httpClient;
   final Future<LocationResult> Function()? locationFetcher;
   final Future<DirectionsLaunchResult> Function(HelpPoint)? directionsLauncher;
+  final MapScreenWidgetBuilder? mapBuilder;
 
   const MapScreen({
     super.key,
@@ -32,6 +44,7 @@ class MapScreen extends StatefulWidget {
     this.httpClient,
     this.locationFetcher,
     this.directionsLauncher,
+    this.mapBuilder,
   });
 
   @override
@@ -39,7 +52,10 @@ class MapScreen extends StatefulWidget {
 }
 
 class _MapScreenState extends State<MapScreen> {
-  final MapController _mapController = MapController();
+  ml.MapLibreMapController? _mapLibreController;
+  bool _styleLoaded = false;
+  bool _layersInitialized = false;
+  bool _featureTapBound = false;
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
 
@@ -47,7 +63,10 @@ class _MapScreenState extends State<MapScreen> {
   static const LatLng _defaultCenter = LatLng(12.9716, 77.5946); // Fallback center (Bangalore)
   LatLng? _userLocation;
   double? _accuracy;
+  bool _isLocationFallbackOrPoor = false;
+  String _locationSource = 'gps_high';
   bool _isLoadingLocation = true;
+  Future<void>? _activeLocationFuture;
   LocationResult? _locationErrorResult;
   String? _locationErrorMessage;
   LocationErrorType? _locationErrorType;
@@ -71,11 +90,17 @@ class _MapScreenState extends State<MapScreen> {
   RouteComparisonResult? _comparisonResult;
   bool _isLoadingComparison = false;
   bool _showSafetyDetails = false;
+  bool _isRoutePanelExpanded = false;
+  String? _userLocationLabel;
+  bool _isResolvingPlaceName = false;
+  LatLng? _lastReverseGeocodedPos;
+  int _routeRequestSeq = 0;
+  static const Distance _geoDistance = Distance();
 
   // Stage 9: Community Reports & Nearby Help Points state
   NearbyReportsResult? _reportsResult;
-  bool _isLoadingReports = false;
   final bool _showReportMarkers = true;
+  bool _showRiskZones = true;
 
   NearbyHelpPointsResult? _helpPointsResult;
   bool _isLoadingHelpPoints = false;
@@ -99,8 +124,319 @@ class _MapScreenState extends State<MapScreen> {
     _debounceTimer?.cancel();
     _searchController.dispose();
     _searchFocusNode.dispose();
-    _mapController.dispose();
+    _mapLibreController = null;
     super.dispose();
+  }
+
+  static bool get _isFlutterTestEnv =>
+      Platform.environment['FLUTTER_TEST'] == 'true';
+
+  ml.LatLng _toMl(LatLng point) => ml.LatLng(point.latitude, point.longitude);
+
+  void _moveCamera(LatLng target, double zoom) {
+    final controller = _mapLibreController;
+    if (controller == null) return;
+    controller.animateCamera(
+      ml.CameraUpdate.newLatLngZoom(_toMl(target), zoom),
+    );
+  }
+
+  void _onMapLibreCreated(ml.MapLibreMapController controller) {
+    _mapLibreController = controller;
+    _styleLoaded = false;
+    _layersInitialized = false;
+    if (!_featureTapBound) {
+      _featureTapBound = true;
+      controller.onFeatureTapped.add((point, latLng, id, layerId, annotation) {
+        if (!mounted) return;
+        if (id.startsWith('report:')) {
+          final reportId = id.substring('report:'.length);
+          final matches = (_reportsResult?.reports ?? const <CommunityReport>[])
+              .where((r) => r.id == reportId);
+          if (matches.isNotEmpty) {
+            _openReportDetails(matches.first);
+          }
+        } else if (id.startsWith('help:')) {
+          final osmId = id.substring('help:'.length);
+          final matches = (_helpPointsResult?.places ?? const <HelpPoint>[])
+              .where((p) => p.osmId == osmId);
+          if (matches.isNotEmpty) {
+            final place = matches.first;
+            setState(() => _selectedHelpPoint = place);
+            _moveCamera(place.point, 16.5);
+            _syncMapLibreData();
+          }
+        }
+      });
+    }
+  }
+
+  Future<void> _onMapLibreStyleLoaded() async {
+    _styleLoaded = true;
+    await _initAndSyncMapLibreLayers();
+  }
+
+  Future<void> _initAndSyncMapLibreLayers() async {
+    final controller = _mapLibreController;
+    if (!mounted || controller == null || !_styleLoaded) return;
+
+    try {
+      if (!_layersInitialized) {
+        final empty = MapLibreOverlayBuilder.emptyFeatureCollection();
+        await controller.addGeoJsonSource('sr_risk_zones_src', empty);
+        await controller.addGeoJsonSource('sr_user_accuracy_src', empty);
+        await controller.addGeoJsonSource('sr_route_connectors_src', empty);
+        await controller.addGeoJsonSource('sr_routes_alt_src', empty);
+        await controller.addGeoJsonSource('sr_routes_active_src', empty);
+        await controller.addGeoJsonSource('sr_markers_src', empty);
+
+        await controller.addFillLayer(
+          'sr_risk_zones_src',
+          'sr_risk_zones_fill',
+          const ml.FillLayerProperties(
+            fillColor: ['get', 'fillColor'],
+            fillOpacity: ['get', 'fillOpacity'],
+          ),
+        );
+        await controller.addLineLayer(
+          'sr_risk_zones_src',
+          'sr_risk_zones_border',
+          const ml.LineLayerProperties(
+            lineColor: ['get', 'fillColor'],
+            lineOpacity: ['get', 'borderOpacity'],
+            lineWidth: 1.5,
+          ),
+        );
+        await controller.addFillLayer(
+          'sr_user_accuracy_src',
+          'sr_user_accuracy_fill',
+          const ml.FillLayerProperties(
+            fillColor: ['get', 'fillColor'],
+            fillOpacity: ['get', 'fillOpacity'],
+          ),
+        );
+        await controller.addLineLayer(
+          'sr_user_accuracy_src',
+          'sr_user_accuracy_border',
+          const ml.LineLayerProperties(
+            lineColor: ['get', 'fillColor'],
+            lineOpacity: ['get', 'borderOpacity'],
+            lineWidth: 1.4,
+          ),
+        );
+        await controller.addLineLayer(
+          'sr_route_connectors_src',
+          'sr_route_connectors_line',
+          const ml.LineLayerProperties(
+            lineColor: '#475569',
+            lineWidth: 3.0,
+            lineDasharray: [2.0, 2.0],
+            lineCap: 'round',
+          ),
+        );
+        await controller.addLineLayer(
+          'sr_routes_alt_src',
+          'sr_routes_alt_casing',
+          const ml.LineLayerProperties(
+            lineColor: '#0D1B2A',
+            lineOpacity: 0.25,
+            lineWidth: 6.0,
+            lineCap: 'round',
+            lineJoin: 'round',
+          ),
+        );
+        await controller.addLineLayer(
+          'sr_routes_alt_src',
+          'sr_routes_alt_line',
+          const ml.LineLayerProperties(
+            lineColor: ['get', 'color'],
+            lineOpacity: 0.78,
+            lineWidth: 3.8,
+            lineCap: 'round',
+            lineJoin: 'round',
+          ),
+        );
+        await controller.addLineLayer(
+          'sr_routes_active_src',
+          'sr_routes_active_outer',
+          const ml.LineLayerProperties(
+            lineColor: '#FFFFFF',
+            lineOpacity: 0.92,
+            lineWidth: 9.0,
+            lineCap: 'round',
+            lineJoin: 'round',
+          ),
+        );
+        await controller.addLineLayer(
+          'sr_routes_active_src',
+          'sr_routes_active_navy',
+          const ml.LineLayerProperties(
+            lineColor: '#0D1B2A',
+            lineOpacity: 0.70,
+            lineWidth: 7.0,
+            lineCap: 'round',
+            lineJoin: 'round',
+          ),
+        );
+        await controller.addLineLayer(
+          'sr_routes_active_src',
+          'sr_routes_active_core',
+          const ml.LineLayerProperties(
+            lineColor: ['get', 'color'],
+            lineWidth: 5.0,
+            lineCap: 'round',
+            lineJoin: 'round',
+          ),
+        );
+        await controller.addCircleLayer(
+          'sr_markers_src',
+          'sr_markers_circle',
+          const ml.CircleLayerProperties(
+            circleColor: ['get', 'color'],
+            circleRadius: ['get', 'radius'],
+            circleOpacity: ['get', 'opacity'],
+            circleStrokeColor: '#FFFFFF',
+            circleStrokeWidth: 2.2,
+          ),
+        );
+        await controller.addSymbolLayer(
+          'sr_markers_src',
+          'sr_markers_label',
+          const ml.SymbolLayerProperties(
+            textField: ['get', 'label'],
+            textFont: ['Noto Sans Regular'],
+            textSize: 11.5,
+            textColor: '#0D1B2A',
+            textHaloColor: '#FFFFFF',
+            textHaloWidth: 1.5,
+            textOffset: [0.0, -1.5],
+            textAnchor: 'bottom',
+            textAllowOverlap: false,
+            textOptional: true,
+          ),
+        );
+        // Enhance OpenFreeMap Liberty local street & building/POI labels at zoom 14–15+
+        try {
+          await controller.addSymbolLayer(
+            'openmaptiles',
+            'sr_local_street_labels',
+            const ml.SymbolLayerProperties(
+              textField: [
+                'coalesce',
+                ['get', 'name:en'],
+                ['get', 'name:latin'],
+                ['get', 'name'],
+              ],
+              textFont: ['Noto Sans Regular'],
+              textSize: 10.5,
+              textColor: '#475569',
+              textHaloColor: '#FFFFFF',
+              textHaloWidth: 1.2,
+              symbolPlacement: 'line',
+              textAllowOverlap: false,
+            ),
+            sourceLayer: 'transportation_name',
+            belowLayerId: 'sr_risk_zones_fill',
+            minzoom: 14.0,
+          );
+          await controller.addSymbolLayer(
+            'openmaptiles',
+            'sr_local_poi_labels',
+            const ml.SymbolLayerProperties(
+              textField: [
+                'coalesce',
+                ['get', 'name:en'],
+                ['get', 'name:latin'],
+                ['get', 'name'],
+              ],
+              textFont: ['Noto Sans Regular'],
+              textSize: 11.0,
+              textColor: '#334155',
+              textHaloColor: '#FFFFFF',
+              textHaloWidth: 1.3,
+              textAllowOverlap: false,
+              textOptional: true,
+            ),
+            sourceLayer: 'poi',
+            belowLayerId: 'sr_risk_zones_fill',
+            minzoom: 15.0,
+          );
+        } catch (_) {
+          // Non-OpenMapTiles styles safely skip vector source label layers
+        }
+        _layersInitialized = true;
+      }
+
+      await _syncMapLibreData();
+    } catch (_) {
+      // Style may be reloading or controller disposed cleanly
+    }
+  }
+
+  Future<void> _syncMapLibreData() async {
+    final controller = _mapLibreController;
+    if (!mounted || controller == null || !_styleLoaded || !_layersInitialized) {
+      return;
+    }
+
+    try {
+      await controller.setGeoJsonSource(
+        'sr_risk_zones_src',
+        MapLibreOverlayBuilder.buildRiskZonesGeoJson(
+          reports: _reportsResult?.reports ?? const [],
+          showRiskZones: _showRiskZones,
+        ),
+      );
+      await controller.setGeoJsonSource(
+        'sr_user_accuracy_src',
+        MapLibreOverlayBuilder.buildUserAccuracyCircleGeoJson(
+          userLocation: _userLocation,
+          accuracyMeters: _accuracy,
+          isFallbackOrPoor: _isLocationFallbackOrPoor,
+        ),
+      );
+      await controller.setGeoJsonSource(
+        'sr_route_connectors_src',
+        MapLibreOverlayBuilder.buildRouteConnectorsGeoJson(
+          userLocation: _userLocation,
+          destination: _selectedDestination,
+          routes: _availableRoutes,
+          selectedRouteIndex: _selectedRouteIndex,
+        ),
+      );
+      await controller.setGeoJsonSource(
+        'sr_routes_alt_src',
+        MapLibreOverlayBuilder.buildAlternativeRoutesGeoJson(
+          routes: _availableRoutes,
+          selectedRouteIndex: _selectedRouteIndex,
+        ),
+      );
+      await controller.setGeoJsonSource(
+        'sr_routes_active_src',
+        MapLibreOverlayBuilder.buildActiveRouteGeoJson(
+          routes: _availableRoutes,
+          selectedRouteIndex: _selectedRouteIndex,
+          comparison: _comparisonResult,
+        ),
+      );
+      await controller.setGeoJsonSource(
+        'sr_markers_src',
+        MapLibreOverlayBuilder.buildMarkersGeoJson(
+          userLocation: _userLocation,
+          userLocationLabel: _userLocationLabel,
+          userLocationIsFallbackOrPoor: _isLocationFallbackOrPoor,
+          destination: _selectedDestination,
+          reports: _reportsResult?.reports ?? const [],
+          showReports: _showReportMarkers,
+          helpPoints: _helpPointsResult?.places ?? const [],
+          showHelpPoints: _showHelpMarkers,
+          helpPointsCategoryFilter: _helpPointsCategoryFilter,
+          selectedHelpPoint: _selectedHelpPoint,
+        ),
+      );
+    } catch (_) {
+      // Ignore if controller/style was disposed mid-update
+    }
   }
 
   void _onExternalMapAction() {
@@ -115,7 +451,20 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   /// Request permissions and detect the user's current GPS location
-  Future<void> _detectLocation() async {
+  Future<void> _detectLocation() {
+    if (_activeLocationFuture != null) {
+      return _activeLocationFuture!;
+    }
+    final future = _detectLocationInternal();
+    _activeLocationFuture = future;
+    return future.whenComplete(() {
+      if (identical(_activeLocationFuture, future)) {
+        _activeLocationFuture = null;
+      }
+    });
+  }
+
+  Future<void> _detectLocationInternal() async {
     setState(() {
       _isLoadingLocation = true;
       _locationErrorMessage = null;
@@ -128,22 +477,36 @@ class _MapScreenState extends State<MapScreen> {
     if (!mounted) return;
 
     if (result.success && result.position != null) {
+      final isFallbackOrPoor = result.isLastKnownFallback || result.isPoorAccuracy;
       setState(() {
         _isLoadingLocation = false;
         _userLocation = result.position;
         _accuracy = result.accuracy;
+        _isLocationFallbackOrPoor = isFallbackOrPoor;
+        _locationSource = result.source;
         _locationErrorResult = null;
         _locationErrorMessage = null;
       });
 
       _fetchNearbyReports(result.position!);
+      _fetchUserLocationLabel(result.position!);
+      if (!_isFlutterTestEnv || widget.httpClient != null) {
+        _refreshHelpPointsData();
+      }
+
+      // If initial fix was a stale/last-known fallback on a real device, try one
+      // non-blocking fresh high-accuracy refinement in the background.
+      if (widget.locationFetcher == null && result.isLastKnownFallback) {
+        _tryBackgroundFreshGpsRefinement();
+      }
 
       // If user hasn't selected a destination, recenter map to current position
       if (_selectedDestination == null) {
-        _mapController.move(result.position!, _currentZoom);
+        _moveCamera(result.position!, _currentZoom);
       } else if (_availableRoutes.isEmpty && !_isLoadingRoutes) {
         _fetchWalkingRoutes();
       }
+      _syncMapLibreData();
     } else {
       setState(() {
         _isLoadingLocation = false;
@@ -151,6 +514,59 @@ class _MapScreenState extends State<MapScreen> {
         _locationErrorMessage = result.errorMessage;
         _locationErrorType = result.errorType;
       });
+    }
+  }
+
+  Future<void> _tryBackgroundFreshGpsRefinement() async {
+    final fresh = await LocationService.getCurrentLocation(allowFallback: false);
+    if (!mounted || !fresh.success || fresh.position == null) return;
+    setState(() {
+      _userLocation = fresh.position;
+      _accuracy = fresh.accuracy;
+      _isLocationFallbackOrPoor = fresh.isPoorAccuracy;
+      _locationSource = fresh.source;
+    });
+    _fetchUserLocationLabel(fresh.position!);
+    _syncMapLibreData();
+  }
+
+  Future<void> _fetchUserLocationLabel(LatLng pos) async {
+    if (_lastReverseGeocodedPos != null &&
+        _geoDistance.as(LengthUnit.Meter, _lastReverseGeocodedPos!, pos) < 75.0 &&
+        _userLocationLabel != null) {
+      return;
+    }
+
+    if (widget.httpClient == null) {
+      final cached = GeocodingService.getCachedReverseGeocode(pos);
+      if (cached != null) {
+        if (!mounted) return;
+        setState(() {
+          _userLocationLabel = cached.compactLabel;
+          _lastReverseGeocodedPos = pos;
+        });
+        _syncMapLibreData();
+        return;
+      }
+    }
+
+    if (mounted) {
+      setState(() => _isResolvingPlaceName = true);
+    }
+    final rev = await GeocodingService.reverseGeocode(
+      point: pos,
+      client: widget.httpClient,
+    );
+    if (!mounted) return;
+    setState(() {
+      _isResolvingPlaceName = false;
+      if (rev != null) {
+        _userLocationLabel = rev.compactLabel;
+        _lastReverseGeocodedPos = pos;
+      }
+    });
+    if (rev != null) {
+      _syncMapLibreData();
     }
   }
 
@@ -221,15 +637,70 @@ class _MapScreenState extends State<MapScreen> {
       _comparisonResult = null;
       _routeErrorMessage = null;
       _showSafetyDetails = false;
+      _isRoutePanelExpanded = false;
     });
 
     // Smoothly pan map camera to selected destination point
-    _mapController.move(destination.point, 16.0);
+    _moveCamera(destination.point, 16.0);
+    _syncMapLibreData();
 
     // Automatically trigger walking routes calculation if user GPS location is available
     if (_userLocation != null) {
       _fetchWalkingRoutes();
     }
+  }
+
+  /// Previews a safe walking route to a selected Help Point inside SafeRoute
+  /// before offering external Google Maps handoff.
+  void _previewRouteToHelpPoint(HelpPoint place) {
+    final lat = place.point.latitude;
+    final lng = place.point.longitude;
+    if (!lat.isFinite ||
+        !lng.isFinite ||
+        lat < -90 ||
+        lat > 90 ||
+        lng < -180 ||
+        lng > 180 ||
+        (lat == 0.0 && lng == 0.0)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Invalid destination coordinates for ${place.name}.'),
+          backgroundColor: AppTheme.alertRed,
+        ),
+      );
+      return;
+    }
+
+    setState(() {
+      _selectedHelpPoint = null;
+    });
+    _selectDestination(
+      SearchResult(
+        placeId: 'osm_${place.osmId}',
+        name: place.name,
+        displayName: '${place.name} (${place.locationText})',
+        point: place.point,
+        type: place.category,
+      ),
+    );
+  }
+
+  /// Explicitly opens external Google Maps / device map navigation for the
+  /// currently previewed destination.
+  Future<void> _openSelectedDestinationInGoogleMaps() async {
+    final dest = _selectedDestination;
+    if (dest == null) return;
+    final place = HelpPoint(
+      osmId: dest.placeId,
+      name: dest.name,
+      category: (dest.type == 'police' || dest.type == 'hospital')
+          ? dest.type
+          : 'destination',
+      point: dest.point,
+      distanceMeters: 0,
+      locationText: dest.displayName,
+    );
+    await _launchHelpPointDirections(place);
   }
 
   /// Fetches multiple alternative walking routes (Stage 5 & Stage 7)
@@ -247,6 +718,7 @@ class _MapScreenState extends State<MapScreen> {
     }
 
     if (_selectedDestination == null) return;
+    final requestSeq = ++_routeRequestSeq;
 
     setState(() {
       _isLoadingRoutes = true;
@@ -261,9 +733,10 @@ class _MapScreenState extends State<MapScreen> {
       final routes = await RoutingService.getWalkingRoutes(
         start: _userLocation!,
         destination: _selectedDestination!.point,
+        client: widget.httpClient,
       );
 
-      if (!mounted) return;
+      if (!mounted || requestSeq != _routeRequestSeq) return;
 
       setState(() {
         _availableRoutes = routes;
@@ -272,17 +745,18 @@ class _MapScreenState extends State<MapScreen> {
 
       // Fit map camera bounds to encompass all points across all generated routes
       _fitAllRoutesBounds(routes);
+      _syncMapLibreData();
 
       // Evaluate AI safety scores and compare alternatives (Stage 6 & Stage 7)
-      _compareRoutesWithBackend(routes);
+      _compareRoutesWithBackend(routes, requestSeq);
     } on RoutingException catch (e) {
-      if (!mounted) return;
+      if (!mounted || requestSeq != _routeRequestSeq) return;
       setState(() {
         _isLoadingRoutes = false;
         _routeErrorMessage = e.message;
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || requestSeq != _routeRequestSeq) return;
       setState(() {
         _isLoadingRoutes = false;
         _routeErrorMessage = 'Unexpected routing error: $e';
@@ -291,7 +765,7 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   /// Compares all alternative routes using the backend safety-scoring API (Stage 7)
-  Future<void> _compareRoutesWithBackend(List<RouteResult> routes) async {
+  Future<void> _compareRoutesWithBackend(List<RouteResult> routes, int requestSeq) async {
     setState(() {
       _isLoadingComparison = true;
     });
@@ -301,9 +775,10 @@ class _MapScreenState extends State<MapScreen> {
         routes: routes,
         startName: 'Live GPS Location',
         destinationName: _selectedDestination?.name ?? 'Destination',
+        client: widget.httpClient,
       );
 
-      if (!mounted) return;
+      if (!mounted || requestSeq != _routeRequestSeq) return;
 
       setState(() {
         _comparisonResult = result;
@@ -311,8 +786,9 @@ class _MapScreenState extends State<MapScreen> {
         _selectedRouteIndex = result.recommendedRouteIndex;
         _isLoadingComparison = false;
       });
+      _syncMapLibreData();
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || requestSeq != _routeRequestSeq) return;
       setState(() {
         _isLoadingComparison = false;
       });
@@ -331,36 +807,49 @@ class _MapScreenState extends State<MapScreen> {
       if (_selectedDestination != null) allPoints.add(_selectedDestination!.point);
 
       if (allPoints.isNotEmpty) {
-        final bounds = LatLngBounds.fromPoints(allPoints);
-        _mapController.fitCamera(
-          CameraFit.bounds(
-            bounds: bounds,
-            padding: const EdgeInsets.only(
-              left: 48,
-              right: 48,
-              top: 140, // Avoid top search bar & filter chips
-              bottom: 270, // Avoid bottom route comparison card
+        double minLat = allPoints.first.latitude;
+        double maxLat = allPoints.first.latitude;
+        double minLng = allPoints.first.longitude;
+        double maxLng = allPoints.first.longitude;
+        for (final p in allPoints) {
+          if (p.latitude < minLat) minLat = p.latitude;
+          if (p.latitude > maxLat) maxLat = p.latitude;
+          if (p.longitude < minLng) minLng = p.longitude;
+          if (p.longitude > maxLng) maxLng = p.longitude;
+        }
+        _mapLibreController?.animateCamera(
+          ml.CameraUpdate.newLatLngBounds(
+            ml.LatLngBounds(
+              southwest: ml.LatLng(minLat, minLng),
+              northeast: ml.LatLng(maxLat, maxLng),
             ),
+            left: 48,
+            right: 48,
+            top: 140, // Avoid top search bar & filter chips
+            bottom: _isRoutePanelExpanded ? 270 : 155,
           ),
         );
       }
     } catch (_) {
       if (routes.isNotEmpty && routes.first.points.isNotEmpty) {
-        _mapController.move(routes.first.points.first, 15.0);
+        _moveCamera(routes.first.points.first, 15.0);
       }
     }
   }
 
-  /// Selects a specific route option manually (Stage 7)
+  /// Selects a specific route option manually and collapses the sheet (Stage 7)
   void _selectRouteOption(int index) {
     if (index < 0 || index >= _availableRoutes.length) return;
     setState(() {
       _selectedRouteIndex = index;
+      _isRoutePanelExpanded = false;
     });
+    _syncMapLibreData();
   }
 
   /// Clear the active routes while retaining the destination marker
   void _clearRoute() {
+    _routeRequestSeq++;
     setState(() {
       _availableRoutes = [];
       _selectedRouteIndex = 0;
@@ -372,12 +861,14 @@ class _MapScreenState extends State<MapScreen> {
     });
 
     if (_selectedDestination != null) {
-      _mapController.move(_selectedDestination!.point, 16.0);
+      _moveCamera(_selectedDestination!.point, 16.0);
     }
+    _syncMapLibreData();
   }
 
   /// Clear the destination marker, search query, displayed routes, and safety evaluations
   void _clearDestination() {
+    _routeRequestSeq++;
     setState(() {
       _selectedDestination = null;
       _availableRoutes = [];
@@ -394,15 +885,16 @@ class _MapScreenState extends State<MapScreen> {
     });
 
     if (_userLocation != null) {
-      _mapController.move(_userLocation!, _currentZoom);
+      _moveCamera(_userLocation!, _currentZoom);
     }
+    _syncMapLibreData();
   }
 
   /// Recenter the map onto the current user location or trigger detection
   void _recenterMap() {
     if (_userLocation != null) {
       final l10n = LocaleController.l10nOf(context);
-      _mapController.move(_userLocation!, _currentZoom);
+      _moveCamera(_userLocation!, _currentZoom);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(l10n.mapCenteredGpsMsg),
@@ -418,14 +910,14 @@ class _MapScreenState extends State<MapScreen> {
     setState(() {
       _currentZoom = (_currentZoom + 1).clamp(3.0, 19.0);
     });
-    _mapController.move(_mapController.camera.center, _currentZoom);
+    _mapLibreController?.animateCamera(ml.CameraUpdate.zoomIn());
   }
 
   void _zoomOut() {
     setState(() {
       _currentZoom = (_currentZoom - 1).clamp(3.0, 19.0);
     });
-    _mapController.move(_mapController.camera.center, _currentZoom);
+    _mapLibreController?.animateCamera(ml.CameraUpdate.zoomOut());
   }
 
   /// Handles filter chip quick queries (Reports, Police, Hospitals, Safe Routes)
@@ -453,16 +945,15 @@ class _MapScreenState extends State<MapScreen> {
 
   Future<void> _fetchNearbyReports([LatLng? centerOverride]) async {
     final center = centerOverride ?? _userLocation ?? _defaultCenter;
-    setState(() => _isLoadingReports = true);
     final res = await CommunityReportsService.fetchNearbyReports(
       center: center,
       client: widget.httpClient,
     );
     if (!mounted) return;
     setState(() {
-      _isLoadingReports = false;
       _reportsResult = res;
     });
+    _syncMapLibreData();
   }
 
   Future<void> _openSubmitReportDialog() async {
@@ -478,7 +969,7 @@ class _MapScreenState extends State<MapScreen> {
 
     await _fetchNearbyReports(created.point);
     if (!mounted) return;
-    _mapController.move(created.point, _currentZoom);
+    _moveCamera(created.point, _currentZoom);
     final l10n = LocaleController.l10nOf(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -491,19 +982,22 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   Future<void> _openReportsSheet() async {
-    await _fetchNearbyReports();
+    final center = _userLocation ?? _defaultCenter;
+    final initialReports = _reportsResult ??
+        CommunityReportsService.getCachedNearbyReports(center: center);
     if (!mounted) return;
     showNearbyReportsSheet(
       context: context,
-      result: _reportsResult,
-      isLoading: _isLoadingReports,
+      result: initialReports,
+      isLoading: initialReports == null,
+      autoRefreshOnOpen: true,
       onRefresh: () async {
         await _fetchNearbyReports();
         return _reportsResult;
       },
       onOpenReportForm: _openSubmitReportDialog,
       onSelectReport: (report) {
-        _mapController.move(report.point, 16.5);
+        _moveCamera(report.point, 16.5);
         _openReportDetails(report);
       },
     );
@@ -531,18 +1025,27 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   Future<NearbyHelpPointsResult?> _refreshHelpPointsData() async {
-    if (mounted) {
-      setState(() => _isLoadingHelpPoints = true);
-    }
-
     if (_userLocation == null) {
+      if (mounted) setState(() => _isLoadingHelpPoints = true);
       await _detectLocation();
       if (!mounted) return null;
     }
 
     if (_userLocation == null) {
-      setState(() => _isLoadingHelpPoints = false);
+      if (mounted) setState(() => _isLoadingHelpPoints = false);
       return _helpPointsResult;
+    }
+
+    final cached = HelpPointsService.getCachedNearbyHelpPoints(
+      userLocation: _userLocation!,
+    );
+    if (cached != null && mounted) {
+      setState(() {
+        _helpPointsResult = cached;
+      });
+      _syncMapLibreData();
+    } else if (mounted) {
+      setState(() => _isLoadingHelpPoints = true);
     }
 
     final res = await HelpPointsService.fetchNearbyHelpPoints(
@@ -555,32 +1058,38 @@ class _MapScreenState extends State<MapScreen> {
       _isLoadingHelpPoints = false;
       _helpPointsResult = res;
     });
+    _syncMapLibreData();
     return res;
   }
 
   Future<void> _openHelpPointsSheet({String? categoryFilter}) async {
     setState(() => _helpPointsCategoryFilter = categoryFilter);
-
-    final refreshed = await _refreshHelpPointsData();
+    final initialHelp = _helpPointsResult ??
+        (_userLocation != null
+            ? HelpPointsService.getCachedNearbyHelpPoints(userLocation: _userLocation!)
+            : null);
     if (!mounted) return;
 
     showNearbyHelpPointsSheet(
       context: context,
-      result: refreshed ?? _helpPointsResult,
-      isLoading: false,
-      hasLocation: _userLocation != null,
+      result: initialHelp,
+      isLoading: initialHelp == null,
+      hasLocation: _userLocation != null || _isLoadingLocation,
       categoryFilter: _helpPointsCategoryFilter,
+      autoRefreshOnOpen: true,
       onFilterChanged: (cat) {
         if (mounted) {
           setState(() => _helpPointsCategoryFilter = cat);
+          _syncMapLibreData();
         }
       },
       onRefresh: _refreshHelpPointsData,
       onSelectPlace: (place) {
         setState(() => _selectedHelpPoint = place);
-        _mapController.move(place.point, 16.5);
+        _moveCamera(place.point, 16.5);
+        _syncMapLibreData();
       },
-      onOpenDirections: _launchHelpPointDirections,
+      onOpenDirections: _previewRouteToHelpPoint,
     );
   }
 
@@ -632,141 +1141,28 @@ class _MapScreenState extends State<MapScreen> {
           final maxBottomOverlayHeight = math.max(200.0, constraints.maxHeight - 136);
           return Stack(
             children: [
-          // 1. OpenStreetMap Tile Layer, Multi-Route Polylines & Markers
-          FlutterMap(
-            mapController: _mapController,
-            options: MapOptions(
-              initialCenter: centerPosition,
-              initialZoom: _currentZoom,
-              minZoom: 3.0,
-              maxZoom: 19.0,
-              onTap: (_, _) {
-                // Tapping map dismisses suggestion dropdown and unfocuses search
-                if (_showSuggestions) {
-                  setState(() => _showSuggestions = false);
-                  _searchFocusNode.unfocus();
-                }
-              },
-              onPositionChanged: (camera, hasGesture) {
-                if (hasGesture) {
-                  _currentZoom = camera.zoom;
-                }
-              },
-            ),
-            children: [
-              TileLayer(
-                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                userAgentPackageName: 'com.saferoute.saferoute_app',
-                maxZoom: 19,
-              ),
-
-              // Stage 7: Multi-Route Polyline Layer (Displays All Available Routes in Distinct Colors)
-              if (_availableRoutes.isNotEmpty)
-                PolylineLayer(
-                  polylines: _buildMultiRoutePolylines(),
+          // 1. MapLibre Vector Map (OpenFreeMap Liberty) + Attribution
+          _buildMapLibreCanvas(centerPosition),
+          Positioned(
+            left: 10,
+            bottom: 6,
+            child: IgnorePointer(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.84),
+                  borderRadius: BorderRadius.circular(6),
                 ),
-
-              // Markers Layer: User GPS, Community Reports, Nearby Help Points & Destination Pin
-              MarkerLayer(
-                markers: [
-                  // User Live GPS Marker
-                  if (_userLocation != null)
-                    Marker(
-                      point: _userLocation!,
-                      width: 64,
-                      height: 64,
-                      child: _buildLiveUserMarker(),
-                    ),
-
-                  // Stage 9: Community Safety Report Markers (Unverified)
-                  if (_showReportMarkers && _reportsResult != null)
-                    ..._reportsResult!.reports.map(
-                      (report) => Marker(
-                        point: report.point,
-                        width: 40,
-                        height: 40,
-                        child: GestureDetector(
-                          onTap: () => _openReportDetails(report),
-                          child: Opacity(
-                            opacity: report.isStale ? 0.65 : 1.0,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: categoryInfoFor(report.category).color,
-                                shape: BoxShape.circle,
-                                border: Border.all(color: Colors.white, width: 2),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.25),
-                                    blurRadius: 4,
-                                  ),
-                                ],
-                              ),
-                              child: Icon(
-                                categoryInfoFor(report.category).icon,
-                                color: Colors.white,
-                                size: 18,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                  // Stage 9: Nearby OpenStreetMap Help Points (Police & Hospitals)
-                  if (_showHelpMarkers && _helpPointsResult != null)
-                    ..._helpPointsResult!.places.where((p) {
-                      if (_helpPointsCategoryFilter == 'police') return p.isPolice;
-                      if (_helpPointsCategoryFilter == 'hospital') return !p.isPolice;
-                      return true;
-                    }).map((place) {
-                      final isSelected = _selectedHelpPoint?.osmId == place.osmId;
-                      final bgColor = place.isPolice ? AppTheme.infoBlue : AppTheme.alertRed;
-                      return Marker(
-                        point: place.point,
-                        width: isSelected ? 48 : 40,
-                        height: isSelected ? 48 : 40,
-                        child: GestureDetector(
-                          onTap: () {
-                            setState(() => _selectedHelpPoint = place);
-                            _mapController.move(place.point, 16.5);
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: bgColor,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: isSelected ? AppTheme.primaryNavy : Colors.white,
-                                width: isSelected ? 3 : 2.5,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.24),
-                                  blurRadius: 6,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: Icon(
-                              place.isPolice ? Icons.local_police_rounded : Icons.local_hospital_rounded,
-                              color: Colors.white,
-                              size: isSelected ? 22 : 18,
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
-
-                  // Destination Marker
-                  if (_selectedDestination != null)
-                    Marker(
-                      point: _selectedDestination!.point,
-                      width: 140,
-                      height: 80,
-                      child: _buildDestinationMarker(_selectedDestination!),
-                    ),
-                ],
+                child: const Text(
+                  MapLibreOverlayBuilder.attributionText,
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: AppTheme.textMuted,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
               ),
-            ],
+            ),
           ),
 
           // 2. Top Destination Search Bar & Category Filter Chips
@@ -989,6 +1385,26 @@ class _MapScreenState extends State<MapScreen> {
               left: 14,
               right: 14,
               child: _buildLocationErrorBanner(),
+            )
+          else if (!_isLoadingLocation &&
+              !_showSuggestions &&
+              (_isLocationFallbackOrPoor || _isResolvingPlaceName || _isLoadingHelpPoints))
+            Positioned(
+              top: 118,
+              left: 14,
+              child: IgnorePointer(
+                child: SafeStatusPill(
+                  label: _isLocationFallbackOrPoor
+                      ? 'GPS accuracy is low (~${(_accuracy ?? 0).round()}m). Improving location...'
+                      : (_isResolvingPlaceName
+                          ? 'Identifying nearby places...'
+                          : 'Loading emergency help points...'),
+                  tone: _isLocationFallbackOrPoor ? SafeStatusTone.amber : SafeStatusTone.blue,
+                  icon: _isLocationFallbackOrPoor
+                      ? Icons.gps_not_fixed_rounded
+                      : Icons.explore_rounded,
+                ),
+              ),
             ),
 
           // 6 & 7. Unified Bottom Controls + Active Card Stack (prevents control/card overlap)
@@ -1029,7 +1445,7 @@ class _MapScreenState extends State<MapScreen> {
                             FloatingActionButton.extended(
                               key: const ValueKey('map_nearby_help_btn'),
                               heroTag: 'btn_nearby_help',
-                              onPressed: _isLoadingHelpPoints ? null : () => _openHelpPointsSheet(),
+                              onPressed: () => _openHelpPointsSheet(),
                               backgroundColor: AppTheme.primaryNavy,
                               foregroundColor: Colors.white,
                               elevation: 3,
@@ -1085,6 +1501,20 @@ class _MapScreenState extends State<MapScreen> {
                           ),
                           const SizedBox(height: 8),
                           _buildMapActionButton(
+                            icon: _showRiskZones
+                                ? Icons.layers_rounded
+                                : Icons.layers_outlined,
+                            tooltip: 'Toggle Safety Risk Zones',
+                            iconColor: _showRiskZones
+                                ? AppTheme.warningAmber
+                                : AppTheme.textMuted,
+                            onTap: () {
+                              setState(() => _showRiskZones = !_showRiskZones);
+                              _syncMapLibreData();
+                            },
+                          ),
+                          const SizedBox(height: 8),
+                          _buildMapActionButton(
                             icon: Icons.my_location_rounded,
                             tooltip: l10n.mapRecenterTooltip,
                             iconColor: _userLocation != null ? AppTheme.accentTeal : AppTheme.alertRed,
@@ -1113,169 +1543,60 @@ class _MapScreenState extends State<MapScreen> {
     );
   }
 
-  /// Builds polylines for all available route options using clearly distinguishable colors (Stage 7)
-  List<Polyline> _buildMultiRoutePolylines() {
-    final polylines = <Polyline>[];
+  Widget _buildMapLibreCanvas(LatLng centerPosition) {
+    final target = _toMl(centerPosition);
+    void handleMapClick(math.Point<double> _, ml.LatLng _) {
+      if (_showSuggestions) {
+        setState(() => _showSuggestions = false);
+        _searchFocusNode.unfocus();
+      }
+    }
 
-    // Colors for unselected alternative paths
-    final alternativeColors = [
-      const Color(0xFF6366F1), // Indigo
-      const Color(0xFF64748B), // Slate
-      const Color(0xFF0284C7), // Sky Blue
-    ];
-
-    // 1. Draw all UNSELECTED alternative routes first (underneath)
-    for (int i = 0; i < _availableRoutes.length; i++) {
-      if (i == _selectedRouteIndex) continue;
-      final route = _availableRoutes[i];
-      final color = alternativeColors[i % alternativeColors.length];
-
-      // Muted border line
-      polylines.add(
-        Polyline(
-          points: route.points,
-          strokeWidth: 5.5,
-          color: AppTheme.primaryNavy.withValues(alpha: 0.35),
-        ),
+    if (widget.mapBuilder != null) {
+      return widget.mapBuilder!(
+        styleString: MapLibreOverlayBuilder.libertyStyleUrl,
+        initialTarget: target,
+        initialZoom: _currentZoom,
+        onMapCreated: _onMapLibreCreated,
+        onStyleLoaded: _onMapLibreStyleLoaded,
+        onMapClick: handleMapClick,
       );
-      // Muted route line
-      polylines.add(
-        Polyline(
-          points: route.points,
-          strokeWidth: 3.5,
-          color: color.withValues(alpha: 0.75),
+    }
+
+    if (_isFlutterTestEnv) {
+      return GestureDetector(
+        key: const ValueKey('maplibre_test_placeholder'),
+        onTap: () => handleMapClick(const math.Point(0, 0), target),
+        child: const SizedBox.expand(
+          child: ColoredBox(color: Color(0xFFF1F5F9)),
         ),
       );
     }
 
-    // 2. Draw the CURRENTLY SELECTED route ON TOP with prominent highlight
-    if (_selectedRouteIndex < _availableRoutes.length) {
-      final selectedRoute = _availableRoutes[_selectedRouteIndex];
-      final scoredOption = (_comparisonResult != null &&
-              _selectedRouteIndex < _comparisonResult!.routes.length)
-          ? _comparisonResult!.routes[_selectedRouteIndex]
-          : null;
-
-      final highlightColor = scoredOption?.riskColor ?? AppTheme.accentTeal;
-
-      // Outer bold navy outline for high contrast
-      polylines.add(
-        Polyline(
-          points: selectedRoute.points,
-          strokeWidth: 7.0,
-          color: AppTheme.primaryNavy.withValues(alpha: 0.65),
-        ),
-      );
-      // Vivid active route core path
-      polylines.add(
-        Polyline(
-          points: selectedRoute.points,
-          strokeWidth: 5.0,
-          color: highlightColor,
-        ),
-      );
-    }
-
-    return polylines;
-  }
-
-  /// Live User Pulsing GPS Marker
-  Widget _buildLiveUserMarker() {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Container(
-          width: 56,
-          height: 56,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppTheme.accentTeal.withValues(alpha: 0.16),
-          ),
-        ),
-        Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppTheme.accentTeal.withValues(alpha: 0.30),
-          ),
-        ),
-        Container(
-          width: 22,
-          height: 22,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppTheme.accentTeal,
-            border: Border.all(color: Colors.white, width: 3),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.28),
-                blurRadius: 6,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-        ),
-      ],
+    return ml.MapLibreMap(
+      styleString: MapLibreOverlayBuilder.libertyStyleUrl,
+      initialCameraPosition: ml.CameraPosition(
+        target: target,
+        zoom: _currentZoom,
+      ),
+      minMaxZoomPreference: const ml.MinMaxZoomPreference(3.0, 19.0),
+      myLocationEnabled: false,
+      compassEnabled: true,
+      trackCameraPosition: true,
+      attributionButtonPosition: ml.AttributionButtonPosition.topLeft,
+      onMapCreated: _onMapLibreCreated,
+      onStyleLoadedCallback: _onMapLibreStyleLoaded,
+      onMapClick: handleMapClick,
+      onCameraIdle: () {
+        final zoom = _mapLibreController?.cameraPosition?.zoom;
+        if (zoom != null && mounted) {
+          _currentZoom = zoom;
+        }
+      },
     );
   }
 
-  /// Destination Marker with Title Chip
-  Widget _buildDestinationMarker(SearchResult destination) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(
-            color: AppTheme.primaryNavy,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.85), width: 1.5),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.24),
-                blurRadius: 6,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Text(
-            destination.name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-        const SizedBox(height: 3),
-        Container(
-          padding: const EdgeInsets.all(5),
-          decoration: BoxDecoration(
-            color: AppTheme.alertRed,
-            shape: BoxShape.circle,
-            border: Border.all(color: Colors.white, width: 2.5),
-            boxShadow: [
-              BoxShadow(
-                color: AppTheme.alertRed.withValues(alpha: 0.4),
-                blurRadius: 8,
-                offset: const Offset(0, 3),
-              ),
-            ],
-          ),
-          child: const Icon(
-            Icons.flag_rounded,
-            color: Colors.white,
-            size: 17,
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// Bottom Card: Multi-Route Comparison, Safe Route Recommendation & Switcher (Stage 7)
+  /// Bottom Card: Collapsible Mobile Route Panel + Expandable Multi-Route Sheet
   Widget _buildActiveDestinationOrMultiRouteCard() {
     final l10n = LocaleController.l10nOf(context);
     final destination = _selectedDestination!;
@@ -1289,7 +1610,173 @@ class _MapScreenState extends State<MapScreen> {
         ? _comparisonResult!.routes[_selectedRouteIndex]
         : null;
 
+    // Default Collapsed State when routes are ready
+    if (hasRoutes && currentRoute != null && !_isRoutePanelExpanded) {
+      final routeCountLabel = _availableRoutes.length == 1
+          ? '1 route'
+          : '${_availableRoutes.length} routes';
+      return SafeSurfaceCard(
+        key: const ValueKey('collapsed_route_panel'),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        borderRadius: AppTheme.radiusCard,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InkWell(
+              key: const ValueKey('expand_route_panel_tap'),
+              onTap: () => setState(() => _isRoutePanelExpanded = true),
+              borderRadius: BorderRadius.circular(10),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: AppTheme.accentTeal.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Icon(
+                      Icons.alt_route_rounded,
+                      color: AppTheme.accentTeal,
+                      size: 18,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            const Text(
+                              'Available Routes',
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.primaryNavy,
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                              decoration: BoxDecoration(
+                                color: AppTheme.backgroundLight,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: AppTheme.borderHairline),
+                              ),
+                              child: Text(
+                                routeCountLabel,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppTheme.textMuted,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          destination.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            color: AppTheme.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.keyboard_arrow_up_rounded,
+                    color: AppTheme.primaryNavy,
+                    size: 22,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                SafeStatusPill(
+                  label: l10n.formatRouteDistance(currentRoute.distanceMeters),
+                  tone: SafeStatusTone.teal,
+                  icon: Icons.straighten_rounded,
+                ),
+                SafeStatusPill(
+                  label: l10n.formatRouteDuration(currentRoute.durationSeconds),
+                  tone: SafeStatusTone.neutral,
+                  icon: Icons.directions_walk_rounded,
+                ),
+                if (scoredOption != null)
+                  SafeStatusPill(
+                    label: '${scoredOption.safetyScore}/100',
+                    tone: scoredOption.safetyScore >= 75
+                        ? SafeStatusTone.teal
+                        : (scoredOption.safetyScore >= 50
+                            ? SafeStatusTone.amber
+                            : SafeStatusTone.red),
+                    icon: Icons.shield_rounded,
+                  )
+                else if (_isLoadingComparison)
+                  const Text(
+                    'Scoring...',
+                    style: TextStyle(fontSize: 11.5, color: AppTheme.textMuted),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: () => _fitAllRoutesBounds(_availableRoutes),
+                  icon: const Icon(Icons.crop_free_rounded, size: 14),
+                  label: Text(l10n.mapFitMap, style: const TextStyle(fontSize: 11.5)),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ),
+                OutlinedButton.icon(
+                  onPressed: _clearRoute,
+                  icon: const Icon(Icons.layers_clear_rounded, size: 14),
+                  label: Text(l10n.mapClearRoutes, style: const TextStyle(fontSize: 11.5)),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppTheme.textDark,
+                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ),
+                ElevatedButton.icon(
+                  key: const ValueKey('open_google_maps_btn'),
+                  onPressed: _openSelectedDestinationInGoogleMaps,
+                  icon: const Icon(Icons.open_in_new_rounded, size: 14),
+                  label: const Text('Open in Google Maps', style: TextStyle(fontSize: 11.5)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primaryNavy,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
+
     return SafeSurfaceCard(
+      key: const ValueKey('expanded_route_panel'),
       padding: EdgeInsets.zero,
       borderRadius: AppTheme.radiusCard,
       child: ConstrainedBox(
@@ -1302,7 +1789,7 @@ class _MapScreenState extends State<MapScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header Row: Destination Name and Clear Action
+              // Header Row: Destination Name, Collapse (when routes ready), and Clear Action
               Row(
                 children: [
                   Container(
@@ -1337,6 +1824,14 @@ class _MapScreenState extends State<MapScreen> {
                       ],
                     ),
                   ),
+                  if (hasRoutes)
+                    IconButton(
+                      key: const ValueKey('collapse_route_panel_btn'),
+                      tooltip: 'Collapse routes',
+                      onPressed: () => setState(() => _isRoutePanelExpanded = false),
+                      icon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppTheme.primaryNavy),
+                      visualDensity: VisualDensity.compact,
+                    ),
                   TextButton(
                     onPressed: _clearDestination,
                     style: TextButton.styleFrom(
@@ -1482,6 +1977,18 @@ class _MapScreenState extends State<MapScreen> {
                             visualDensity: VisualDensity.compact,
                           ),
                         ),
+                        ElevatedButton.icon(
+                          key: const ValueKey('open_google_maps_btn'),
+                          onPressed: _openSelectedDestinationInGoogleMaps,
+                          icon: const Icon(Icons.open_in_new_rounded, size: 15),
+                          label: const Text('Open in Google Maps', style: TextStyle(fontSize: 12)),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppTheme.primaryNavy,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -1521,6 +2028,16 @@ class _MapScreenState extends State<MapScreen> {
                   icon: Icons.warning_amber_rounded,
                   actionLabel: l10n.commonRetry,
                   onActionTap: _fetchWalkingRoutes,
+                ),
+                const SizedBox(height: 8),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: OutlinedButton.icon(
+                    key: const ValueKey('open_google_maps_fallback_btn'),
+                    onPressed: _openSelectedDestinationInGoogleMaps,
+                    icon: const Icon(Icons.open_in_new_rounded, size: 15),
+                    label: const Text('Open in Google Maps', style: TextStyle(fontSize: 12)),
+                  ),
                 ),
               ]
               // State D: Destination Ready (No route requested yet)
@@ -2077,13 +2594,26 @@ class _MapScreenState extends State<MapScreen> {
               ],
             ),
             const SizedBox(height: 6),
+            if (gpsAcquired && _userLocationLabel != null && _userLocationLabel!.isNotEmpty) ...[
+              Text(
+                _userLocationLabel!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: AppTheme.primaryNavy,
+                ),
+              ),
+              const SizedBox(height: 2),
+            ],
             Text(
               gpsAcquired
-                  ? l10n.mapCoordsAccuracy(
+                  ? '${l10n.mapCoordsAccuracy(
                       _userLocation!.latitude.toStringAsFixed(5),
                       _userLocation!.longitude.toStringAsFixed(5),
                       (_accuracy ?? 0).round(),
-                    )
+                    )} • ${_locationSource == 'last_known' ? 'Last-known' : (_isLocationFallbackOrPoor ? 'Low accuracy' : 'Fresh GPS')}'
                   : l10n.mapDetectGpsHint,
               style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
             ),
@@ -2202,9 +2732,9 @@ class _MapScreenState extends State<MapScreen> {
                     backgroundColor: AppTheme.accentTeal,
                     foregroundColor: Colors.white,
                   ),
-                  onPressed: () => _launchHelpPointDirections(place),
-                  icon: const Icon(Icons.directions_rounded, size: 18),
-                  label: Text(l10n.mapOpenDirections, style: const TextStyle(fontSize: 13)),
+                  onPressed: () => _previewRouteToHelpPoint(place),
+                  icon: const Icon(Icons.alt_route_rounded, size: 18),
+                  label: Text(l10n.mapCompareSafeRoutes, style: const TextStyle(fontSize: 13)),
                 ),
                 OutlinedButton(
                   onPressed: () => _openHelpPointsSheet(categoryFilter: _helpPointsCategoryFilter),

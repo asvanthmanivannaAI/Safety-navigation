@@ -1006,12 +1006,12 @@ void main() {
       expect(smsOpened, false);
       expect(dialerOpened, false);
 
-      // 5. User-confirmed Device SMS handoff transitions to SENT (DEVICE HANDOFF)
+      // 5. User-confirmed Device SMS handoff transitions to OPENED IN APP (PRESS SEND)
       await tester.ensureVisible(find.byKey(const ValueKey('sos_device_sms_btn')));
       await tester.tap(find.byKey(const ValueKey('sos_device_sms_btn')));
       await tester.pumpAndSettle();
       expect(smsOpened, true);
-      expect(find.text('SENT (DEVICE HANDOFF)'), findsWidgets);
+      expect(find.text('OPENED IN APP (PRESS SEND)'), findsWidgets);
 
       // 6. Stop active alert
       await tester.ensureVisible(find.byKey(const ValueKey('sos_stop_alert_btn')));
@@ -1712,6 +1712,101 @@ void main() {
       bool simulateLaunchFailure = false;
 
       final mockClient = MockClient((request) async {
+        if (request.url.host.contains('routing.openstreetmap.de')) {
+          return http.Response(
+            jsonEncode({
+              'code': 'Ok',
+              'routes': [
+                {
+                  'distance': 1200.0,
+                  'duration': 900.0,
+                  'geometry': {
+                    'coordinates': [
+                      [-122.0840, 37.4220],
+                      [-122.0830, 37.4100],
+                      [-122.081646, 37.395615],
+                    ],
+                  },
+                },
+                {
+                  'distance': 950.0,
+                  'duration': 720.0,
+                  'geometry': {
+                    'coordinates': [
+                      [-122.0840, 37.4220],
+                      [-122.0825, 37.4080],
+                      [-122.081646, 37.395615],
+                    ],
+                  },
+                },
+              ],
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }
+        if (request.url.path.contains('/safety/compare-routes')) {
+          return http.Response(
+            jsonEncode({
+              'recommended_route_index': 0,
+              'recommendation_reason': 'Well-lit main corridor with nearby help points.',
+              'routes': [
+                {
+                  'route_index': 0,
+                  'route_name': 'Route 1',
+                  'safety_score': 84,
+                  'risk_level': 'Low Risk',
+                  'color_code': '#00A896',
+                  'recommendation_reason': 'Higher street lighting and lower report density.',
+                  'distance_meters': 1200.0,
+                  'duration_seconds': 900.0,
+                  'is_recommended': true,
+                  'factors': [
+                    {
+                      'factor_id': 'street_lighting',
+                      'name': 'Street Lighting',
+                      'score': 88.0,
+                      'weight': 0.25,
+                      'weighted_score': 22.0,
+                      'rating': 'Good',
+                      'details': 'Main avenue lighting.',
+                      'is_simulated': true,
+                    },
+                  ],
+                  'safety_tips': ['Stay on well-lit sidewalks.'],
+                },
+                {
+                  'route_index': 1,
+                  'route_name': 'Route 2',
+                  'safety_score': 66,
+                  'risk_level': 'Medium Risk',
+                  'color_code': '#F59E0B',
+                  'recommendation_reason': 'Shorter shortcut with fewer lit segments.',
+                  'distance_meters': 950.0,
+                  'duration_seconds': 720.0,
+                  'is_recommended': false,
+                  'factors': [
+                    {
+                      'factor_id': 'street_lighting',
+                      'name': 'Street Lighting',
+                      'score': 62.0,
+                      'weight': 0.25,
+                      'weighted_score': 15.5,
+                      'rating': 'Moderate',
+                      'details': 'Side street segments.',
+                      'is_simulated': true,
+                    },
+                  ],
+                  'safety_tips': ['Share live route if walking late.'],
+                },
+              ],
+              'disclaimer': 'Advisory safety score only.',
+              'data_notice': 'Simulated road & lighting factors.',
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }
         if (request.url.path.contains('/help-points/nearby')) {
           return http.Response(
             jsonEncode({
@@ -1727,8 +1822,19 @@ void main() {
                   'source': 'OpenStreetMap',
                   'is_verified_open': false,
                 },
+                {
+                  'osm_id': 'node/99887766',
+                  'name': 'El Camino Hospital',
+                  'category': 'Hospital',
+                  'latitude': 37.3689,
+                  'longitude': -122.0795,
+                  'distance_meters': 4200.0,
+                  'location_text': 'Grant Road, Mountain View',
+                  'source': 'OpenStreetMap',
+                  'is_verified_open': false,
+                },
               ],
-              'total_count': 1,
+              'total_count': 2,
               'radius_meters': 8000.0,
               'data_available': true,
               'source_notice': 'Source: OpenStreetMap',
@@ -1784,19 +1890,136 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      // Success tap passes exact HelpPoint coordinates
+      // Requesting directions previews the route inside SafeRoute WITHOUT opening Google Maps
       await tester.tap(find.byKey(const ValueKey('help_point_directions_btn')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(launchedPlace, isNull);
+      // Collapsed route panel is shown by default with summary metrics
+      expect(find.byKey(const ValueKey('collapsed_route_panel')), findsOneWidget);
+      expect(find.text('Available Routes'), findsOneWidget);
+      expect(find.text('2 routes'), findsOneWidget);
+      expect(find.byKey(const ValueKey('open_google_maps_btn')), findsOneWidget);
+      expect(find.text('1.2 km'), findsOneWidget);
+      expect(find.text('15 mins'), findsOneWidget);
+      expect(find.textContaining('84'), findsWidgets);
+
+      // Expand route panel -> select Route 2 -> panel automatically collapses
+      await tester.tap(find.byKey(const ValueKey('expand_route_panel_tap')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.byKey(const ValueKey('expanded_route_panel')), findsOneWidget);
+
+      await tester.tap(find.text('Route 2'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.byKey(const ValueKey('collapsed_route_panel')), findsOneWidget);
+      expect(find.text('950 m'), findsOneWidget);
+      expect(find.text('12 mins'), findsOneWidget);
+
+      // Explicit "Open in Google Maps" launches external navigation with exact coordinates
+      await tester.ensureVisible(find.byKey(const ValueKey('open_google_maps_btn')));
+      await tester.tap(find.byKey(const ValueKey('open_google_maps_btn')));
       await tester.pump();
       expect(launchedPlace?.point.latitude, closeTo(37.395615, 0.0001));
       expect(launchedPlace?.point.longitude, closeTo(-122.081646, 0.0001));
 
       // Failure tap displays helpful snackbar + Copy Link action
       simulateLaunchFailure = true;
-      await tester.tap(find.byKey(const ValueKey('help_point_directions_btn')));
+      await tester.tap(find.byKey(const ValueKey('open_google_maps_btn')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
       expect(find.text('No browser or map app available.'), findsOneWidget);
       expect(find.text('Copy Link'), findsOneWidget);
+
+      // Dismiss SnackBar and clear routes to reset the in-app preview
+      ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first)).hideCurrentSnackBar();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Clear Routes'));
+      await tester.tap(find.text('Clear Routes'));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('open_google_maps_btn')), findsNothing);
+    });
+
+    testWidgets('Hospital selection previews route in-app and handles OSRM routing failure gracefully', (WidgetTester tester) async {
+      HelpPoint? launchedPlace;
+      final failRouteClient = MockClient((request) async {
+        if (request.url.host.contains('routing.openstreetmap.de')) {
+          return http.Response('Service Unavailable', 503);
+        }
+        if (request.url.path.contains('/help-points/nearby')) {
+          return http.Response(
+            jsonEncode({
+              'places': [
+                {
+                  'osm_id': 'node/99887766',
+                  'name': 'El Camino Hospital',
+                  'category': 'Hospital',
+                  'latitude': 37.3689,
+                  'longitude': -122.0795,
+                  'distance_meters': 4200.0,
+                  'location_text': 'Grant Road, Mountain View',
+                  'source': 'OpenStreetMap',
+                  'is_verified_open': false,
+                },
+              ],
+              'total_count': 1,
+              'radius_meters': 8000.0,
+              'data_available': true,
+              'source_notice': 'Source: OpenStreetMap',
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }
+        return http.Response(
+          jsonEncode({
+            'reports': [],
+            'total_count': 0,
+            'radius_meters': 5000.0,
+            'has_demo_data': false,
+            'disclaimer': 'Unverified reports.',
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: MapScreen(
+            httpClient: failRouteClient,
+            locationFetcher: () async => LocationResult(
+              success: true,
+              position: const LatLng(37.4220, -122.0840),
+              accuracy: 10.0,
+            ),
+            directionsLauncher: (place) async {
+              launchedPlace = place;
+              return const DirectionsLaunchResult(success: true, launchedVia: 'browser');
+            },
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      await tester.tap(find.byKey(const ValueKey('map_nearby_help_btn')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      await tester.tap(find.text('El Camino Hospital'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      await tester.tap(find.byKey(const ValueKey('help_point_directions_btn')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(launchedPlace, isNull);
+      expect(find.byKey(const ValueKey('open_google_maps_fallback_btn')), findsOneWidget);
     });
   });
 }

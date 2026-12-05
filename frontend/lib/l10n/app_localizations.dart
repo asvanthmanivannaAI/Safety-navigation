@@ -2545,7 +2545,7 @@ abstract class AppLocalizations {
   /// No description provided for @sosStatusSent.
   ///
   /// In en, this message translates to:
-  /// **'SENT (DEVICE HANDOFF)'**
+  /// **'OPENED IN APP (PRESS SEND)'**
   String get sosStatusSent;
 
   /// No description provided for @sosStatusFailed.

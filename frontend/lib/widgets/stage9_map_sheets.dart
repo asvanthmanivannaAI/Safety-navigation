@@ -387,10 +387,12 @@ void showNearbyHelpPointsSheet({
   required Future<NearbyHelpPointsResult?> Function() onRefresh,
   required ValueChanged<HelpPoint> onSelectPlace,
   required ValueChanged<HelpPoint> onOpenDirections,
+  bool autoRefreshOnOpen = false,
 }) {
   NearbyHelpPointsResult? currentResult = result;
   String? currentFilter = categoryFilter;
   bool loading = isLoading;
+  bool didAutoRefresh = false;
 
   showModalBottomSheet<void>(
     context: context,
@@ -402,8 +404,8 @@ void showNearbyHelpPointsSheet({
     builder: (ctx) {
       return StatefulBuilder(
         builder: (sheetCtx, setSheetState) {
-          Future<void> triggerRefresh() async {
-            if (loading) return;
+          Future<void> triggerRefresh({bool force = false}) async {
+            if (loading && !force) return;
             setSheetState(() => loading = true);
             final refreshed = await onRefresh();
             if (!sheetCtx.mounted) return;
@@ -413,6 +415,11 @@ void showNearbyHelpPointsSheet({
                 currentResult = refreshed;
               }
             });
+          }
+
+          if (autoRefreshOnOpen && !didAutoRefresh) {
+            didAutoRefresh = true;
+            Future.microtask(() => triggerRefresh(force: true));
           }
 
           void selectFilter(String? nextFilter) {
@@ -704,9 +711,11 @@ void showNearbyReportsSheet({
   required Future<NearbyReportsResult?> Function() onRefresh,
   required VoidCallback onOpenReportForm,
   required ValueChanged<CommunityReport> onSelectReport,
+  bool autoRefreshOnOpen = false,
 }) {
   NearbyReportsResult? currentResult = result;
   bool loading = isLoading;
+  bool didAutoRefresh = false;
 
   showModalBottomSheet<void>(
     context: context,
@@ -718,8 +727,8 @@ void showNearbyReportsSheet({
     builder: (ctx) {
       return StatefulBuilder(
         builder: (sheetCtx, setSheetState) {
-          Future<void> triggerRefresh() async {
-            if (loading) return;
+          Future<void> triggerRefresh({bool force = false}) async {
+            if (loading && !force) return;
             setSheetState(() => loading = true);
             final refreshed = await onRefresh();
             if (!sheetCtx.mounted) return;
@@ -729,6 +738,11 @@ void showNearbyReportsSheet({
                 currentResult = refreshed;
               }
             });
+          }
+
+          if (autoRefreshOnOpen && !didAutoRefresh) {
+            didAutoRefresh = true;
+            Future.microtask(() => triggerRefresh(force: true));
           }
 
           final reports = currentResult?.reports ?? [];

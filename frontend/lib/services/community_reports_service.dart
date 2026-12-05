@@ -213,6 +213,26 @@ class CommunityReportsService {
   /// submitting, viewing, duplicate-checking, and filtering on standalone devices.
   static final List<CommunityReport> _localReports = [];
   static bool _seededLocal = false;
+  static final Map<String, ({NearbyReportsResult result, DateTime cachedAt})> _reportsCache = {};
+  static final Map<String, Future<NearbyReportsResult>> _inFlightReports = {};
+  static const Duration _reportsCacheTtl = Duration(minutes: 3);
+
+  static String _cacheKey(LatLng center, double radiusMeters, String? category) =>
+      '${center.latitude.toStringAsFixed(2)},${center.longitude.toStringAsFixed(2)}:${radiusMeters.round()}:${category ?? 'all'}';
+
+  static NearbyReportsResult? getCachedNearbyReports({
+    required LatLng center,
+    double radiusMeters = 5000,
+    String? category,
+    DateTime? now,
+  }) {
+    final entry = _reportsCache[_cacheKey(center, radiusMeters, category)];
+    if (entry == null) return null;
+    if ((now ?? DateTime.now()).difference(entry.cachedAt) > _reportsCacheTtl) {
+      return null;
+    }
+    return entry.result;
+  }
 
   static void _ensureLocalSeeded() {
     if (_seededLocal) return;
@@ -252,6 +272,8 @@ class CommunityReportsService {
   @visibleForTesting
   static void resetLocalStore({bool includeDemo = true}) {
     _localReports.clear();
+    _reportsCache.clear();
+    _inFlightReports.clear();
     _seededLocal = !includeDemo;
     if (includeDemo) {
       _ensureLocalSeeded();
@@ -259,6 +281,42 @@ class CommunityReportsService {
   }
 
   static Future<NearbyReportsResult> fetchNearbyReports({
+    required LatLng center,
+    double radiusMeters = 5000,
+    String? category,
+    http.Client? client,
+  }) async {
+    final key = _cacheKey(center, radiusMeters, category);
+    if (client == null) {
+      final existing = _inFlightReports[key];
+      if (existing != null) return existing;
+    }
+
+    final future = _fetchNearbyReportsInternal(
+      center: center,
+      radiusMeters: radiusMeters,
+      category: category,
+      client: client,
+    );
+
+    if (client == null) {
+      _inFlightReports[key] = future;
+    }
+
+    try {
+      final res = await future;
+      if (client == null && !res.isOfflineMode) {
+        _reportsCache[key] = (result: res, cachedAt: DateTime.now());
+      }
+      return res;
+    } finally {
+      if (client == null) {
+        _inFlightReports.remove(key);
+      }
+    }
+  }
+
+  static Future<NearbyReportsResult> _fetchNearbyReportsInternal({
     required LatLng center,
     double radiusMeters = 5000,
     String? category,
@@ -274,7 +332,7 @@ class CommunityReportsService {
     final uri = Uri.parse('${ApiService.baseUrl}/reports/nearby').replace(queryParameters: queryParams);
 
     try {
-      final response = await httpClient.get(uri).timeout(const Duration(seconds: 5));
+      final response = await httpClient.get(uri).timeout(const Duration(milliseconds: 2500));
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
         final rawList = data['reports'] as List<dynamic>? ?? [];

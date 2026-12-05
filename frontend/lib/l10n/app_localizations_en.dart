@@ -1401,7 +1401,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sosStatusDemoOnly => 'DEMO ONLY';
 
   @override
-  String get sosStatusSent => 'SENT (DEVICE HANDOFF)';
+  String get sosStatusSent => 'OPENED IN APP (PRESS SEND)';
 
   @override
   String get sosStatusFailed => 'FAILED';

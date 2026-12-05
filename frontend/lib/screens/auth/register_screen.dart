@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import '../../services/auth_service.dart';
 import '../../services/language_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common/safe_common_widgets.dart';
@@ -33,9 +34,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _handleRegister() {
+  Future<void> _handleRegister() async {
+    final l10n = LocaleController.l10nOf(context);
     if (!_agreedToTerms) {
-      final l10n = LocaleController.l10nOf(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(l10n.registerTermsRequiredMsg),
@@ -44,17 +45,30 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    if (_formKey.currentState?.validate() ?? false) {
-      setState(() => _isLoading = true);
-      Future.delayed(const Duration(milliseconds: 600), () {
-        if (!mounted) return;
-        setState(() => _isLoading = false);
-        Navigator.pushReplacement(
-          context,
-          safeFadeSlideRoute(const MainNavigation()),
-        );
-      });
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    setState(() => _isLoading = true);
+    final result = await AuthService.instance.register(
+      fullName: _nameController.text,
+      email: _emailController.text,
+      phone: _phoneController.text,
+      password: _passwordController.text,
+      preferredLanguage: LocaleController.instance.currentLanguage.code,
+    );
+    if (!mounted) return;
+    setState(() => _isLoading = false);
+    if (!result.success) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(result.errorMessage ?? 'Registration failed.'),
+          backgroundColor: AppTheme.alertRed,
+        ),
+      );
+      return;
     }
+    Navigator.pushReplacement(
+      context,
+      safeFadeSlideRoute(const MainNavigation()),
+    );
   }
 
   @override

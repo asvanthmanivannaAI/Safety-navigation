@@ -217,7 +217,27 @@ flutter build apk --debug
 - [x] **Stage 7 – Safe Route Recommendation** (Risk comparison, recommendation engine, safety disclaimers)
 - [x] **Stage 8 – Emergency SOS** (Consent-confirmed SOS trigger, trusted contacts, Google Maps link, device SMS/Share handoff)
 - [x] **Stage 9 – Community Safety Reports** (Anonymous hazard reporting, nearby reports, moderation, OpenStreetMap nearby help points & Open Directions browser fallback)
-- [ ] **Stage 10 – Testing & Final Presentation** *(Step 1 health check & Step 2 docs/config cleanup complete; Step 3 manual hackathon verification pending)*
+- [x] **Stage 10 – Testing & Final Presentation** *(Automated backend & Flutter suites passing; architecture, DB schema, and demo script documented in [docs/ARCHITECTURE_AND_DEMO.md](docs/ARCHITECTURE_AND_DEMO.md))*
+
+---
+
+## Phase 3 – Database, Auth, Live AI & Release Build Upgrades
+
+- **PostgreSQL + PostGIS + SQLAlchemy 2.x + Alembic:**
+  - Models for `community_reports`, `sos_alerts`, `sos_contact_statuses`, `users`, `user_profiles`, `emergency_contacts`, `user_preferences`, `route_safety_history` (consent-gated), and `emergency_event_records`.
+  - Reversible Alembic migration (`backend/alembic/versions/20261205_0001_initial_schema.py`) verified for upgrade/downgrade.
+  - Safe in-memory fallback when `DATABASE_URL` is unset, plus live readiness reporting in `GET /api/v1/health/`.
+- **Authentication, Security & Hardening:**
+  - `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET /api/v1/auth/me` using PBKDF2-SHA256 password hashing and HS256 Bearer JWTs.
+  - `GET/PATCH /api/v1/profile/me`, `PUT /api/v1/profile/contacts`, `PATCH /api/v1/profile/preferences`, `POST/DELETE /api/v1/profile/route-history`.
+  - Sliding-window rate limiting middleware and configurable CORS (`SAFEROUTE_CORS_ORIGINS`).
+- **Gemini Live AI (`gemini-3.5-flash-lite`) + Multilingual Offline Fallback:**
+  - Backend-only `x-goog-api-key` auth; verified live `online_ai` responses with automatic multilingual offline fallback across 6 languages (`en`, `ta`, `hi`, `te`, `ml`, `kn`).
+- **Map & SOS Enhancements:**
+  - Toggleable **Community-Reported Risk Zones** overlay (`CircleLayer`) on `MapScreen` + in-app **Safe Route** button on selected Police Stations & Hospitals.
+  - Honest SOS handoff labeling (**"OPENED IN APP (PRESS SEND)"**, `emergency_services_notified: false`) and persistent `emergency_event_records` audit trail (`GET /api/v1/sos/events`).
+- **Configurable Backend URL for Physical Devices & Release Builds:**
+  - Build with `--dart-define=SAFEROUTE_API_BASE_URL=https://your-api.example/api/v1` (defaults to `10.0.2.2:8000` on Android emulator / `127.0.0.1:8000` on desktop/web).
 
 ---
 
