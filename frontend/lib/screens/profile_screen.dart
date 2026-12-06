@@ -9,6 +9,7 @@ import '../services/language_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/add_trusted_contact_dialog.dart';
 import '../widgets/common/safe_common_widgets.dart';
+import 'auth/login_screen.dart';
 import 'settings_screen.dart';
 import 'welcome_screen.dart';
 
@@ -32,6 +33,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   late final EmergencyContactsService _contactsService;
   late final AuthService _authService;
   bool _isLoadingProfile = false;
+  bool _wasAuthenticated = false;
   String? _profileError;
 
   @override
@@ -40,6 +42,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _contactsService =
         widget.contactsService ?? EmergencyContactsService.instance;
     _authService = widget.authService ?? AuthService.instance;
+    _wasAuthenticated = _authService.isAuthenticated;
     _contactsService.addListener(_onContactsChanged);
     _authService.addListener(_onAuthChanged);
     _contactsService.ensureLoaded();
@@ -60,6 +63,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _onAuthChanged() {
+    final nowAuth = _authService.isAuthenticated;
+    if (nowAuth && !_wasAuthenticated) {
+      _wasAuthenticated = true;
+      _contactsService.ensureLoaded();
+      _refreshProfile();
+    } else if (!nowAuth) {
+      _wasAuthenticated = false;
+    }
     if (mounted) setState(() {});
   }
 
@@ -275,6 +286,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               height: 1.3,
                             ),
                           ),
+                          if (!isAuthenticated) ...[
+                            const SizedBox(height: 10),
+                            OutlinedButton.icon(
+                              key: const ValueKey('profile_guest_signin_btn'),
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  safeFadeSlideRoute(const LoginScreen()),
+                                );
+                              },
+                              icon: const Icon(Icons.login_rounded, size: 17),
+                              label: Text(l10n.loginTitle),
+                            ),
+                          ],
                         ],
                       ),
                     ),

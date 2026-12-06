@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 import 'l10n/app_localizations.dart';
+import 'screens/main_navigation.dart';
 import 'screens/welcome_screen.dart';
 import 'services/api_service.dart';
 import 'services/auth_service.dart';
@@ -38,7 +39,9 @@ class SafeRouteApp extends StatelessWidget {
           locale: controller.locale,
           supportedLocales: LocaleController.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
-          home: WelcomeScreen(localeController: controller),
+          home: AuthService.instance.isAuthenticated
+              ? const MainNavigation()
+              : WelcomeScreen(localeController: controller),
         );
       },
     );

@@ -4,7 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'ai_assistant_service.dart';
 import 'api_service.dart';
+import 'community_reports_service.dart';
 import 'emergency_contacts_service.dart';
 
 class AuthSession {
@@ -89,6 +91,7 @@ class AuthService extends ChangeNotifier {
   static const String _sessionPrefsKey = 'saferoute_auth_session_v1';
 
   AuthSession? _session;
+  int _sessionGeneration = 0;
   AuthSession? get currentSession => _session;
 
   bool get isAuthenticated =>
@@ -102,17 +105,20 @@ class AuthService extends ChangeNotifier {
     if (session.isOfflineDemo || (session.accessToken?.isEmpty ?? true)) {
       return;
     }
+    final expectedGen = ++_sessionGeneration;
     try {
       final prefs = await SharedPreferences.getInstance();
+      if (_sessionGeneration != expectedGen) return;
       await prefs.setString(_sessionPrefsKey, jsonEncode(session.toJson()));
     } catch (_) {
       // Ignore storage failures in constrained test environments.
     }
   }
 
-  Future<void> _removePersistedSession() async {
+  Future<void> _removePersistedSession(int expectedGen) async {
     try {
       final prefs = await SharedPreferences.getInstance();
+      if (_sessionGeneration != expectedGen || _session != null) return;
       await prefs.remove(_sessionPrefsKey);
     } catch (_) {
       // Ignore storage failures in constrained test environments.
@@ -149,22 +155,29 @@ class AuthService extends ChangeNotifier {
       );
       notifyListeners();
     } catch (_) {
-      await _removePersistedSession();
+      final expectedGen = ++_sessionGeneration;
+      await _removePersistedSession(expectedGen);
     }
   }
 
-  /// Clears in-memory and persisted session state.
+  /// Clears in-memory and persisted session state, plus session-scoped caches.
   Future<void> logout() async {
+    final expectedGen = ++_sessionGeneration;
     _session = null;
     EmergencyContactsService.instance.clearForLogout();
+    CommunityReportsService.clearSessionCache();
+    AiAssistantService.session.clearSession();
     notifyListeners();
-    await _removePersistedSession();
+    await _removePersistedSession(expectedGen);
   }
 
   /// Synchronous convenience helper for tests and immediate resets.
   void clearSession() {
+    ++_sessionGeneration;
     _session = null;
     EmergencyContactsService.instance.clearForLogout();
+    CommunityReportsService.clearSessionCache();
+    AiAssistantService.session.clearSession();
     notifyListeners();
   }
 
@@ -191,7 +204,7 @@ class AuthService extends ChangeNotifier {
               'Authorization': 'Bearer $token',
             },
           )
-          .timeout(const Duration(seconds: 5));
+          .timeout(const Duration(seconds: 12));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
@@ -266,7 +279,7 @@ class AuthService extends ChangeNotifier {
               'password': password,
             }),
           )
-          .timeout(const Duration(seconds: 4));
+          .timeout(const Duration(seconds: 12));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
@@ -282,6 +295,8 @@ class AuthService extends ChangeNotifier {
         );
         _session = session;
         await _persistSession(session);
+        CommunityReportsService.clearSessionCache();
+        AiAssistantService.session.clearSession();
         await EmergencyContactsService.instance.setAuthContext(
           userId: session.userId,
           accessToken: session.accessToken,
@@ -364,7 +379,7 @@ class AuthService extends ChangeNotifier {
               'preferred_language': preferredLanguage,
             }),
           )
-          .timeout(const Duration(seconds: 4));
+          .timeout(const Duration(seconds: 12));
 
       if (response.statusCode == 201 || response.statusCode == 200) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
@@ -380,6 +395,8 @@ class AuthService extends ChangeNotifier {
         );
         _session = session;
         await _persistSession(session);
+        CommunityReportsService.clearSessionCache();
+        AiAssistantService.session.clearSession();
         await EmergencyContactsService.instance.setAuthContext(
           userId: session.userId,
           accessToken: session.accessToken,

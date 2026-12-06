@@ -1,6 +1,9 @@
 // ignore_for_file: deprecated_member_use
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import '../services/auth_service.dart';
 import '../services/emergency_contacts_service.dart';
 import '../services/language_service.dart';
 import '../theme/app_theme.dart';
@@ -297,10 +300,16 @@ class WelcomeScreen extends StatelessWidget {
                       TextButton(
                         key: const ValueKey('welcome_guest_btn'),
                         onPressed: () {
-                          EmergencyContactsService.instance.setAuthContext(
-                            userId: null,
-                            isOfflineDemo: false,
-                            syncFromBackend: false,
+                          if (AuthService.instance.currentSession != null) {
+                            AuthService.instance.clearSession();
+                            unawaited(AuthService.instance.logout());
+                          }
+                          unawaited(
+                            EmergencyContactsService.instance.setAuthContext(
+                              userId: null,
+                              isOfflineDemo: false,
+                              syncFromBackend: false,
+                            ),
                           );
                           Navigator.pushReplacement(
                             ctx,

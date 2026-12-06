@@ -11,6 +11,7 @@ import 'package:latlong2/latlong.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import 'api_service.dart';
+import 'auth_service.dart';
 import 'emergency_contacts_service.dart';
 import 'language_service.dart';
 import 'location_service.dart';
@@ -292,6 +293,19 @@ class SosService {
     return LocationService.getCurrentLocation();
   }
 
+  static Map<String, String> _sosHeaders() {
+    final headers = <String, String>{
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    };
+    final auth = AuthService.instance;
+    final token = auth.currentSession?.accessToken;
+    if (auth.isAuthenticated && token != null && token.isNotEmpty) {
+      headers['Authorization'] = 'Bearer $token';
+    }
+    return headers;
+  }
+
   /// Submits a consent-confirmed SOS alert to the backend and handles network/server failures honestly.
   static Future<SosAlertState> triggerSosAlert({
     required String userName,
@@ -354,10 +368,7 @@ class SosService {
       final response = await httpClient
           .post(
             uri,
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-            },
+            headers: _sosHeaders(),
             body: jsonEncode(payload),
           )
           .timeout(const Duration(seconds: 6));
@@ -521,7 +532,7 @@ class SosService {
         await httpClient
             .post(
               uri,
-              headers: {'Content-Type': 'application/json'},
+              headers: _sosHeaders(),
               body: jsonEncode({'reason': reason ?? label}),
             )
             .timeout(const Duration(seconds: 4));
@@ -569,7 +580,7 @@ class SosService {
         await httpClient
             .post(
               uri,
-              headers: {'Content-Type': 'application/json'},
+              headers: _sosHeaders(),
               body: jsonEncode({'channel': channel}),
             )
             .timeout(const Duration(seconds: 4));

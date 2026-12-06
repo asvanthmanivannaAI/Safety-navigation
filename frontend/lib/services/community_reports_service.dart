@@ -9,6 +9,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../theme/app_theme.dart';
 import 'api_service.dart';
+import 'auth_service.dart';
 
 class ReportCategoryInfo {
   final String name;
@@ -269,6 +270,14 @@ class CommunityReportsService {
     ]);
   }
 
+  /// Clears in-memory session report caches when switching accounts or logging out.
+  static void clearSessionCache() {
+    _localReports.clear();
+    _reportsCache.clear();
+    _inFlightReports.clear();
+    _seededLocal = false;
+  }
+
   @visibleForTesting
   static void resetLocalStore({bool includeDemo = true}) {
     _localReports.clear();
@@ -327,6 +336,7 @@ class CommunityReportsService {
       'lat': center.latitude.toString(),
       'lng': center.longitude.toString(),
       'radius_meters': radiusMeters.toString(),
+      'include_demo': (!AuthService.instance.isAuthenticated).toString(),
       'category': ?category,
     };
     final uri = Uri.parse('${ApiService.baseUrl}/reports/nearby').replace(queryParameters: queryParams);

@@ -1,5 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
@@ -112,10 +114,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   void _continueAsGuest() {
-    EmergencyContactsService.instance.setAuthContext(
-      userId: null,
-      isOfflineDemo: false,
-      syncFromBackend: false,
+    if (AuthService.instance.currentSession != null) {
+      AuthService.instance.clearSession();
+      unawaited(AuthService.instance.logout());
+    }
+    unawaited(
+      EmergencyContactsService.instance.setAuthContext(
+        userId: null,
+        isOfflineDemo: false,
+        syncFromBackend: false,
+      ),
     );
     Navigator.pushReplacement(
       context,

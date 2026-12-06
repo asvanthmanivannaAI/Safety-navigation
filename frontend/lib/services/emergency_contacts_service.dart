@@ -342,7 +342,7 @@ class EmergencyContactsService extends ChangeNotifier {
               'Authorization': 'Bearer $token',
             },
           )
-          .timeout(const Duration(seconds: 5));
+          .timeout(const Duration(seconds: 12));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body) as Map<String, dynamic>;
@@ -392,7 +392,7 @@ class EmergencyContactsService extends ChangeNotifier {
             },
             body: jsonEncode(payload),
           )
-          .timeout(const Duration(seconds: 5));
+          .timeout(const Duration(seconds: 12));
 
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
