@@ -511,19 +511,19 @@ abstract class AppLocalizations {
   /// No description provided for @homeApiChecking.
   ///
   /// In en, this message translates to:
-  /// **'Checking API...'**
+  /// **'Connecting...'**
   String get homeApiChecking;
 
   /// No description provided for @homeApiConnected.
   ///
   /// In en, this message translates to:
-  /// **'API Connected'**
+  /// **'Connected'**
   String get homeApiConnected;
 
   /// No description provided for @homeApiOffline.
   ///
   /// In en, this message translates to:
-  /// **'API Offline'**
+  /// **'Offline'**
   String get homeApiOffline;
 
   /// No description provided for @homeSosTitle.
@@ -559,7 +559,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeOverviewBadge.
   ///
   /// In en, this message translates to:
-  /// **'SAMPLE / MODEL INFO'**
+  /// **'SAFETY OVERVIEW'**
   String get homeOverviewBadge;
 
   /// No description provided for @homeOverviewDesc.
@@ -883,19 +883,19 @@ abstract class AppLocalizations {
   /// No description provided for @settingsBackendSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Backend & Connectivity'**
+  /// **'Service Status'**
   String get settingsBackendSectionTitle;
 
   /// No description provided for @settingsBackendSectionSub.
   ///
   /// In en, this message translates to:
-  /// **'FastAPI safety scoring, SOS & reports service'**
+  /// **'Live safety scoring, SOS & report sync'**
   String get settingsBackendSectionSub;
 
   /// No description provided for @settingsApiStatusTitle.
   ///
   /// In en, this message translates to:
-  /// **'API Service Status'**
+  /// **'Connection Status'**
   String get settingsApiStatusTitle;
 
   /// No description provided for @settingsStatusChecking.
@@ -913,7 +913,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsStatusOffline.
   ///
   /// In en, this message translates to:
-  /// **'OFFLINE / LOCAL'**
+  /// **'OFFLINE'**
   String get settingsStatusOffline;
 
   /// No description provided for @settingsEndpointLabel.
@@ -1219,7 +1219,7 @@ abstract class AppLocalizations {
   /// No description provided for @offlineReasonNotConfigured.
   ///
   /// In en, this message translates to:
-  /// **'(Live Gemini AI is not configured on the server; showing prewritten offline guidance.)'**
+  /// **'(Live assistant is currently unavailable; showing prewritten offline guidance.)'**
   String get offlineReasonNotConfigured;
 
   /// No description provided for @offlineReasonTimeout.
@@ -1243,13 +1243,13 @@ abstract class AppLocalizations {
   /// No description provided for @offlineReasonBackendError.
   ///
   /// In en, this message translates to:
-  /// **'(Backend AI service returned an error; showing prewritten offline guidance.)'**
+  /// **'(Live assistant is temporarily unavailable; showing prewritten offline guidance.)'**
   String get offlineReasonBackendError;
 
   /// No description provided for @offlineReasonNetwork.
   ///
   /// In en, this message translates to:
-  /// **'(No live backend connection detected; showing prewritten offline guidance.)'**
+  /// **'(No internet connection detected; showing prewritten offline guidance.)'**
   String get offlineReasonNetwork;
 
   /// No description provided for @offlineReasonDefault.
@@ -1687,13 +1687,13 @@ abstract class AppLocalizations {
   /// No description provided for @mapOsrmMultiRoute.
   ///
   /// In en, this message translates to:
-  /// **'OSRM Multi-Route'**
+  /// **'Multiple Routes'**
   String get mapOsrmMultiRoute;
 
   /// No description provided for @mapRouteCalcViaOsrm.
   ///
   /// In en, this message translates to:
-  /// **'Walking route calculated via OpenStreetMap OSRM Foot Engine'**
+  /// **'Walking route calculated via OpenStreetMap'**
   String get mapRouteCalcViaOsrm;
 
   /// No description provided for @mapFitMap.
@@ -2593,7 +2593,7 @@ abstract class AppLocalizations {
   /// No description provided for @sosBannerFailed.
   ///
   /// In en, this message translates to:
-  /// **'Backend unreachable. Prepared alert & Google Maps link are ready locally for SMS or sharing.'**
+  /// **'Server unavailable. Prepared alert & Google Maps link are ready locally for SMS or sharing.'**
   String get sosBannerFailed;
 
   /// No description provided for @sosBannerCancelled.
@@ -2971,7 +2971,7 @@ abstract class AppLocalizations {
   /// No description provided for @sosStatusLabelFailedLocal.
   ///
   /// In en, this message translates to:
-  /// **'Failed to Reach Backend (Prepared Locally)'**
+  /// **'Server Unavailable (Prepared Locally)'**
   String get sosStatusLabelFailedLocal;
 
   /// No description provided for @sosStatusLabelHandedOff.

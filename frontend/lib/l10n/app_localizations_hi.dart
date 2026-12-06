@@ -229,13 +229,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'आज आप सुरक्षित रूप से कहाँ चलना चाहती हैं?';
 
   @override
-  String get homeApiChecking => 'API जाँच हो रही है...';
+  String get homeApiChecking => 'कनेक्ट हो रहा है...';
 
   @override
-  String get homeApiConnected => 'API कनेक्टेड';
+  String get homeApiConnected => 'कनेक्टेड';
 
   @override
-  String get homeApiOffline => 'API ऑफ़लाइन';
+  String get homeApiOffline => 'ऑफ़लाइन';
 
   @override
   String get homeSosTitle => 'आपातकालीन SOS';
@@ -254,7 +254,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homeOverviewTitle => 'सुरक्षा संदर्भ सारांश';
 
   @override
-  String get homeOverviewBadge => 'नमूना / मॉडल जानकारी';
+  String get homeOverviewBadge => 'सुरक्षा सारांश';
 
   @override
   String get homeOverviewDesc =>
@@ -432,14 +432,14 @@ class AppLocalizationsHi extends AppLocalizations {
       'यहां की प्राथमिकताएं केवल इस सत्र के लिए सहेजी जाती हैं। आपातकालीन SOS किसी भी लोकेशन लिंक को तैयार करने से पहले हमेशा स्पष्ट सहमति लेता है।';
 
   @override
-  String get settingsBackendSectionTitle => 'बैकएंड और कनेक्टिविटी';
+  String get settingsBackendSectionTitle => 'सेवा स्थिति';
 
   @override
   String get settingsBackendSectionSub =>
-      'FastAPI सुरक्षा स्कोरिंग, SOS और रिपोर्ट सेवा';
+      'लाइव सुरक्षा स्कोर, SOS और रिपोर्ट सिंक';
 
   @override
-  String get settingsApiStatusTitle => 'API सेवा स्थिति';
+  String get settingsApiStatusTitle => 'कनेक्शन स्थिति';
 
   @override
   String get settingsStatusChecking => 'जाँच हो रही है...';
@@ -448,7 +448,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsStatusOnline => 'ऑनलाइन';
 
   @override
-  String get settingsStatusOffline => 'ऑफ़लाइन / स्थानीय';
+  String get settingsStatusOffline => 'ऑफ़लाइन';
 
   @override
   String settingsEndpointLabel(String url) {
@@ -620,7 +620,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get offlineReasonNotConfigured =>
-      '(सर्वर पर लाइव Gemini AI कॉन्फ़िगर नहीं है; पूर्व-लिखित ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)';
+      '(लाइव सहायक अभी उपलब्ध नहीं है; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)';
 
   @override
   String get offlineReasonTimeout =>
@@ -636,11 +636,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get offlineReasonBackendError =>
-      '(बैकएंड AI सेवा में त्रुटि आई; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)';
+      '(लाइव सहायक अस्थायी रूप से उपलब्ध नहीं है; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)';
 
   @override
   String get offlineReasonNetwork =>
-      '(लाइव सर्वर कनेक्शन नहीं मिला; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)';
+      '(इंटरनेट कनेक्शन नहीं मिला; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)';
 
   @override
   String get offlineReasonDefault =>
@@ -893,11 +893,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mapMetricWalkTime => 'पैदल समय';
 
   @override
-  String get mapOsrmMultiRoute => 'OSRM बहु-मार्ग';
+  String get mapOsrmMultiRoute => 'एकाधिक मार्ग';
 
   @override
   String get mapRouteCalcViaOsrm =>
-      'OpenStreetMap OSRM फ़ुट इंजन से गणना किया गया पैदल मार्ग';
+      'OpenStreetMap द्वारा पैदल मार्ग गणना की गई';
 
   @override
   String get mapFitMap => 'मैप फ़िट करें';
@@ -1436,7 +1436,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sosBannerFailed =>
-      'बैकएंड अनुपलब्ध। SMS या शेयर के लिए अलर्ट और Google Maps लिंक स्थानीय रूप से तैयार हैं।';
+      'सर्वर उपलब्ध नहीं है। SMS या शेयर करने के लिए अलर्ट और Google Maps लिंक स्थानीय रूप से तैयार हैं।';
 
   @override
   String get sosBannerCancelled =>
@@ -1663,7 +1663,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sosStatusLabelFailedLocal =>
-      'बैकएंड अनुपलब्ध (स्थानीय रूप से तैयार)';
+      'सर्वर अनुपलब्ध (स्थानीय रूप से तैयार)';
 
   @override
   String sosStatusLabelHandedOff(String channel) {

@@ -3,10 +3,12 @@
 import 'package:flutter/material.dart';
 
 import '../services/api_service.dart';
+import '../services/developer_mode_service.dart';
 import '../services/language_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common/safe_common_widgets.dart';
 import '../widgets/language_selector_sheet.dart';
+import 'developer_settings_screen.dart';
 import 'satellite_poc_screen.dart';
 import 'sos_practice_screen.dart';
 import 'user_guide_screen.dart';
@@ -40,46 +42,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   bool _isCheckingApi = false;
   Map<String, dynamic>? _apiStatus;
-  late final TextEditingController _backendUrlController;
-  String? _backendUrlError;
+  int _versionTapCount = 0;
 
   @override
   void initState() {
     super.initState();
-    _backendUrlController = TextEditingController(text: ApiService.baseUrl);
+    DeveloperModeService.instance.addListener(_onDeveloperModeChanged);
     _fetchApiHealth();
   }
 
   @override
   void dispose() {
-    _backendUrlController.dispose();
+    DeveloperModeService.instance.removeListener(_onDeveloperModeChanged);
     super.dispose();
   }
 
-  Future<void> _saveAndTestBackendUrl() async {
-    final raw = _backendUrlController.text.trim();
-    final parsed = Uri.tryParse(raw);
-    if (raw.isEmpty ||
-        parsed == null ||
-        !(parsed.scheme == 'http' || parsed.scheme == 'https') ||
-        parsed.host.isEmpty) {
-      setState(() {
-        _backendUrlError =
-            'Enter a valid URL (e.g. http://192.168.23.5:8000/api/v1)';
-      });
-      return;
-    }
-    setState(() => _backendUrlError = null);
-    await ApiService.saveBaseUrlOverride(raw);
-    _backendUrlController.text = ApiService.baseUrl;
-    await _fetchApiHealth();
-  }
-
-  Future<void> _resetBackendUrl() async {
-    setState(() => _backendUrlError = null);
-    await ApiService.saveBaseUrlOverride(null);
-    _backendUrlController.text = ApiService.baseUrl;
-    await _fetchApiHealth();
+  void _onDeveloperModeChanged() {
+    if (mounted) setState(() {});
   }
 
   Future<void> _fetchApiHealth() async {
@@ -91,6 +70,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _isCheckingApi = false;
       _apiStatus = res;
     });
+  }
+
+  Future<void> _handleVersionTap() async {
+    if (DeveloperModeService.instance.isEnabled) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Developer Mode is already enabled.')),
+      );
+      return;
+    }
+    _versionTapCount += 1;
+    if (_versionTapCount >= 7) {
+      _versionTapCount = 0;
+      await DeveloperModeService.instance.setEnabled(true);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Developer Mode enabled.'),
+          backgroundColor: AppTheme.accentTealDark,
+        ),
+      );
+      return;
+    }
+    if (_versionTapCount >= 5) {
+      final remaining = 7 - _versionTapCount;
+      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Tap $remaining more ${remaining == 1 ? 'time' : 'times'} to enable Developer Mode.',
+          ),
+          duration: const Duration(seconds: 1),
+        ),
+      );
+    }
   }
 
   @override
@@ -327,83 +340,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 8),
-                            Text(
-                              l10n.settingsEndpointLabel(
-                                '${ApiService.baseUrl}/health/',
-                              ),
-                              style: const TextStyle(
-                                fontSize: 12.5,
-                                color: AppTheme.textMuted,
-                              ),
-                            ),
                             const SizedBox(height: 12),
-                            TextField(
-                              key: const ValueKey('settings_backend_url_field'),
-                              controller: _backendUrlController,
-                              keyboardType: TextInputType.url,
-                              autocorrect: false,
-                              decoration: InputDecoration(
-                                labelText: 'Backend API URL',
-                                hintText: 'http://192.168.23.5:8000/api/v1',
-                                errorText: _backendUrlError,
-                                isDense: true,
-                                border: const OutlineInputBorder(),
+                            OutlinedButton.icon(
+                              key: const ValueKey(
+                                'settings_test_connection_btn',
                               ),
-                            ),
-                            const SizedBox(height: 10),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: [
-                                ElevatedButton.icon(
-                                  key: const ValueKey(
-                                    'settings_save_backend_url_btn',
-                                  ),
-                                  onPressed: _isCheckingApi
-                                      ? null
-                                      : _saveAndTestBackendUrl,
-                                  icon: const Icon(Icons.save_rounded, size: 17),
-                                  label: const Text('Save & Test'),
-                                ),
-                                OutlinedButton.icon(
-                                  key: const ValueKey(
-                                    'settings_reset_backend_url_btn',
-                                  ),
-                                  onPressed:
-                                      _isCheckingApi ? null : _resetBackendUrl,
-                                  icon: const Icon(
-                                    Icons.restart_alt_rounded,
-                                    size: 17,
-                                  ),
-                                  label: const Text('Reset'),
-                                ),
-                                OutlinedButton.icon(
-                                  key: const ValueKey(
-                                    'settings_test_connection_btn',
-                                  ),
-                                  onPressed:
-                                      _isCheckingApi ? null : _fetchApiHealth,
-                                  icon: _isCheckingApi
-                                      ? const SizedBox(
-                                          width: 14,
-                                          height: 14,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            color: AppTheme.accentTealDark,
-                                          ),
-                                        )
-                                      : const Icon(
-                                          Icons.refresh_rounded,
-                                          size: 17,
-                                        ),
-                                  label: Text(
-                                    _isCheckingApi
-                                        ? l10n.settingsCheckingBtn
-                                        : l10n.settingsTestConnectionBtn,
-                                  ),
-                                ),
-                              ],
+                              onPressed:
+                                  _isCheckingApi ? null : _fetchApiHealth,
+                              icon: _isCheckingApi
+                                  ? const SizedBox(
+                                      width: 14,
+                                      height: 14,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: AppTheme.accentTealDark,
+                                      ),
+                                    )
+                                  : const Icon(
+                                      Icons.refresh_rounded,
+                                      size: 17,
+                                    ),
+                              label: Text(
+                                _isCheckingApi
+                                    ? l10n.settingsCheckingBtn
+                                    : l10n.settingsTestConnectionBtn,
+                              ),
                             ),
                           ],
                         ),
@@ -588,6 +549,94 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         title: l10n.settingsPrivacyTitle,
                         message: l10n.settingsPrivacyMessage,
                         tone: SafeNoticeTone.info,
+                      ),
+
+                      if (DeveloperModeService.instance.isEnabled) ...[
+                        const SizedBox(height: 20),
+                        SafeSurfaceCard(
+                          padding: EdgeInsets.zero,
+                          child: ListTile(
+                            key: const ValueKey(
+                              'settings_developer_options_tile',
+                            ),
+                            leading: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: AppTheme.primaryNavy.withValues(
+                                  alpha: 0.08,
+                                ),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: const Icon(
+                                Icons.developer_mode_rounded,
+                                color: AppTheme.primaryNavy,
+                                size: 20,
+                              ),
+                            ),
+                            title: const Text(
+                              'Developer Settings',
+                              style: TextStyle(
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.primaryNavy,
+                              ),
+                            ),
+                            subtitle: const Text(
+                              'Configure custom backend API URL & connection diagnostics',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                color: AppTheme.textMuted,
+                              ),
+                            ),
+                            trailing: const Icon(
+                              Icons.chevron_right_rounded,
+                              color: AppTheme.textMuted,
+                            ),
+                            onTap: () async {
+                              await Navigator.push(
+                                ctx,
+                                safeFadeSlideRoute(
+                                  DeveloperSettingsScreen(
+                                    healthChecker: widget.healthChecker,
+                                  ),
+                                ),
+                              );
+                              if (mounted) {
+                                _fetchApiHealth();
+                              }
+                            },
+                          ),
+                        ),
+                      ],
+
+                      const SizedBox(height: 16),
+
+                      SafeSurfaceCard(
+                        padding: EdgeInsets.zero,
+                        child: ListTile(
+                          key: const ValueKey('settings_app_version_tile'),
+                          leading: const Icon(
+                            Icons.info_outline_rounded,
+                            color: AppTheme.textMuted,
+                            size: 20,
+                          ),
+                          title: const Text(
+                            'App Version',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: AppTheme.primaryNavy,
+                            ),
+                          ),
+                          subtitle: const Text(
+                            'SafeRoute v1.0.0 (1)',
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              color: AppTheme.textMuted,
+                            ),
+                          ),
+                          onTap: _handleVersionTap,
+                        ),
                       ),
                     ],
                   ),

@@ -3,6 +3,12 @@ import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
+void _logGps(String message) {
+  if (kDebugMode) {
+    debugPrint(message);
+  }
+}
+
 enum LocationErrorType {
   serviceDisabled,
   permissionDenied,
@@ -45,7 +51,7 @@ class LocationResult {
     bool isStale = false,
     String? diagnosticReason,
   }) {
-    debugPrint(
+    _logGps(
       '[SafeRoute][GPS] ${pos.latitude}, ${pos.longitude}, '
       'accuracy=${pos.accuracy.toStringAsFixed(1)}m, '
       'timestamp=${pos.timestamp.toIso8601String()}, source=$source',
@@ -106,7 +112,7 @@ class LocationService {
         lastKnownPositionFetcher == null;
 
     if (usesDefaultHooks && _inFlightRequest != null) {
-      debugPrint('[SafeRoute][GPS] Reusing in-flight location request.');
+      _logGps('[SafeRoute][GPS] Reusing in-flight location request.');
       return _inFlightRequest!;
     }
 
@@ -144,7 +150,7 @@ class LocationService {
     // 1. Check if device location service (GPS) is turned on
     final serviceEnabled = await serviceEnabledChecker();
     if (!serviceEnabled) {
-      debugPrint('[SafeRoute][GPS] Location service disabled on device.');
+      _logGps('[SafeRoute][GPS] Location service disabled on device.');
       return LocationResult.failure(
         'Location services (GPS) are turned off on your device. Please turn on GPS.',
         LocationErrorType.serviceDisabled,
@@ -157,7 +163,7 @@ class LocationService {
     if (permission == LocationPermission.denied) {
       permission = await permissionRequester();
       if (permission == LocationPermission.denied) {
-        debugPrint('[SafeRoute][GPS] Location permission denied by user.');
+        _logGps('[SafeRoute][GPS] Location permission denied by user.');
         return LocationResult.failure(
           'Location permission was denied. SafeRoute needs GPS access to detect your live position.',
           LocationErrorType.permissionDenied,
@@ -167,7 +173,7 @@ class LocationService {
     }
 
     if (permission == LocationPermission.deniedForever) {
-      debugPrint('[SafeRoute][GPS] Location permission permanently denied.');
+      _logGps('[SafeRoute][GPS] Location permission permanently denied.');
       return LocationResult.failure(
         'Location permission is permanently denied in settings. Please enable it in App Settings.',
         LocationErrorType.permissionDeniedForever,
@@ -187,7 +193,7 @@ class LocationService {
         return LocationResult.success(position, source: 'gps_high');
       }
     } on TimeoutException catch (e) {
-      debugPrint('[SafeRoute][GPS] High-accuracy fix timed out: $e');
+      _logGps('[SafeRoute][GPS] High-accuracy fix timed out: $e');
       if (allowFallback) {
         final fallback = await _tryLastKnownOrBalancedFallback(
           lastKnownPositionFetcher: lastKnownPositionFetcher,
@@ -202,7 +208,7 @@ class LocationService {
         diagnosticReason: 'high_accuracy_timeout: $e',
       );
     } catch (e) {
-      debugPrint('[SafeRoute][GPS] High-accuracy fix failed ($e); trying fallback.');
+      _logGps('[SafeRoute][GPS] High-accuracy fix failed ($e); trying fallback.');
       if (allowFallback) {
         final fallback = await _tryLastKnownOrBalancedFallback(
           lastKnownPositionFetcher: lastKnownPositionFetcher,
@@ -237,7 +243,7 @@ class LocationService {
         if (age <= maxLastKnownAge &&
             lastKnown.accuracy <= maxAcceptableLastKnownAccuracyMeters) {
           final isStale = age > staleThreshold;
-          debugPrint(
+          _logGps(
             '[SafeRoute][GPS] Using last-known fused position (${lastKnown.latitude}, ${lastKnown.longitude}, '
             'accuracy=${lastKnown.accuracy}m, age=${age.inSeconds}s) after $failureReason.',
           );
@@ -249,12 +255,12 @@ class LocationService {
             diagnosticReason: failureReason,
           );
         }
-        debugPrint(
+        _logGps(
           '[SafeRoute][GPS] Ignoring stale/inaccurate last-known position (age=${age.inMinutes}m, acc=${lastKnown.accuracy}m).',
         );
       }
     } catch (e) {
-      debugPrint('[SafeRoute][GPS] getLastKnownPosition failed: $e');
+      _logGps('[SafeRoute][GPS] getLastKnownPosition failed: $e');
     }
 
     try {
@@ -274,7 +280,7 @@ class LocationService {
         );
       }
     } catch (e) {
-      debugPrint('[SafeRoute][GPS] Balanced fallback failed: $e');
+      _logGps('[SafeRoute][GPS] Balanced fallback failed: $e');
     }
 
     return null;

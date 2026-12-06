@@ -15,6 +15,7 @@ from app.schemas.assistant import (
     ChatHistoryItem,
 )
 from app.schemas.help_point import HelpPointItem
+from app.services.admin_audit_service import AdminAuditService
 from app.services.help_points_service import HelpPointsService, OSM_SOURCE_NOTICE
 from app.services.safety_scoring import DISCLAIMER_TEXT, SafetyScoringEngine
 
@@ -349,6 +350,7 @@ class AiAssistantService:
     async def chat(
         request: AssistantChatRequest,
         cfg: Settings = settings,
+        db: Optional[Any] = None,
     ) -> AssistantChatResponse:
         clean_message = request.message.strip()
         if not clean_message:
@@ -426,6 +428,14 @@ class AiAssistantService:
                 can_trigger_actions=False,
             )
         except ProviderUnavailableError as exc:
+            AdminAuditService.record_event(
+                category="ai_provider_error",
+                action="assistant_chat_fallback",
+                outcome="error",
+                actor_type="system",
+                summary=f"AI provider unavailable ({exc.reason_code}); served offline guidance.",
+                db=db,
+            )
             return AssistantChatResponse(
                 reply=exc.public_message,
                 mode="fallback_required",

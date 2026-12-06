@@ -8,11 +8,13 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:saferoute_app/screens/developer_settings_screen.dart';
 import 'package:saferoute_app/screens/home_screen.dart';
 import 'package:saferoute_app/screens/profile_screen.dart';
 import 'package:saferoute_app/screens/settings_screen.dart';
 import 'package:saferoute_app/services/api_service.dart';
 import 'package:saferoute_app/services/auth_service.dart';
+import 'package:saferoute_app/services/developer_mode_service.dart';
 import 'package:saferoute_app/services/emergency_contacts_service.dart';
 import 'package:saferoute_app/theme/app_theme.dart';
 
@@ -20,10 +22,14 @@ void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     AuthService.instance.clearSession();
+    DeveloperModeService.instance.resetForTest();
+    ApiService.setBaseUrlOverride(null);
   });
 
   tearDown(() {
     AuthService.instance.clearSession();
+    DeveloperModeService.instance.resetForTest();
+    ApiService.setBaseUrlOverride(null);
   });
 
   testWidgets(
@@ -50,8 +56,8 @@ void main() {
     await tester.pump();
 
     expect(find.text('Hello, Guest 👋'), findsOneWidget);
-    expect(find.text('API Connected'), findsOneWidget);
-    expect(find.text('SAMPLE / MODEL INFO'), findsOneWidget);
+    expect(find.text('Connected'), findsOneWidget);
+    expect(find.text('SAFETY OVERVIEW'), findsOneWidget);
     expect(find.text('Emergency SOS'), findsOneWidget);
     expect(find.text('Search safe destination...'), findsOneWidget);
 
@@ -153,7 +159,7 @@ void main() {
     expect(find.text('App Language'), findsOneWidget);
     expect(find.text('EN'), findsOneWidget);
     expect(find.text('Preference Scope Disclosure'), findsOneWidget);
-    expect(find.text('OFFLINE / LOCAL'), findsOneWidget);
+    expect(find.text('OFFLINE'), findsOneWidget);
 
     // Tapping language entry opens the interactive language selector sheet
     await tester.tap(find.byKey(const ValueKey('settings_language_card')));
@@ -182,27 +188,58 @@ void main() {
       findsOneWidget,
     );
 
-    // Editable Backend API URL field updates and resets ApiService.baseUrl
-    await tester.ensureVisible(
-      find.byKey(const ValueKey('settings_backend_url_field')),
+    // Normal users cannot see backend URL configuration or Developer Settings
+    expect(find.byKey(const ValueKey('dev_backend_url_field')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('settings_developer_options_tile')),
+      findsNothing,
     );
+    expect(
+      find.byKey(const ValueKey('settings_test_connection_btn')),
+      findsOneWidget,
+    );
+    expect(find.text('OFFLINE'), findsOneWidget);
+
+    // Seven taps on App Version activate Developer Mode
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('settings_app_version_tile')),
+    );
+    for (int i = 0; i < 7; i++) {
+      await tester.tap(find.byKey(const ValueKey('settings_app_version_tile')));
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    expect(DeveloperModeService.instance.isEnabled, isTrue);
+
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('settings_developer_options_tile')),
+    );
+    expect(
+      find.byKey(const ValueKey('settings_developer_options_tile')),
+      findsOneWidget,
+    );
+
+    // Open Developer Settings, change and reset backend URL
+    await tester.tap(
+      find.byKey(const ValueKey('settings_developer_options_tile')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(DeveloperSettingsScreen), findsOneWidget);
+
     await tester.enterText(
-      find.byKey(const ValueKey('settings_backend_url_field')),
+      find.byKey(const ValueKey('dev_backend_url_field')),
       'http://192.168.23.5:8000/api/v1',
     );
-    await tester.ensureVisible(
-      find.byKey(const ValueKey('settings_save_backend_url_btn')),
-    );
-    await tester.tap(find.byKey(const ValueKey('settings_save_backend_url_btn')));
+    await tester.tap(find.byKey(const ValueKey('dev_save_backend_url_btn')));
     await tester.pumpAndSettle();
     expect(ApiService.baseUrl, 'http://192.168.23.5:8000/api/v1');
 
-    await tester.ensureVisible(
-      find.byKey(const ValueKey('settings_reset_backend_url_btn')),
-    );
-    await tester.tap(find.byKey(const ValueKey('settings_reset_backend_url_btn')));
+    await tester.tap(find.byKey(const ValueKey('dev_reset_backend_url_btn')));
     await tester.pumpAndSettle();
-    expect(ApiService.baseUrl, ApiService.defaultBaseUrl);
+    expect(
+      ApiService.baseUrl,
+      'https://saferoute-backend-0bz1.onrender.com/api/v1',
+    );
   });
 
   testWidgets(

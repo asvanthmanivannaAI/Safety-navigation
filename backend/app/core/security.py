@@ -110,6 +110,25 @@ def decode_access_token(token: str, secret_key: str) -> Optional[dict[str, Any]]
         return None
 
 
+def verify_secret_token(
+    provided: Optional[str],
+    expected: Optional[str],
+    *,
+    reject_weak: bool = False,
+) -> bool:
+    """Constant-time verification for admin and moderator secrets."""
+    provided_clean = (provided or "").strip()
+    expected_clean = (expected or "").strip()
+    if not provided_clean or not expected_clean:
+        return False
+    if reject_weak and len(expected_clean) < 16:
+        return False
+    return hmac.compare_digest(
+        provided_clean.encode("utf-8"),
+        expected_clean.encode("utf-8"),
+    )
+
+
 class InMemoryRateLimiter:
     """Sliding-window per-client rate limiter (requests per 60 seconds)."""
 

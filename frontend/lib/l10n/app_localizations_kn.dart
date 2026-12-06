@@ -230,13 +230,13 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಇಂದು ನೀವು ಎಲ್ಲಿಗೆ ಸುರಕ್ಷಿತವಾಗಿ ನಡೆಯಲು ಬಯಸುತ್ತೀರಿ?';
 
   @override
-  String get homeApiChecking => 'API ಪರಿಶೀಲಿಸುತ್ತಿದೆ...';
+  String get homeApiChecking => 'ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ...';
 
   @override
-  String get homeApiConnected => 'API ಸಂಪರ್ಕಗೊಂಡಿದೆ';
+  String get homeApiConnected => 'ಸಂಪರ್ಕಗೊಂಡಿದೆ';
 
   @override
-  String get homeApiOffline => 'API ಆಫ್‌ಲೈನ್';
+  String get homeApiOffline => 'ಆಫ್‌ಲೈನ್';
 
   @override
   String get homeSosTitle => 'ತುರ್ತು SOS';
@@ -256,7 +256,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get homeOverviewTitle => 'ಸುರಕ್ಷತಾ ಸನ್ನಿವೇಶ ಸಾರಾಂಶ';
 
   @override
-  String get homeOverviewBadge => 'ಮಾದರಿ / ಮಾದರಿ ಮಾಹಿತಿ';
+  String get homeOverviewBadge => 'ಸುರಕ್ಷತಾ ಸಾರಾಂಶ';
 
   @override
   String get homeOverviewDesc =>
@@ -435,14 +435,14 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಇಲ್ಲಿನ ಆದ್ಯತೆಗಳು ಈ ಸೆಷನ್‌ಗೆ ಮಾತ್ರ ಉಳಿಸಲ್ಪಡುತ್ತವೆ. ಯಾವುದೇ ಸ್ಥಳ ಲಿಂಕ್ ಸಿದ್ಧಪಡಿಸುವ ಮೊದಲು ತುರ್ತು SOS ಯಾವಾಗಲೂ ಸ್ಪಷ್ಟ ಸಮ್ಮತಿಯನ್ನು ಕೇಳುತ್ತದೆ.';
 
   @override
-  String get settingsBackendSectionTitle => 'ಬ್ಯಾಕೆಂಡ್ ಮತ್ತು ಸಂಪರ್ಕ';
+  String get settingsBackendSectionTitle => 'ಸೇವಾ ಸ್ಥಿತಿ';
 
   @override
   String get settingsBackendSectionSub =>
-      'FastAPI ಸುರಕ್ಷತಾ ಸ್ಕೋರಿಂಗ್, SOS ಮತ್ತು ವರದಿಗಳ ಸೇವೆ';
+      'ಲೈವ್ ಸುರಕ್ಷತಾ ಸ್ಕೋರಿಂಗ್, SOS ಮತ್ತು ವರದಿ ಸಿಂಕ್';
 
   @override
-  String get settingsApiStatusTitle => 'API ಸೇವಾ ಸ್ಥಿತಿ';
+  String get settingsApiStatusTitle => 'ಸಂಪರ್ಕ ಸ್ಥಿತಿ';
 
   @override
   String get settingsStatusChecking => 'ಪರಿಶೀಲಿಸುತ್ತಿದೆ...';
@@ -451,7 +451,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get settingsStatusOnline => 'ಆನ್‌ಲೈನ್';
 
   @override
-  String get settingsStatusOffline => 'ಆಫ್‌ಲೈನ್ / ಸ್ಥಳೀಯ';
+  String get settingsStatusOffline => 'ಆಫ್‌ಲೈನ್';
 
   @override
   String settingsEndpointLabel(String url) {
@@ -626,7 +626,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get offlineReasonNotConfigured =>
-      '(ಸರ್ವರ್‌ನಲ್ಲಿ ಲೈವ್ Gemini AI ಕಾನ್ಫಿಗರಾಗಿಲ್ಲ; ಪೂರ್ವ-ಲಿಖಿತ ಆಫ್‌ಲೈನ್ ಮಾರ್ಗದರ್ಶನ ತೋರಿಸಲಾಗುತ್ತಿದೆ.)';
+      '(ಲೈವ್ ಸಹಾಯಕ ಪ್ರಸ್ತುತ ಲಭ್ಯವಿಲ್ಲ; ಆಫ್‌ಲೈನ್ ಮಾರ್ಗದರ್ಶನವನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ.)';
 
   @override
   String get offlineReasonTimeout =>
@@ -642,11 +642,11 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get offlineReasonBackendError =>
-      '(ಬ್ಯಾಕೆಂಡ್ AI ಸೇವೆಯಲ್ಲಿ ದೋಷ ಕಂಡುಬಂದಿದೆ; ಆಫ್‌ಲೈನ್ ಮಾರ್ಗದರ್ಶನ ತೋರಿಸಲಾಗುತ್ತಿದೆ.)';
+      '(ಲೈವ್ ಸಹಾಯಕ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ; ಆಫ್‌ಲೈನ್ ಮಾರ್ಗದರ್ಶನವನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ.)';
 
   @override
   String get offlineReasonNetwork =>
-      '(ಲೈವ್ ಬ್ಯಾಕೆಂಡ್ ಸಂಪರ್ಕ ಕಂಡುಬಂದಿಲ್ಲ; ಆಫ್‌ಲೈನ್ ಮಾರ್ಗದರ್ಶನ ತೋರಿಸಲಾಗುತ್ತಿದೆ.)';
+      '(ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪತ್ತೆಯಾಗಿಲ್ಲ; ಆಫ್‌ಲೈನ್ ಮಾರ್ಗದರ್ಶನವನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ.)';
 
   @override
   String get offlineReasonDefault =>
@@ -900,11 +900,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get mapMetricWalkTime => 'ನಡಿಗೆ ಸಮಯ';
 
   @override
-  String get mapOsrmMultiRoute => 'OSRM ಬಹು-ಮಾರ್ಗ';
+  String get mapOsrmMultiRoute => 'ಹಲವು ಮಾರ್ಗಗಳು';
 
   @override
   String get mapRouteCalcViaOsrm =>
-      'OpenStreetMap OSRM ನಡಿಗೆ ಎಂಜಿನ್ ಮೂಲಕ ಲೆಕ್ಕಹಾಕಿದ ಮಾರ್ಗ';
+      'OpenStreetMap ಮೂಲಕ ನಡಿಗೆ ಮಾರ್ಗವನ್ನು ಲೆಕ್ಕಿಸಲಾಗಿದೆ';
 
   @override
   String get mapFitMap => 'ಮ್ಯಾಪ್ ಹೊಂದಿಸಿ';
@@ -1442,7 +1442,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get sosBannerFailed =>
-      'ಬ್ಯಾಕೆಂಡ್ ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. SMS ಅಥವಾ ಹಂಚಿಕೆಗಾಗಿ ಎಚ್ಚರಿಕೆ ಮತ್ತು Google Maps ಲಿಂಕ್ ಸ್ಥಳೀಯವಾಗಿ ಸಿದ್ಧವಿವೆ.';
+      'ಸರ್ವರ್ ಲಭ್ಯವಿಲ್ಲ. SMS ಅಥವಾ ಹಂಚಿಕೆಗಾಗಿ ಎಚ್ಚರಿಕೆ ಮತ್ತು Google Maps ಲಿಂಕ್ ಸ್ಥಳೀಯವಾಗಿ ಸಿದ್ಧವಾಗಿದೆ.';
 
   @override
   String get sosBannerCancelled =>
@@ -1667,8 +1667,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಬಾಕಿ ಇದೆ — SafeRoute ಸೇವೆಯನ್ನು ಸಂಪರ್ಕಿಸುತ್ತಿದೆ...';
 
   @override
-  String get sosStatusLabelFailedLocal =>
-      'ಬ್ಯಾಕೆಂಡ್ ತಲುಪಿಲ್ಲ (ಸ್ಥಳೀಯವಾಗಿ ಸಿದ್ಧ)';
+  String get sosStatusLabelFailedLocal => 'ಸರ್ವರ್ ಲಭ್ಯವಿಲ್ಲ (ಸ್ಥಳೀಯವಾಗಿ ಸಿದ್ಧ)';
 
   @override
   String sosStatusLabelHandedOff(String channel) {

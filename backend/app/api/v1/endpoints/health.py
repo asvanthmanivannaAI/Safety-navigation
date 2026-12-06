@@ -7,6 +7,7 @@ from sqlalchemy import text
 
 from app.core.config import settings
 from app.db.session import get_engine
+from app.services.admin_audit_service import AdminAuditService
 
 router = APIRouter()
 
@@ -37,6 +38,13 @@ def _check_database_readiness() -> dict:
             "status": "connected",
         }
     except Exception:
+        AdminAuditService.record_event(
+            category="service_health",
+            action="database_health_check_failed",
+            outcome="error",
+            actor_type="system",
+            summary="Database connectivity probe failed during /health/ check.",
+        )
         return {
             "configured": True,
             "connected": False,

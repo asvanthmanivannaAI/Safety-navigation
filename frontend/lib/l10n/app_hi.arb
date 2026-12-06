@@ -15,7 +15,6 @@
   "commonSettings": "सेटिंग्स",
   "commonShowPassword": "पासवर्ड दिखाएं",
   "commonHidePassword": "पासवर्ड छिपाएं",
-
   "welcomePill": "महिला सुरक्षा नेविगेशन",
   "welcomeHeroSubtitle": "AI-सहायता प्राप्त महिला सुरक्षा एवं आपातकालीन नेविगेशन",
   "welcomeTagline": "\"आत्मविश्वास से चलें। जरूरत पड़ने पर सहायता पाएं।\"",
@@ -28,7 +27,6 @@
   "welcomeGetStarted": "शुरू करें",
   "welcomeAlreadyAccount": "मेरा पहले से खाता है",
   "welcomeExploreGuest": "अतिथि के रूप में देखें →",
-
   "loginTitle": "साइन इन करें",
   "loginDemoBadge": "डेमो लॉगिन मोड",
   "loginHeading": "वापस स्वागत है",
@@ -44,7 +42,6 @@
   "loginForgotPasswordDemoMsg": "डेमो मोड: पासवर्ड रीसेट केवल स्थानीय रूप से दिखाया गया है; कोई ईमेल नहीं भेजा जाता।",
   "loginNoAccountPrompt": "खाता नहीं है?",
   "loginSignUpAction": "साइन अप करें",
-
   "registerTitle": "खाता बनाएं",
   "registerDemoBadge": "डेमो पंजीकरण मोड",
   "registerHeading": "SafeRoute से जुड़ें",
@@ -63,7 +60,6 @@
   "registerTermsRequiredMsg": "आगे बढ़ने के लिए कृपया सेवा की शर्तें स्वीकार करें।",
   "registerSubmitButton": "सुरक्षा खाता बनाएं",
   "registerHaveAccountPrompt": "क्या आपके पास पहले से खाता है?",
-
   "homeGuideTooltip": "इंटरैक्टिव उपयोगकर्ता गाइड",
   "homeAlertsTooltip": "सुरक्षा अलर्ट",
   "homeNoActiveAlertsMsg": "आपके आस-पास कोई सक्रिय सुरक्षा अलर्ट नहीं है।",
@@ -71,15 +67,15 @@
   "homeAiFabLabel": "सुरक्षा AI",
   "homeGreeting": "नमस्ते, अनन्या 👋",
   "homeGreetingSubtitle": "आज आप सुरक्षित रूप से कहाँ चलना चाहती हैं?",
-  "homeApiChecking": "API जाँच हो रही है...",
-  "homeApiConnected": "API कनेक्टेड",
-  "homeApiOffline": "API ऑफ़लाइन",
+  "homeApiChecking": "कनेक्ट हो रहा है...",
+  "homeApiConnected": "कनेक्टेड",
+  "homeApiOffline": "ऑफ़लाइन",
   "homeSosTitle": "आपातकालीन SOS",
   "homeSosSubtitle": "विश्वसनीय संपर्कों के लिए सहमति-पुष्ट अलर्ट और GPS लिंक तैयार करें",
   "homeSearchTitle": "सुरक्षित गंतव्य खोजें...",
   "homeSearchSubtitle": "पैदल मार्ग और सुरक्षा अनुमान तुलना करें",
   "homeOverviewTitle": "सुरक्षा संदर्भ सारांश",
-  "homeOverviewBadge": "नमूना / मॉडल जानकारी",
+  "homeOverviewBadge": "सुरक्षा सारांश",
   "homeOverviewDesc": "मार्ग-विशिष्ट अनुमान गणना करने और लाइव OpenStreetMap सहायता केंद्र खोजने के लिए मानचित्र खोलें।",
   "homeMetricLightingLabel": "रोशनी",
   "homeMetricLightingValue": "नियम मॉडल",
@@ -102,7 +98,6 @@
   "homeGuideCardSub": "सुरक्षित मार्ग, रिपोर्ट और SOS प्रक्रिया कदम-दर-कदम सीखें",
   "homeTipTitle": "सुरक्षा साथी सुझाव",
   "homeTipMessage": "अंधेरा होने के बाद चलते समय अच्छी रोशनी वाली और खुली दुकानों वाली मुख्य सड़कें चुनें। सुरक्षा स्कोर केवल सलाहकारी अनुमान हैं और व्यक्तिगत सुरक्षा की गारंटी नहीं देते।",
-
   "profileTitle": "उपयोगकर्ता और सुरक्षा प्रोफ़ाइल",
   "profileDemoBadge": "डेमो प्रोफ़ाइल",
   "profileDemoIdentityNote": "नमूना पहचान विवरण केवल स्थानीय डिवाइस पर सहेजा गया है (क्लाउड सिंक नहीं)।",
@@ -117,7 +112,6 @@
   "profileSettingsCardTitle": "सेटिंग्स, प्राथमिकताएं और लैब्स",
   "profileSettingsCardSub": "भाषा, सुरक्षा विकल्प, सर्वर स्थिति और सैटेलाइट मानचित्र PoC",
   "profileLogout": "लॉग आउट",
-
   "contactDialogTitle": "विश्वसनीय संपर्क जोड़ें",
   "contactDialogNameLabel": "संपर्क का नाम",
   "contactDialogNameHint": "जैसे बहन",
@@ -125,7 +119,6 @@
   "contactDialogRelationLabel": "संबंध",
   "contactDialogRelationHint": "माता-पिता / मित्र / भाई-बहन",
   "contactDialogSave": "संपर्क सहेजें",
-
   "settingsSafetySectionTitle": "सुरक्षा नेविगेशन प्राथमिकताएं",
   "settingsSafetySectionSub": "SafeRoute सुरक्षा विकल्पों का पूर्वावलोकन कैसे दिखाता है",
   "settingsAvoidDarkTitle": "रोशन और व्यावसायिक सड़कों को प्राथमिकता",
@@ -136,12 +129,12 @@
   "settingsShakeSub": "केवल पूर्वावलोकन टॉगल — हार्डवेयर शेक डिटेक्शन सक्रिय नहीं है",
   "settingsScopeTitle": "प्राथमिकता सीमा सूचना",
   "settingsScopeMessage": "यहां की प्राथमिकताएं केवल इस सत्र के लिए सहेजी जाती हैं। आपातकालीन SOS किसी भी लोकेशन लिंक को तैयार करने से पहले हमेशा स्पष्ट सहमति लेता है।",
-  "settingsBackendSectionTitle": "बैकएंड और कनेक्टिविटी",
-  "settingsBackendSectionSub": "FastAPI सुरक्षा स्कोरिंग, SOS और रिपोर्ट सेवा",
-  "settingsApiStatusTitle": "API सेवा स्थिति",
+  "settingsBackendSectionTitle": "सेवा स्थिति",
+  "settingsBackendSectionSub": "लाइव सुरक्षा स्कोर, SOS और रिपोर्ट सिंक",
+  "settingsApiStatusTitle": "कनेक्शन स्थिति",
   "settingsStatusChecking": "जाँच हो रही है...",
   "settingsStatusOnline": "ऑनलाइन",
-  "settingsStatusOffline": "ऑफ़लाइन / स्थानीय",
+  "settingsStatusOffline": "ऑफ़लाइन",
   "settingsEndpointLabel": "एंडपॉइंट: {url}",
   "settingsCheckingBtn": "जाँच हो रही है...",
   "settingsTestConnectionBtn": "कनेक्शन जांचें",
@@ -160,7 +153,6 @@
   "settingsSatelliteBtn": "सैटेलाइट मानचित्र PoC खोलें (MapLibre)",
   "settingsPrivacyTitle": "गोपनीयता और आपातकालीन सूचना",
   "settingsPrivacyMessage": "SafeRoute आपकी स्पष्ट अनुमति के बिना कभी भी लगातार GPS ट्रैक या साझा नहीं करता। तत्काल खतरे में हमेशा सीधे 112 डायल करें।",
-
   "aiScreenTitle": "सुरक्षा सहायक",
   "aiClearChatTooltip": "चैट साफ करें",
   "aiConversationClearedMsg": "इस सत्र की बातचीत साफ कर दी गई है।",
@@ -193,13 +185,12 @@
   "aiSendBtn": "भेजें",
   "aiVerifiedOsmTitle": "सत्यापित OpenStreetMap नज़दीकी सहायता केंद्र",
   "aiTypingText": "SafeRoute सहायक मार्गदर्शन तैयार कर रहा है...",
-
-  "offlineReasonNotConfigured": "(सर्वर पर लाइव Gemini AI कॉन्फ़िगर नहीं है; पूर्व-लिखित ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)",
+  "offlineReasonNotConfigured": "(लाइव सहायक अभी उपलब्ध नहीं है; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)",
   "offlineReasonTimeout": "(लाइव AI का समय समाप्त हो गया; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)",
   "offlineReasonRateLimited": "(लाइव AI सीमा पूरी हो गई; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)",
   "offlineReasonAuthError": "(सर्वर पर लाइव AI क्रेडेंशियल उपलब्ध नहीं हैं; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)",
-  "offlineReasonBackendError": "(बैकएंड AI सेवा में त्रुटि आई; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)",
-  "offlineReasonNetwork": "(लाइव सर्वर कनेक्शन नहीं मिला; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)",
+  "offlineReasonBackendError": "(लाइव सहायक अस्थायी रूप से उपलब्ध नहीं है; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)",
+  "offlineReasonNetwork": "(इंटरनेट कनेक्शन नहीं मिला; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)",
   "offlineReasonDefault": "(लाइव AI अभी उपलब्ध नहीं है; ऑफ़लाइन मार्गदर्शन दिखाया जा रहा है।)",
   "offlineNearbyRefusalBody": "लाइव OpenStreetMap खोज अभी उपलब्ध नहीं है, इसलिए ऑफ़लाइन रहते हुए मैं किसी नज़दीकी पुलिस स्टेशन, अस्पताल, पते या समय की जांच या कल्पना नहीं कर सकता।\n\nऑनलाइन होने पर SafeRoute नज़दीकी सहायता कैसे काम करती है:\n• मानचित्र पर \"Help Points\" टैप करें (या ऊपर \"Police\" / \"Hospitals\" फ़िल्टर चुनें)।\n• नज़दीकी OpenStreetMap स्थान लोड होने तक कुछ सेकंड प्रतीक्षा करें।\n• \"All\", \"Police\" और \"Hospitals\" के बीच आसानी से बदलें।\n• मानचित्र पर देखने या दिशा-निर्देश खोलने के लिए किसी भी स्थान पर टैप करें।\n\nमहत्वपूर्ण सूचना: नाम और पते OpenStreetMap योगदानकर्ताओं से आते हैं; SafeRoute यह पुष्टि नहीं करता कि कोई केंद्र अभी खुला है या नहीं।\n\nतत्काल सहायता के लिए सीधे 112 आपातकालीन, 1091 महिला हेल्पलाइन या 108 एम्बुलेंस पर कॉल करें।",
   "offlineSafetyScoresBody": "SafeRoute मार्ग सुरक्षा स्कोर कैसे काम करते हैं (0–100 पैमाना):\nSafeRoute पाँच पारदर्शी नियम-आधारित कारकों से पैदल मार्गों की तुलना करता है (कुल भार 100%):\n1. सड़क रोशनी और दृश्यता — 25% (स्ट्रीट लाइटिंग और दिन/रात मॉडल)\n2. सामुदायिक सुरक्षा रिपोर्ट — 25% (आस-पास की हालिया उपयोगकर्ता खतरा रिपोर्ट)\n3. सड़क और क्षेत्र की विशेषताएं — 20% (फुटपाथ और शहरी गतिविधि)\n4. नज़दीकी आपातकालीन सेवाएं — 20% (पुलिस स्टेशन और अस्पतालों से दूरी)\n5. डेटा उपलब्धता और विश्वसनीयता — 10% (मानचित्र डेटा की पूर्णता)\n\nजोखिम स्तर: कम जोखिम >= 75 • मध्यम जोखिम 50–74 • उच्च जोखिम < 50।\n\nवैकल्पिक मार्ग उपयोग करना:\n• स्कोर, दूरी और समय की तुलना के लिए Route 1 (\"SAFEST\") और Route 2 (\"ALT\") कार्ड देखें।\n• सभी 5 भारित कारकों को देखने के लिए \"Factors\" पर टैप करें।\n\nमहत्वपूर्ण सीमा: ये केवल सलाहकारी अनुमान हैं; लाइव CCTV या अपराध निगरानी नहीं करते और सुरक्षा की गारंटी नहीं देते।",
@@ -208,7 +199,6 @@
   "offlineGuideOverviewIntro": "SafeRoute इंटरैक्टिव उपयोगकर्ता गाइड 9 मुख्य सुविधाओं को समझाता है:",
   "offlineGuideOverviewPrompt": "ऊपर दिए किसी भी विषय के बारे में पूछें (जैसे: \"5 सुरक्षा स्कोर कारक\", \"SOS कैसे काम करता है\", \"सामुदायिक रिपोर्ट\", या \"रात में सुरक्षा सुझाव\")।",
   "offlineGeneralIntro": "मैं ऑफ़लाइन रहकर SafeRoute प्रश्नों, सुरक्षा स्कोर, SOS चरणों और सुरक्षा सुझावों में मदद कर सकता हूँ!",
-
   "guideHomeTitle": "होम डैशबोर्ड",
   "guideHomeSubtitle": "नेविगेशन टूल्स, बैकएंड स्थिति और SOS तक पहुंचने का शुरुआती स्थान।",
   "guideHomeBody": "होम डैशबोर्ड\nहोम टैब साफ़ और सरल दृश्य देता है। यहां से आप गंतव्य खोज, नज़दीकी सहायता, सामुदायिक रिपोर्ट, API स्थिति और SOS सीधे खोल सकते हैं।\n\nचरण:\n• ऊपर दाईं ओर \"API Connected\" या \"API Offline\" स्थिति जांचें।\n• पैदल मार्ग योजना के लिए \"Search safe destination...\" पर टैप करें।\n• त्वरित शॉर्टकट के लिए 4 सुविधा कार्ड और सेटिंग्स गियर का उपयोग करें।\n\nनोट: लॉगिन और प्रोफ़ाइल विवरण डिवाइस पर स्थानीय डेमो मोड में चलते हैं।",
@@ -233,7 +223,6 @@
   "guideProfileBody": "प्रोफ़ाइल और विश्वसनीय संपर्क\nआपकी प्रोफ़ाइल स्क्रीन में विश्वसनीय आपातकालीन संपर्क सूची रहती है।\n\nचरण:\n• नीचे दाईं ओर प्रोफ़ाइल टैब खोलें।\n• SOS के लिए संपर्क चुनें या \"Add Contact\" से नया संपर्क जोड़ें।\n\nनोट: डेमो प्रोफ़ाइल विवरण केवल स्थानीय डिवाइस पर रहते हैं।",
   "guideSosTitle": "आपातकालीन SOS प्रक्रिया",
   "guideSosSubtitle": "सहमति-आधारित अलर्ट तैयारी, मैनुअल SMS हैंडऑफ़ और हेल्पलाइन डायलर।",
-
   "navHome": "होम",
   "navMap": "मानचित्र",
   "navSos": "SOS",
@@ -246,7 +235,6 @@
   "commonFinish": "समाप्त",
   "commonClear": "साफ़ करें",
   "commonUpdate": "अपडेट करें",
-
   "mapScreenTitle": "सुरक्षा नेविगेशन मानचित्र",
   "mapRefreshGpsTooltip": "GPS स्थिति रीफ़्रेश करें",
   "mapZoomInTooltip": "ज़ूम इन",
@@ -275,8 +263,8 @@
   "mapGeneratingRoutes": "पैदल मार्ग बनाए जा रहे हैं और सुरक्षा स्कोर की तुलना हो रही है...",
   "mapMetricDistance": "दूरी",
   "mapMetricWalkTime": "पैदल समय",
-  "mapOsrmMultiRoute": "OSRM बहु-मार्ग",
-  "mapRouteCalcViaOsrm": "OpenStreetMap OSRM फ़ुट इंजन से गणना किया गया पैदल मार्ग",
+  "mapOsrmMultiRoute": "एकाधिक मार्ग",
+  "mapRouteCalcViaOsrm": "OpenStreetMap द्वारा पैदल मार्ग गणना की गई",
   "mapFitMap": "मैप फ़िट करें",
   "mapClearRoutes": "मार्ग हटाएं",
   "mapCalculateCompare": "मार्गों की तुलना हो रही है...",
@@ -347,7 +335,6 @@
   "routingOfflineError": "इंटरनेट कनेक्शन नहीं है। पैदल मार्ग बनाने के लिए नेटवर्क जांचें।",
   "routingTimeoutError": "मार्ग गणना का समय समाप्त हो गया। कृपया पुनः प्रयास करें।",
   "routingServiceError": "अभी पैदल मार्ग की गणना नहीं हो सकी। कोई अन्य गंतव्य चुनें।",
-
   "reportCatStreetlight": "खराब स्ट्रीटलाइट",
   "reportCatDarkRoad": "अंधेरी सड़क",
   "reportCatHarassment": "उत्पीड़न की चिंता",
@@ -408,7 +395,6 @@
   "routeTimeMins": "{mins} मिनट",
   "routeTimeHr": "{hours} घंटे",
   "routeTimeHrMin": "{hours} घंटे {mins} मिनट",
-
   "sosAppBarTitle": "आपातकालीन SOS केंद्र",
   "sosHotlinesTitle": "राष्ट्रीय आपातकालीन हेल्पलाइन",
   "sosHotlinesSub": "पुष्टि के बाद फ़ोन डायलर खोलता है (स्वतः कॉल नहीं करता)",
@@ -428,7 +414,7 @@
   "sosBannerPending": "प्रतीक्षारत: GPS प्राप्त किया जा रहा है या SOS अलर्ट तैयार हो रहा है...",
   "sosBannerDemoOnly": "केवल डेमो: अलर्ट बैकएंड पर दर्ज हुआ। नीचे Open Device SMS दबाएं और SMS ऐप में स्वयं Send दबाएं।",
   "sosBannerSent": "डिवाइस मैसेजिंग ऐप में खोला गया। अपने ऐप में Send दबाकर पुष्टि करें।",
-  "sosBannerFailed": "बैकएंड अनुपलब्ध। SMS या शेयर के लिए अलर्ट और Google Maps लिंक स्थानीय रूप से तैयार हैं।",
+  "sosBannerFailed": "सर्वर उपलब्ध नहीं है। SMS या शेयर करने के लिए अलर्ट और Google Maps लिंक स्थानीय रूप से तैयार हैं।",
   "sosBannerCancelled": "रद्द किया गया: कोई अलर्ट नहीं भेजा गया और लोकेशन साझा नहीं हुई।",
   "sosBannerStopped": "रोका गया: SOS अलर्ट समाप्त हुआ और लोकेशन साझा बंद है।",
   "sosSirenArmed": "सायरन संकेतक सक्रिय",
@@ -491,7 +477,7 @@
   "sosStatusLabelCancelled": "उपयोगकर्ता द्वारा रद्द",
   "sosStatusLabelStopped": "उपयोगकर्ता द्वारा रोका गया",
   "sosStatusLabelPending": "प्रतीक्षारत — SafeRoute सेवा से संपर्क हो रहा है...",
-  "sosStatusLabelFailedLocal": "बैकएंड अनुपलब्ध (स्थानीय रूप से तैयार)",
+  "sosStatusLabelFailedLocal": "सर्वर अनुपलब्ध (स्थानीय रूप से तैयार)",
   "sosStatusLabelHandedOff": "{channel} को सौंपा गया (उपयोगकर्ता द्वारा पुष्ट)",
   "sosCancelledNotice": "SOS सक्रियण रद्द किया गया। कोई लोकेशन साझा नहीं हुई और कोई अलर्ट नहीं भेजा गया।",
   "sosCancelledBeforeConfirmNotice": "पुष्टि से पहले SOS रद्द किया गया। कुछ भी भेजा या साझा नहीं किया गया।",
@@ -507,7 +493,6 @@
   "sosSmsUnavailablePart": " इस समय लाइव GPS निर्देशांक उपलब्ध नहीं थे।",
   "sosSmsNotePart": " नोट: {note}",
   "sosSmsTail": " कृपया तुरंत संपर्क करें। (SafeRoute द्वारा तैयार — SMS स्वतः नहीं भेजा गया, कृपया ऐप में Send स्वयं दबाएं)",
-
   "practiceTitle": "SOS अभ्यास मोड",
   "practiceExitBtn": "अभ्यास छोड़ें",
   "practiceBannerBadge": "अभ्यास मोड — केवल सिमुलेशन",
@@ -567,7 +552,6 @@
   "practiceCancelledBody": "आप सिमुलेशन से पहले बाहर निकल गईं। वास्तविक GPS, बैकएंड SOS API, संपर्क, SMS और डायलर उपयोग नहीं किए गए।",
   "practiceResultLabel": "अभ्यास परिणाम",
   "practiceCancelledResultVal": "0 संदेश • 0 कॉल",
-
   "guideScreenTitle": "इंटरैक्टिव उपयोगकर्ता गाइड",
   "guideAllTopicsTitle": "सभी गाइड विषय",
   "guideAllTopicsSub": "किसी भी SafeRoute सुविधा विवरण पर सीधे जाएं",
@@ -582,7 +566,6 @@
   "guideRehearseBadge": "अभ्यास मोड",
   "guideRehearseDesc": "नमूना संपर्कों और नमूना GPS के साथ हर SOS चरण का अभ्यास करें। यह कभी आपातकालीन सेवाओं या SMS को नहीं खोलता।",
   "guideTryPracticeBtn": "SOS अभ्यास मोड आज़माएं",
-
   "guideHomeShort": "होम",
   "guideHomeBadge": "सारांश",
   "guideHomeSummary": "होम टैब साफ़-सुथरा अवलोकन देता है। यहाँ से आप गंतव्य खोज, नज़दीकी मदद, रिपोर्ट, सर्वर स्थिति और आपातकालीन SOS तक तुरंत जा सकते हैं।",
@@ -596,7 +579,6 @@
   "guideHomeHi2Val": "4 मुख्य टूल",
   "guideHomeNoticeTitle": "नमूना और डेमो जानकारी के बारे में",
   "guideHomeNoticeMsg": "साइन-इन और प्रोफ़ाइल विवरण डिवाइस पर स्थानीय डेमो मोड में रहते हैं। SAMPLE / MODEL INFO कार्ड केवल क्षमताएं दिखाते हैं।",
-
   "guideMapShort": "मैप व GPS",
   "guideMapBadge": "ऑन-डिमांड GPS",
   "guideMapSummary": "SafeRoute आपकी स्थिति पर केंद्रित OpenStreetMap दिखाता है। GPS केवल नेविगेशन, रिपोर्ट या SOS के लिए मांगा जाता है — पृष्ठभूमि में कभी नहीं।",
@@ -610,7 +592,6 @@
   "guideMapHi2Val": "पृष्ठभूमि ट्रैकिंग नहीं",
   "guideMapNoticeTitle": "मैप व GPS उपलब्धता",
   "guideMapNoticeMsg": "मानचित्र और पते सार्वजनिक OpenStreetMap सेवाओं और डिवाइस GPS अनुमति पर निर्भर हैं।",
-
   "guideSearchShort": "खोज",
   "guideSearchBadge": "NOMINATIM खोज",
   "guideSearchSummary": "मानचित्र के शीर्ष पर सफेद खोज बार में कोई भी नज़दीकी गंतव्य लिखें। OpenStreetMap Nominatim से मिलने वाले सुझाव कुछ क्षण में दिखाई देंगे।",
@@ -624,7 +605,6 @@
   "guideSearchHi2Val": "वन-टैप पिन",
   "guideSearchNoticeTitle": "सार्वजनिक खोज दर सीमा",
   "guideSearchNoticeMsg": "OpenStreetMap Nominatim तेज़ अनुरोध सीमित करता है। परिणाम न मिलें तो कुछ सेकंड रुककर स्पष्ट नाम लिखें।",
-
   "guideRoutesShort": "मार्ग",
   "guideRoutesBadge": "OSRM रूटिंग",
   "guideRoutesSummary": "GPS सक्रिय होने पर गंतव्य चुनते ही SafeRoute OpenStreetMap OSRM से पैदल मार्ग, दूरी और समय की गणना करता है।",
@@ -638,7 +618,6 @@
   "guideRoutesHi2Val": "कि.मी व मिनट",
   "guideRoutesNoticeTitle": "रूटिंग डेटा सूचना",
   "guideRoutesNoticeMsg": "पैदल दिशाएं OpenStreetMap सड़क डेटा से आती हैं। अस्थायी निर्माण या बंद गेट मैप में न दिखें तो हमेशा वास्तविक फुटपाथ नियम मानें।",
-
   "guideSafetyScoresShort": "सुरक्षा स्कोर",
   "guideSafetyScoresBadge": "सलाहकार अनुमान",
   "guideSafetyScoresSummary": "एक से अधिक पैदल मार्ग मिलने पर SafeRoute 0–100 के नियम-आधारित स्कोर के साथ तुलना दिखाता है और कारण स्पष्ट करता है।",
@@ -652,7 +631,6 @@
   "guideSafetyScoresHi2Val": "5 कारक",
   "guideSafetyScoresNoticeTitle": "महत्वपूर्ण सुरक्षा स्कोर सीमाएं",
   "guideSafetyScoresNoticeMsg": "सुरक्षा स्कोर मानचित्र डेटा, समय और असत्यापित रिपोर्ट पर आधारित अनुमान हैं; ये लाइव CCTV या सुरक्षा की गारंटी नहीं देते।",
-
   "guideReportsShort": "रिपोर्ट",
   "guideReportsBadge": "असत्यापित डेटा",
   "guideReportsSummary": "यात्री आस-पास के जोखिम पिन देख सकते हैं और अपने GPS स्थान पर गुमनाम रूप से नई सुरक्षा चिंता दर्ज कर सकते हैं।",
@@ -666,7 +644,6 @@
   "guideReportsHi2Val": ">48घंटे चेतावनी",
   "guideReportsNoticeTitle": "असत्यापित और अस्थायी रिपोर्ट संग्रहण",
   "guideReportsNoticeMsg": "सामुदायिक रिपोर्ट स्वतः सत्यापित नहीं होतीं और पुलिस को नहीं भेजी जातीं।",
-
   "guideNearbyHelpShort": "मदद केंद्र",
   "guideNearbyHelpBadge": "लाइव OSM डेटा",
   "guideNearbyHelpSummary": "OpenStreetMap से अपने पास के पुलिस स्टेशन और अस्पताल खोजें, श्रेणी के अनुसार छांटें और दिशाओं के लिए मैप्स ऐप खोलें।",
@@ -680,7 +657,6 @@
   "guideNearbyHelpHi2Val": "मैप्स हैंडऑफ़",
   "guideNearbyHelpNoticeTitle": "लाइव खुलने का समय सत्यापित नहीं",
   "guideNearbyHelpNoticeMsg": "स्थान विवरण OpenStreetMap योगदानकर्ताओं से आते हैं। कोई केंद्र अभी खुला है या नहीं, इसकी पुष्टि SafeRoute नहीं कर सकता।",
-
   "guideProfileShort": "संपर्क",
   "guideProfileBadge": "डिवाइस पर सुरक्षित",
   "guideProfileSummary": "आपकी प्रोफ़ाइल में विश्वसनीय आपातकालीन संपर्क सूची रहती है। चुने गए संपर्क SOS सक्रिय करने पर पहले से भर जाते हैं।",
@@ -694,7 +670,6 @@
   "guideProfileHi2Val": "स्थानीय डिवाइस",
   "guideProfileNoticeTitle": "डेमो प्रोफ़ाइल सूचना",
   "guideProfileNoticeMsg": "नमूना पहचान विवरण केवल स्थानीय डिवाइस पर रहते हैं। परीक्षण करते समय हमेशा सही फ़ोन नंबर जांचें।",
-
   "guideSosShort": "आपातकालीन SOS",
   "guideSosBadge": "मैनुअल भेजें",
   "guideSosSummary": "SafeRoute में नियंत्रण हमेशा आपके हाथ में रहता है। SOS टैप करने पर GPS लेकर स्पष्ट पुष्टि संवाद खुलता है।",
@@ -708,7 +683,6 @@
   "guideSosHi2Val": "आप Send दबाएं",
   "guideSosNoticeTitle": "महत्वपूर्ण SOS सूचना (स्वतः प्रेषण नहीं)",
   "guideSosNoticeMsg": "SafeRoute संदेश तैयार करके आपका SMS ऐप खोलता है — संदेश भेजने के लिए आपको स्वयं Send दबाना होगा। पुलिस/112 से स्वतः संपर्क नहीं होता; तत्काल खतरे में सीधे 112 पर कॉल करें।",
-
   "mapFilterSafeRoutes": "सुरक्षित मार्ग",
   "mapFilterWellLit": "अच्छी रोशनी",
   "mapSearchingOsm": "OpenStreetMap Nominatim में खोजा जा रहा है...",

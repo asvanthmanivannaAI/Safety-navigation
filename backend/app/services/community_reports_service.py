@@ -14,6 +14,8 @@ from sqlalchemy import Select, and_, delete, desc, func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.security import verify_secret_token
+from app.services.admin_audit_service import AdminAuditService
 from app.models.community_report import CommunityReport as CommunityReportModel
 from app.schemas.community_report import (
     CommunityReportCreateRequest,
@@ -555,9 +557,34 @@ class CommunityReportsService:
         db: Optional[Session] = None,
     ) -> CommunityReportResponse:
         """Updates report moderation status only when valid moderator authorization is supplied."""
-        expected = settings.MODERATOR_KEY
-        if not moderator_token or not hmac.compare_digest(moderator_token.strip(), expected):
+        if not verify_secret_token(
+            moderator_token,
+            settings.MODERATOR_KEY,
+            reject_weak=settings.is_production(),
+        ):
+            AdminAuditService.record_event(
+                category="moderator_action",
+                action="moderate_report_denied",
+                outcome="denied",
+                actor_type="anonymous",
+                target_type="community_report",
+                target_id=report_id,
+                summary="Rejected report moderation attempt (invalid moderator token).",
+                db=db,
+            )
             raise PermissionError("Moderator authorization is required to update report status.")
+
+        AdminAuditService.record_event(
+            category="moderator_action",
+            action="moderate_report",
+            outcome="success",
+            actor_type="moderator",
+            actor_id="moderator:verified",
+            target_type="community_report",
+            target_id=report_id,
+            summary=f"Moderated community report status to {new_status}.",
+            db=db,
+        )
 
         clean_note = moderation_note.strip() if moderation_note else None
         if clean_note == "":

@@ -1,10 +1,10 @@
 import 'dart:convert';
-import 'dart:io' show Platform;
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiService {
+  static const String productionBaseUrl =
+      'https://saferoute-backend-0bz1.onrender.com/api/v1';
   static const String _prefsKey = 'saferoute_api_base_url_override_v1';
   static const String _envBaseUrl = String.fromEnvironment(
     'SAFEROUTE_API_BASE_URL',
@@ -43,28 +43,18 @@ class ApiService {
     }
   }
 
-  /// Resolves the build/platform default URL without any runtime override.
+  /// Resolves the build/default URL without any runtime override.
   static String get defaultBaseUrl {
     if (_envBaseUrl.trim().isNotEmpty) {
       return _envBaseUrl.trim().replaceAll(RegExp(r'/+$'), '');
     }
-    if (kIsWeb) {
-      return 'http://127.0.0.1:8000/api/v1';
-    }
-    try {
-      if (Platform.isAndroid) {
-        return 'http://10.0.2.2:8000/api/v1';
-      }
-    } catch (_) {
-      // In case Platform check is unsupported
-    }
-    return 'http://127.0.0.1:8000/api/v1';
+    return productionBaseUrl;
   }
 
   /// Resolves the backend API base URL in priority order:
   /// 1. Runtime override (e.g., Settings / test override)
   /// 2. Compile-time `--dart-define=SAFEROUTE_API_BASE_URL=...`
-  /// 3. Platform default (10.0.2.2 for Android emulator, 127.0.0.1 otherwise)
+  /// 3. Production cloud backend URL
   static String get baseUrl {
     if (_runtimeBaseUrlOverride != null) {
       return _runtimeBaseUrlOverride!;
@@ -77,7 +67,7 @@ class ApiService {
     final uri = Uri.parse('$baseUrl/health/');
     try {
       final response = await http.get(uri).timeout(
-        const Duration(seconds: 4),
+        const Duration(seconds: 10),
       );
       if (response.statusCode == 200) {
         return {
@@ -87,13 +77,13 @@ class ApiService {
       } else {
         return {
           'success': false,
-          'error': 'Server responded with status code: ${response.statusCode}',
+          'error': 'Service temporarily unavailable (HTTP ${response.statusCode}).',
         };
       }
-    } catch (e) {
+    } catch (_) {
       return {
         'success': false,
-        'error': 'Could not connect to backend ($e)',
+        'error': 'Unable to reach SafeRoute service. Please check your connection.',
       };
     }
   }

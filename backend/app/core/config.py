@@ -40,6 +40,7 @@ class Settings(BaseModel):
     AUTH_SECRET_KEY: str = os.getenv("SAFEROUTE_AUTH_SECRET_KEY", "saferoute-dev-jwt-secret-change-in-prod")
     AUTH_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("SAFEROUTE_AUTH_EXPIRE_MINUTES", "10080"))
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = int(os.getenv("SAFEROUTE_RATE_LIMIT_RPM", "120"))
+    ADMIN_API_KEY: str = os.getenv("SAFEROUTE_ADMIN_KEY", "").strip()
 
     # Stage 3 - AI Safety Assistant (Backend-Only Credentials & Configurable Adapter)
     AI_PROVIDER: str = os.getenv("SAFEROUTE_AI_PROVIDER", "gemini").strip().lower()
@@ -81,5 +82,40 @@ class Settings(BaseModel):
 
     def is_database_configured(self) -> bool:
         return bool(self.sqlalchemy_database_url)
+
+    def is_production(self) -> bool:
+        return self.ENVIRONMENT.strip().lower() == "production"
+
+    @staticmethod
+    def is_weak_or_default_secret(value: Optional[str]) -> bool:
+        cleaned = (value or "").strip()
+        if len(cleaned) < 16:
+            return True
+        lowered = cleaned.lower()
+        if lowered.startswith(("replace-with", "your-", "<your", "paste-")):
+            return True
+        if lowered in {
+            "saferoute-mod-demo",
+            "saferoute-dev-jwt-secret-change-in-prod",
+            "changeme",
+            "secret",
+            "admin",
+            "password",
+        }:
+            return True
+        return False
+
+    def is_admin_configured(self) -> bool:
+        return not self.is_weak_or_default_secret(self.ADMIN_API_KEY)
+
+    def validate_production_secrets(self) -> None:
+        if not self.is_production():
+            return
+        if self.is_weak_or_default_secret(self.AUTH_SECRET_KEY):
+            raise RuntimeError("SAFEROUTE_AUTH_SECRET_KEY must be set to a strong secret in production.")
+        if self.is_weak_or_default_secret(self.MODERATOR_KEY):
+            raise RuntimeError("SAFEROUTE_MODERATOR_KEY must be set to a strong secret in production.")
+        if not self.is_admin_configured():
+            raise RuntimeError("SAFEROUTE_ADMIN_KEY must be set to a strong secret in production.")
 
 settings = Settings()

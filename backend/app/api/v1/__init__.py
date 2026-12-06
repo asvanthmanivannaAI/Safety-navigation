@@ -1,6 +1,7 @@
 """API v1 package"""
 from fastapi import APIRouter
 from app.api.v1.endpoints import (
+    admin,
     assistant,
     auth,
     health,
@@ -20,3 +21,4 @@ api_router.include_router(sos.router, prefix="/sos", tags=["Emergency SOS"])
 api_router.include_router(reports.router, prefix="/reports", tags=["Community Safety Reports"])
 api_router.include_router(help_points.router, prefix="/help-points", tags=["Nearby Help Points"])
 api_router.include_router(assistant.router, prefix="/assistant", tags=["AI Safety Assistant"])
+api_router.include_router(admin.router, prefix="/admin", tags=["Administrator Audit Logs"])

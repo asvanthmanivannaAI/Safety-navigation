@@ -1,12 +1,21 @@
 """
 SafeRoute - FastAPI Backend Entrypoint
 """
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from app.core.config import settings
 from app.core.security import InMemoryRateLimiter
 from app.api.v1 import api_router
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    if settings.is_production():
+        settings.validate_production_secrets()
+    yield
+
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -15,6 +24,7 @@ app = FastAPI(
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     docs_url=f"{settings.API_V1_STR}/docs",
     redoc_url=f"{settings.API_V1_STR}/redoc",
+    lifespan=lifespan,
 )
 
 _rate_limiter = InMemoryRateLimiter(settings.RATE_LIMIT_REQUESTS_PER_MINUTE)

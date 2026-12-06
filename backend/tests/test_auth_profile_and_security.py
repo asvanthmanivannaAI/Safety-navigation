@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.core.security import InMemoryRateLimiter
 from app.db.base import Base
 import app.models  # noqa: F401
+from app.core.config import settings
 from app.db.session import get_optional_db
 from app.main import app
 from app.services.sos_service import SosService
@@ -223,11 +224,22 @@ def test_sos_events_audit_persists_in_sqlite(tmp_path):
         handoff = client.post(f"/api/v1/sos/{alert_id}/handoff", json={"channel": "device_sms"})
         assert handoff.status_code == 200
 
-        events = client.get(f"/api/v1/sos/events?alert_id={alert_id}")
-        assert events.status_code == 200
-        event_types = [e["event_type"] for e in events.json()["events"]]
-        assert "triggered" in event_types
-        assert "sent" in event_types
+        unauth_events = client.get(f"/api/v1/sos/events?alert_id={alert_id}")
+        assert unauth_events.status_code == 401
+
+        prev_admin = settings.ADMIN_API_KEY
+        settings.ADMIN_API_KEY = "test-strong-admin-key-123456"
+        try:
+            events = client.get(
+                f"/api/v1/sos/events?alert_id={alert_id}",
+                headers={"X-Admin-Token": settings.ADMIN_API_KEY},
+            )
+            assert events.status_code == 200
+            event_types = [e["event_type"] for e in events.json()["events"]]
+            assert "triggered" in event_types
+            assert "sent" in event_types
+        finally:
+            settings.ADMIN_API_KEY = prev_admin
     finally:
         app.dependency_overrides.pop(get_optional_db, None)
         engine.dispose()

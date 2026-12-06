@@ -229,13 +229,13 @@ class AppLocalizationsTa extends AppLocalizations {
       'இன்று நீங்கள் எங்கே பாதுகாப்பாக நடக்க விரும்புகிறீர்கள்?';
 
   @override
-  String get homeApiChecking => 'API சரிபார்க்கிறது...';
+  String get homeApiChecking => 'இணைக்கிறது...';
 
   @override
-  String get homeApiConnected => 'API இணைக்கப்பட்டது';
+  String get homeApiConnected => 'இணைக்கப்பட்டது';
 
   @override
-  String get homeApiOffline => 'API ஆஃப்லைன்';
+  String get homeApiOffline => 'ஆஃப்லைன்';
 
   @override
   String get homeSosTitle => 'அவசர SOS';
@@ -255,7 +255,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get homeOverviewTitle => 'பாதுகாப்புச் சூழல் கண்ணோட்டம்';
 
   @override
-  String get homeOverviewBadge => 'மாதிரி / மாதிரித் தகவல்';
+  String get homeOverviewBadge => 'பாதுகாப்பு சுருக்கம்';
 
   @override
   String get homeOverviewDesc =>
@@ -434,14 +434,14 @@ class AppLocalizationsTa extends AppLocalizations {
       'இங்கிருக்கும் விருப்பங்கள் இந்த அமர்வுக்கு மட்டுமே சேமிக்கப்படும். அவசர SOS எந்த இருப்பிட இணைப்பையும் தயாரிப்பதற்கு முன் எப்போதும் உங்கள் ஒப்புதலைக் கேட்கும்.';
 
   @override
-  String get settingsBackendSectionTitle => 'சேவையகம் & இணைப்பு';
+  String get settingsBackendSectionTitle => 'சேவை நிலை';
 
   @override
   String get settingsBackendSectionSub =>
-      'FastAPI பாதுகாப்பு மதிப்பீடு, SOS மற்றும் புகார் சேவை';
+      'நேரடி பாதுகாப்பு மதிப்பெண், SOS மற்றும் புகார் ஒத்திசைவு';
 
   @override
-  String get settingsApiStatusTitle => 'API சேவை நிலை';
+  String get settingsApiStatusTitle => 'இணைப்பு நிலை';
 
   @override
   String get settingsStatusChecking => 'சரிபார்க்கிறது...';
@@ -450,7 +450,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get settingsStatusOnline => 'ஆன்லைன்';
 
   @override
-  String get settingsStatusOffline => 'ஆஃப்லைன் / உள்ளூர்';
+  String get settingsStatusOffline => 'ஆஃப்லைன்';
 
   @override
   String settingsEndpointLabel(String url) {
@@ -630,7 +630,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get offlineReasonNotConfigured =>
-      '(சேவையகத்தில் நேரடி Gemini AI அமைக்கப்படவில்லை; முன்பே தயாரிக்கப்பட்ட ஆஃப்லைன் வழிகாட்டுதல் காட்டப்படுகிறது.)';
+      '(நேரடி உதவியாளர் இப்போது கிடைக்கவில்லை; ஆஃப்லைன் வழிகாட்டல் காட்டப்படுகிறது.)';
 
   @override
   String get offlineReasonTimeout =>
@@ -646,11 +646,11 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get offlineReasonBackendError =>
-      '(சேவையக AI சேவையில் பிழை ஏற்பட்டது; ஆஃப்லைன் வழிகாட்டுதல் காட்டப்படுகிறது.)';
+      '(நேரடி உதவியாளர் தற்காலிகமாக கிடைக்கவில்லை; ஆஃப்லைன் வழிகாட்டல் காட்டப்படுகிறது.)';
 
   @override
   String get offlineReasonNetwork =>
-      '(நேரடி சேவையக இணைப்பு இல்லை; ஆஃப்லைன் வழிகாட்டுதல் காட்டப்படுகிறது.)';
+      '(இணைய இணைப்பு இல்லை; ஆஃப்லைன் வழிகாட்டல் காட்டப்படுகிறது.)';
 
   @override
   String get offlineReasonDefault =>
@@ -906,11 +906,11 @@ class AppLocalizationsTa extends AppLocalizations {
   String get mapMetricWalkTime => 'நடை நேரம்';
 
   @override
-  String get mapOsrmMultiRoute => 'OSRM பல-வழித்தடம்';
+  String get mapOsrmMultiRoute => 'பல வழித்தடங்கள்';
 
   @override
   String get mapRouteCalcViaOsrm =>
-      'OpenStreetMap OSRM நடைவழி மூலம் கணக்கிடப்பட்ட பாதை';
+      'OpenStreetMap மூலம் நடைபாதை கணக்கிடப்பட்டது';
 
   @override
   String get mapFitMap => 'வரைபடத்தில் பொருத்து';
@@ -1453,7 +1453,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get sosBannerFailed =>
-      'சர்வரை அடைய முடியவில்லை. SMS அல்லது பகிர்வுக்காக எச்சரிக்கையும் Google Maps இணைப்பும் உள்ளூரில் தயாராக உள்ளன.';
+      'சேவையகம் கிடைக்கவில்லை. SMS அல்லது பகிர்வுக்காக எச்சரிக்கை மற்றும் Google Maps இணைப்பு தயாராக உள்ளன.';
 
   @override
   String get sosBannerCancelled =>
@@ -1684,7 +1684,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get sosStatusLabelFailedLocal =>
-      'சர்வரை அடைய முடியவில்லை (உள்ளூரில் தயாரிக்கப்பட்டது)';
+      'சேவையகம் கிடைக்கவில்லை (உள்ளூரில் தயார்)';
 
   @override
   String sosStatusLabelHandedOff(String channel) {

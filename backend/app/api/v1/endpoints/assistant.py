@@ -1,8 +1,11 @@
 """
 AI Safety Assistant Endpoints (Phase 2 – Stage 3).
 """
-from fastapi import APIRouter, HTTPException, status
+from typing import Optional
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.orm import Session
 
+from app.db.session import get_optional_db
 from app.schemas.assistant import (
     AssistantChatRequest,
     AssistantChatResponse,
@@ -30,13 +33,16 @@ def get_assistant_status():
     status_code=status.HTTP_200_OK,
     summary="Send a safety or app-guide query to SafeRoute's AI Safety Assistant",
 )
-async def chat_with_assistant(request: AssistantChatRequest):
+async def chat_with_assistant(
+    request: AssistantChatRequest,
+    db: Optional[Session] = Depends(get_optional_db),
+):
     """
     Processes user safety questions via configured backend AI provider, with optional
     consent-gated OpenStreetMap help points and graceful fallback signaling.
     """
     try:
-        return await AiAssistantService.chat(request)
+        return await AiAssistantService.chat(request, db=db)
     except PermissionError as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

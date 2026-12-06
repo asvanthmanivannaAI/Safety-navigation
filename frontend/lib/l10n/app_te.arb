@@ -15,7 +15,6 @@
   "commonSettings": "సెట్టింగ్స్",
   "commonShowPassword": "పాస్‌వర్డ్ చూపు",
   "commonHidePassword": "పాస్‌వర్డ్ దాచు",
-
   "welcomePill": "మహిళా భద్రతా నావిగేషన్",
   "welcomeHeroSubtitle": "AI-ఆధారిత మహిళా భద్రత & అత్యవసర నావిగేషన్",
   "welcomeTagline": "\"ధైర్యంగా నడవండి. అవసరమైనప్పుడు సహాయం పొందండి.\"",
@@ -28,7 +27,6 @@
   "welcomeGetStarted": "ప్రారంభించండి",
   "welcomeAlreadyAccount": "నాకు ఇప్పటికే ఖాతా ఉంది",
   "welcomeExploreGuest": "అతిథిగా చూడండి →",
-
   "loginTitle": "సైన్ ఇన్",
   "loginDemoBadge": "డెమో లాగిన్ మోడ్",
   "loginHeading": "తిరిగి స్వాగతం",
@@ -44,7 +42,6 @@
   "loginForgotPasswordDemoMsg": "డెమో మోడ్: పాస్‌వర్డ్ రీసెట్ స్థానికంగా మాత్రమే చూపబడుతుంది; ఇమెయిల్ పంపబడదు.",
   "loginNoAccountPrompt": "ఖాతా లేదా?",
   "loginSignUpAction": "సైన్ అప్",
-
   "registerTitle": "ఖాతా సృష్టించండి",
   "registerDemoBadge": "డెమో నమోదు మోడ్",
   "registerHeading": "SafeRoute లో చేరండి",
@@ -63,7 +60,6 @@
   "registerTermsRequiredMsg": "కొనసాగడానికి దయచేసి సేవా నిబంధనలను అంగీకరించండి.",
   "registerSubmitButton": "భద్రతా ఖాతా సృష్టించండి",
   "registerHaveAccountPrompt": "ఇప్పటికే ఖాతా ఉందా?",
-
   "homeGuideTooltip": "ఇంటరాక్టివ్ యూజర్ గైడ్",
   "homeAlertsTooltip": "భద్రతా హెచ్చరికలు",
   "homeNoActiveAlertsMsg": "మీ పరిసరాల్లో క్రియాశీల భద్రతా హెచ్చరికలు లేవు.",
@@ -71,15 +67,15 @@
   "homeAiFabLabel": "భద్రతా AI",
   "homeGreeting": "నమస్తే, అనన్య 👋",
   "homeGreetingSubtitle": "ఈరోజు మీరు ఎక్కడికి సురక్షితంగా నడవాలనుకుంటున్నారు?",
-  "homeApiChecking": "API తనిఖీ...",
-  "homeApiConnected": "API కనెక్ట్ అయింది",
-  "homeApiOffline": "API ఆఫ్‌లైన్",
+  "homeApiChecking": "కనెక్ట్ అవుతోంది...",
+  "homeApiConnected": "కనెక్ట్ అయింది",
+  "homeApiOffline": "ఆఫ్‌లైన్",
   "homeSosTitle": "అత్యవసర SOS",
   "homeSosSubtitle": "నమ్మకమైన పరిచయాల కోసం సమ్మతితో కూడిన అలర్ట్ & GPS లింక్ సిద్ధం చేయండి",
   "homeSearchTitle": "సురక్షిత గమ్యస్థానాన్ని శోధించండి...",
   "homeSearchSubtitle": "నడక మార్గాలు & భద్రతా అంచనాలను పోల్చండి",
   "homeOverviewTitle": "భద్రతా సందర్భ సమీక్ష",
-  "homeOverviewBadge": "నమూనా / మోడల్ సమాచారం",
+  "homeOverviewBadge": "భద్రతా సారాంశం",
   "homeOverviewDesc": "మార్గం అంచనాలను లెక్కించడానికి మరియు ప్రత్యక్ష OpenStreetMap సహాయ కేంద్రాలను చూడటానికి మ్యాప్ తెరవండి.",
   "homeMetricLightingLabel": "వీధి దీపాలు",
   "homeMetricLightingValue": "నియమ మోడల్",
@@ -102,7 +98,6 @@
   "homeGuideCardSub": "సురక్షిత మార్గాలు, నివేదికలు & SOS విధానాన్ని దశలవారీగా నేర్చుకోండి",
   "homeTipTitle": "భద్రతా సహచర సూచన",
   "homeTipMessage": "చీకటి పడిన తర్వాత నడిచేటప్పుడు వెలుతురు ఉన్న, దుకాణాలు తెరిచి ఉన్న ప్రధాన రహదారులను ఎంచుకోండి. భద్రతా స్కోర్లు కేవలం అంచనాలు మాత్రమే; అవి వ్యక్తిగత భద్రతకు హామీ ఇవ్వవు.",
-
   "profileTitle": "వినియోగదారు & భద్రతా ప్రొఫైల్",
   "profileDemoBadge": "డెమో ప్రొఫైల్",
   "profileDemoIdentityNote": "నమూనా గుర్తింపు వివరాలు పరికరంలో స్థానికంగా నిల్వ చేయబడతాయి (క్లౌడ్ సింక్ లేదు).",
@@ -117,7 +112,6 @@
   "profileSettingsCardTitle": "సెట్టింగ్స్, ప్రాధాన్యతలు & ల్యాబ్స్",
   "profileSettingsCardSub": "భాష, భద్రతా ఎంపికలు, సర్వర్ స్థితి & శాటిలైట్ మ్యాప్ PoC",
   "profileLogout": "లాగ్ అవుట్",
-
   "contactDialogTitle": "నమ్మకమైన పరిచయాన్ని జోడించండి",
   "contactDialogNameLabel": "పరిచయం పేరు",
   "contactDialogNameHint": "ఉదా. సోదరి",
@@ -125,7 +119,6 @@
   "contactDialogRelationLabel": "సంబంధం",
   "contactDialogRelationHint": "తల్లిదండ్రులు / స్నేహితురాలు / తోబుట్టువులు",
   "contactDialogSave": "పరిచయాన్ని సేవ్ చేయి",
-
   "settingsSafetySectionTitle": "భద్రతా నావిగేషన్ ప్రాధాన్యతలు",
   "settingsSafetySectionSub": "SafeRoute భద్రతా ఎంపికలను ఎలా చూపుతుందో కాన్ఫిగర్ చేయండి",
   "settingsAvoidDarkTitle": "వెలుతురు & వాణిజ్య వీధులకు ప్రాధాన్యత",
@@ -136,12 +129,12 @@
   "settingsShakeSub": "ప్రివ్యూ టోగుల్ మాత్రమే — హార్డ్‌వేర్ షేక్ గుర్తింపు సక్రియంగా లేదు",
   "settingsScopeTitle": "ప్రాధాన్యత పరిధి ప్రకటన",
   "settingsScopeMessage": "ఇక్కడి ప్రాధాన్యతలు ఈ సెషన్ కోసం మాత్రమే సేవ్ చేయబడతాయి. అత్యవసర SOS ఎల్లప్పుడూ లొకేషన్ లింక్ సిద్ధం చేసే ముందు స్పష్టమైన అనుమతి తీసుకుంటుంది.",
-  "settingsBackendSectionTitle": "బ్యాకెండ్ & కనెక్టివిటీ",
-  "settingsBackendSectionSub": "FastAPI భద్రతా స్కోరింగ్, SOS & నివేదికల సేవ",
-  "settingsApiStatusTitle": "API సేవ స్థితి",
+  "settingsBackendSectionTitle": "సేవా స్థితి",
+  "settingsBackendSectionSub": "లైవ్ సేఫ్టీ స్కోరింగ్, SOS & రిపోర్ట్ సింక్",
+  "settingsApiStatusTitle": "కనెక్షన్ స్థితి",
   "settingsStatusChecking": "తనిఖీ...",
   "settingsStatusOnline": "ఆన్‌లైన్",
-  "settingsStatusOffline": "ఆఫ్‌లైన్ / స్థానిక",
+  "settingsStatusOffline": "ఆఫ్‌లైన్",
   "settingsEndpointLabel": "ఎండ్‌పాయింట్: {url}",
   "settingsCheckingBtn": "తనిఖీ...",
   "settingsTestConnectionBtn": "కనెక్షన్ పరీక్షించండి",
@@ -160,7 +153,6 @@
   "settingsSatelliteBtn": "శాటిలైట్ మ్యాప్ PoC తెరవండి (MapLibre)",
   "settingsPrivacyTitle": "గోప్యత & అత్యవసర ప్రకటన",
   "settingsPrivacyMessage": "మీ స్పష్టమైన అనుమతి లేకుండా SafeRoute ఎప్పుడూ మీ GPS లొకేషన్‌ను నిరంతరం ట్రాక్ చేయదు లేదా పంపదు. తక్షణ ప్రమాదంలో ఎల్లప్పుడూ నేరుగా 112 డయల్ చేయండి.",
-
   "aiScreenTitle": "భద్రతా సహాయకుడు",
   "aiClearChatTooltip": "చాట్ క్లియర్ చేయి",
   "aiConversationClearedMsg": "ఈ సెషన్ సంభాషణ క్లియర్ చేయబడింది.",
@@ -193,13 +185,12 @@
   "aiSendBtn": "పంపు",
   "aiVerifiedOsmTitle": "ధృవీకరించబడిన OpenStreetMap సమీప సహాయ కేంద్రాలు",
   "aiTypingText": "SafeRoute సహాయకుడు మార్గదర్శకత్వాన్ని సిద్ధం చేస్తోంది...",
-
-  "offlineReasonNotConfigured": "(సర్వర్‌లో లైవ్ Gemini AI కాన్ఫిగర్ కాలేదు; ముందుగా రాసిన ఆఫ్‌లైన్ మార్గదర్శకత్వం చూపబడుతోంది.)",
+  "offlineReasonNotConfigured": "(లైవ్ సహాయకుడు ప్రస్తుతం అందుబాటులో లేరు; ఆఫ్‌లైన్ మార్గదర్శకం చూపబడుతోంది.)",
   "offlineReasonTimeout": "(లైవ్ AI సమయం ముగిసింది; ఆఫ్‌లైన్ మార్గదర్శకత్వం చూపబడుతోంది.)",
   "offlineReasonRateLimited": "(లైవ్ AI వినియోగ పరిమితి చేరింది; ఆఫ్‌లైన్ మార్గదర్శకత్వం చూపబడుతోంది.)",
   "offlineReasonAuthError": "(సర్వర్‌లో లైవ్ AI ఆధారాలు అందుబాటులో లేవు; ఆఫ్‌లైన్ మార్గదర్శకత్వం చూపబడుతోంది.)",
-  "offlineReasonBackendError": "(బ్యాకెండ్ AI సేవ లోపం చూపింది; ఆఫ్‌లైన్ మార్గదర్శకత్వం చూపబడుతోంది.)",
-  "offlineReasonNetwork": "(లైవ్ సర్వర్ కనెక్షన్ లేదు; ఆఫ్‌లైన్ మార్గదర్శకత్వం చూపబడుతోంది.)",
+  "offlineReasonBackendError": "(లైవ్ సహాయకుడు తాత్కాలికంగా అందుబాటులో లేరు; ఆఫ్‌లైన్ మార్గదర్శకం చూపబడుతోంది.)",
+  "offlineReasonNetwork": "(ఇంటర్నెట్ కనెక్షన్ లేదు; ఆఫ్‌లైన్ మార్గదర్శకం చూపబడుతోంది.)",
   "offlineReasonDefault": "(లైవ్ AI ప్రస్తుతం అందుబాటులో లేదు; ఆఫ్‌లైన్ మార్గదర్శకత్వం చూపబడుతోంది.)",
   "offlineNearbyRefusalBody": "లైవ్ OpenStreetMap శోధన ప్రస్తుతం అందుబాటులో లేదు కాబట్టి, ఆఫ్‌లైన్‌లో నేను సమీపంలోని పోలీస్ స్టేషన్లు, ఆసుపత్రులు, చిరునామాలు లేదా సమయాలను తనిఖీ చేయలేను మరియు కల్పించలేను.\n\nఆన్‌లైన్‌లో ఉన్నప్పుడు SafeRoute సమీప సహాయం ఎలా పనిచేస్తుంది:\n• మ్యాప్‌లో \"Help Points\" నొక్కండి (లేదా \"Police\" / \"Hospitals\" ఫిల్టర్లు ఎంచుకోండి).\n• సమీప OpenStreetMap స్థలాలు లోడ్ అయ్యే వరకు వేచి ఉండండి.\n• \"All\", \"Police\", \"Hospitals\" మధ్య మార్చండి మరియు దిశల కోసం \"Open Directions\" నొక్కండి.\n\nగమనిక: స్థలాల పేర్లు OpenStreetMap నుండి వస్తాయి; అవి ప్రస్తుతం తెరిచి ఉన్నాయో లేదో SafeRoute నిర్ధారించదు.\n\nతక్షణ సహాయం కోసం 112 ఎమర్జెన్సీ, 1091 మహిళా హెల్ప్‌లైన్ లేదా 108 అంబులెన్స్‌కు నేరుగా కాల్ చేయండి.",
   "offlineSafetyScoresBody": "SafeRoute మార్గం భద్రతా స్కోర్లు ఎలా పనిచేస్తాయి (0–100 స్కేల్):\nఐదు పారదర్శక నియమ-ఆధారిత కారకాలతో SafeRoute మార్గాలను పోల్చుతుంది (మొత్తం 100%):\n1. వీధి దీపాలు & వెలుతురు — 25% (వీధి దీపాలు మరియు సమయ ఆధారిత మోడల్)\n2. కమ్యూనిటీ భద్రతా నివేదికలు — 25% (సమీప వినియోగదారుల ప్రమాద నివేదికలు)\n3. రహదారి & ప్రాంత లక్షణాలు — 20% (నడక దారులు మరియు రద్దీ)\n4. సమీప అత్యవసర సేవలు — 20% (పోలీస్ స్టేషన్లు & ఆసుపత్రుల సమీపత్వం)\n5. డేటా లభ్యత & విశ్వసనీయత — 10% (మ్యాప్ డేటా పూర్తిస్థాయి)\n\nప్రమాద స్థాయిలు: తక్కువ ప్రమాదం >= 75 • మధ్యస్థ ప్రమాదం 50–74 • ఎక్కువ ప్రమాదం < 50.\n\nప్రత్యామ్నాయ మార్గాలు:\n• Route 1 (\"SAFEST\") మరియు Route 2 (\"ALT\") కార్డులను పోల్చండి.\n• 5 కారకాలను చూడటానికి \"Factors\" నొక్కండి.\n\nగమనిక: ఇవి అంచనాలు మాత్రమే; లైవ్ CCTV ను పర్యవేక్షించవు మరియు వ్యక్తిగత భద్రతకు హామీ ఇవ్వవు.",
@@ -208,7 +199,6 @@
   "offlineGuideOverviewIntro": "SafeRoute ఇంటరాక్టివ్ యూజర్ గైడ్ 9 ప్రధాన ఫీచర్లను వివరిస్తుంది:",
   "offlineGuideOverviewPrompt": "పై వాటిలో ఏదైనా అంశం గురించి అడగండి (ఉదా: \"5 భద్రతా కారకాలు\", \"SOS ఎలా పనిచేస్తుంది\", \"కమ్యూనిటీ నివేదికలు\", లేదా \"రాత్రి భద్రతా చిట్కాలు\").",
   "offlineGeneralIntro": "SafeRoute ప్రశ్నలు, భద్రతా స్కోర్లు, SOS దశలు మరియు భద్రతా చిట్కాలతో నేను ఆఫ్‌లైన్‌లో సహాయం చేయగలను!",
-
   "guideHomeTitle": "హోమ్ డ్యాష్‌బోర్డ్",
   "guideHomeSubtitle": "నావిగేషన్ సాధనాలు, బ్యాకెండ్ స్థితి మరియు SOS యాక్సెస్ కోసం ప్రారంభ స్థానం.",
   "guideHomeBody": "హోమ్ డ్యాష్‌బోర్డ్\nహోమ్ ట్యాబ్ సులభమైన అవలోకనాన్ని ఇస్తుంది. ఇక్కడి నుండి గమ్యస్థాన శోధన, సమీప సహాయం, కమ్యూనిటీ నివేదికలు, API స్థితి మరియు SOS తెరవవచ్చు.\n\nదశలు:\n• కుడివైపు API స్థితి బటన్‌తో కనెక్షన్ తనిఖీ చేయండి.\n• మార్గం ప్లాన్ చేయడానికి \"Search safe destination...\" నొక్కండి.\n• 4 షార్ట్‌కట్ కార్డులు మరియు సెట్టింగ్స్ ఉపయోగించండి.\n\nగమనిక: సైన్-ఇన్ మరియు ప్రొఫైల్ స్థానిక డెమో మోడ్‌లో ఉంటాయి.",
@@ -233,7 +223,6 @@
   "guideProfileBody": "ప్రొఫైల్ & నమ్మకమైన పరిచయాలు\nప్రొఫైల్ ట్యాబ్‌లో మీ నమ్మకమైన అత్యవసర పరిచయాలు ఉంటాయి. SOS కోసం కనీసం ఒక పరిచయాన్ని ఎంచుకొని ఉంచండి.",
   "guideSosTitle": "అత్యవసర SOS విధానం",
   "guideSosSubtitle": "సమ్మతితో కూడిన అలర్ట్ తయారీ, మాన్యువల్ SMS హ్యాండ్ఆఫ్ మరియు హెల్ప్‌లైన్ డయలర్.",
-
   "navHome": "హోమ్",
   "navMap": "మ్యాప్",
   "navSos": "SOS",
@@ -246,7 +235,6 @@
   "commonFinish": "పూర్తి",
   "commonClear": "తొలగించు",
   "commonUpdate": "నవీకరించు",
-
   "mapScreenTitle": "భద్రతా నావిగేషన్ మ్యాప్",
   "mapRefreshGpsTooltip": "GPS స్థానాన్ని రిఫ్రెష్ చేయి",
   "mapZoomInTooltip": "జూమ్ ఇన్",
@@ -275,8 +263,8 @@
   "mapGeneratingRoutes": "నడక మార్గాలు మరియు భద్రతా స్కోర్లు పోల్చబడుతున్నాయి...",
   "mapMetricDistance": "దూరం",
   "mapMetricWalkTime": "నడక సమయం",
-  "mapOsrmMultiRoute": "OSRM బహుళ మార్గం",
-  "mapRouteCalcViaOsrm": "OpenStreetMap OSRM నడక ఇంజిన్ ద్వారా లెక్కించిన మార్గం",
+  "mapOsrmMultiRoute": "బహుళ మార్గాలు",
+  "mapRouteCalcViaOsrm": "OpenStreetMap ద్వారా నడక మార్గం లెక్కించబడింది",
   "mapFitMap": "మ్యాప్ సరిచేయి",
   "mapClearRoutes": "మార్గాలు క్లియర్",
   "mapCalculateCompare": "మార్గాలను పోల్చుతోంది...",
@@ -347,7 +335,6 @@
   "routingOfflineError": "ఇంటర్నెట్ కనెక్షన్ లేదు. నడక మార్గాల కోసం నెట్‌వర్క్ తనిఖీ చేయండి.",
   "routingTimeoutError": "మార్గ లెక్కింపు సమయం ముగిసింది. మళ్ళీ ప్రయత్నించండి.",
   "routingServiceError": "ప్రస్తుతం నడక మార్గాన్ని లెక్కించలేకపోయాము. వేరే గమ్యస్థానాన్ని ప్రయత్నించండి.",
-
   "reportCatStreetlight": "పాడైన వీధి దీపం",
   "reportCatDarkRoad": "చీకటి రహదారి",
   "reportCatHarassment": "వేధింపుల ఆందోళన",
@@ -408,7 +395,6 @@
   "routeTimeMins": "{mins} నిమి",
   "routeTimeHr": "{hours} గం",
   "routeTimeHrMin": "{hours} గం {mins} నిమి",
-
   "sosAppBarTitle": "అత్యవసర SOS కేంద్రం",
   "sosHotlinesTitle": "జాతీయ అత్యవసర హెల్ప్‌లైన్‌లు",
   "sosHotlinesSub": "నిర్ధారణ తర్వాత ఫోన్ డయలర్ తెరుస్తుంది (స్వయంచాలకంగా కాల్ చేయదు)",
@@ -428,7 +414,7 @@
   "sosBannerPending": "వేచి ఉంది: GPS పొందబడుతోంది లేదా SOS అలర్ట్ సిద్ధమవుతోంది...",
   "sosBannerDemoOnly": "డెమో మాత్రమే: అలర్ట్ బ్యాకెండ్‌లో నమోదైంది. క్రింద Open Device SMS నొక్కి మీ SMS యాప్‌లో Send నొక్కండి.",
   "sosBannerSent": "పరికర మెసేజింగ్ యాప్‌లో తెరవబడింది. మీ యాప్‌లో Send నొక్కి నిర్ధారించండి.",
-  "sosBannerFailed": "బ్యాకెండ్ అందుబాటులో లేదు. SMS లేదా షేర్ కోసం అలర్ట్ మరియు Google Maps లింక్ స్థానికంగా సిద్ధంగా ఉన్నాయి.",
+  "sosBannerFailed": "సర్వర్ అందుబాటులో లేదు. SMS లేదా షేర్ కోసం అలర్ట్ మరియు Google Maps లింక్ స్థానికంగా సిద్ధంగా ఉన్నాయి.",
   "sosBannerCancelled": "రద్దు చేయబడింది: ఎటువంటి అలర్ట్ పంపబడలేదు, స్థానం షేర్ కాలేదు.",
   "sosBannerStopped": "నిలిపివేయబడింది: SOS అలర్ట్ ముగిసింది, స్థానం షేర్ ఆపివేయబడింది.",
   "sosSirenArmed": "సైరన్ సూచిక సిద్ధం",
@@ -491,7 +477,7 @@
   "sosStatusLabelCancelled": "వినియోగదారుచే రద్దు చేయబడింది",
   "sosStatusLabelStopped": "వినియోగదారుచే ఆపబడింది",
   "sosStatusLabelPending": "పెండింగ్ — SafeRoute సేవను సంప్రదిస్తోంది...",
-  "sosStatusLabelFailedLocal": "బ్యాకెండ్ అందలేదు (స్థానికంగా సిద్ధమైంది)",
+  "sosStatusLabelFailedLocal": "సర్వర్ అందుబాటులో లేదు (స్థానికంగా సిద్ధం)",
   "sosStatusLabelHandedOff": "{channel} కు పంపబడింది (వినియోగదారు నిర్ధారణ)",
   "sosCancelledNotice": "SOS ప్రారంభం రద్దు చేయబడింది. స్థానం షేర్ కాలేదు, అలర్ట్ పంపబడలేదు.",
   "sosCancelledBeforeConfirmNotice": "నిర్ధారణకు ముందే SOS రద్దు చేయబడింది. ఏమీ పంపబడలేదు.",
@@ -507,7 +493,6 @@
   "sosSmsUnavailablePart": " ప్రస్తుతం లైవ్ GPS స్థానం అందుబాటులో లేదు.",
   "sosSmsNotePart": " గమనిక: {note}",
   "sosSmsTail": " వెంటనే నన్ను సంప్రదించండి. (SafeRoute ద్వారా సిద్ధమైంది — SMS స్వయంచాలకంగా పంపబడదు, యాప్‌లో Send మీరే నొక్కాలి)",
-
   "practiceTitle": "SOS ప్రాక్టీస్ మోడ్",
   "practiceExitBtn": "ప్రాక్టీస్ ముగించు",
   "practiceBannerBadge": "ప్రాక్టీస్ మోడ్ — అనుకరణ మాత్రమే",
@@ -567,7 +552,6 @@
   "practiceCancelledBody": "మీరు ముందుగానే అనుకరణను ముగించారు. నిజమైన GPS, SOS API, పరిచయాలు, SMS మరియు డయలర్‌లు ఉపయోగించబడలేదు.",
   "practiceResultLabel": "ప్రాక్టీస్ ఫలితం",
   "practiceCancelledResultVal": "0 సందేశాలు • 0 కాల్స్",
-
   "guideScreenTitle": "ఇంటరాక్టివ్ వినియోగదారు గైడ్",
   "guideAllTopicsTitle": "అన్ని గైడ్ అంశాలు",
   "guideAllTopicsSub": "ఏదైనా SafeRoute ఫీచర్ వివరణకు నేరుగా వెళ్ళండి",
@@ -582,7 +566,6 @@
   "guideRehearseBadge": "ప్రాక్టీస్ మోడ్",
   "guideRehearseDesc": "నమూనా పరిచయాలు మరియు నమూనా GPS తో ప్రతి SOS దశను ప్రయత్నించండి. ఇది నిజమైన కాల్స్ లేదా SMS చేయదు.",
   "guideTryPracticeBtn": "SOS ప్రాక్టీస్ మోడ్ ప్రయత్నించు",
-
   "guideHomeShort": "హోమ్",
   "guideHomeBadge": "సమీక్ష",
   "guideHomeSummary": "హోమ్ ట్యాబ్ స్పష్టమైన అవలోకనాన్ని ఇస్తుంది. ఇక్కడి నుండి గమ్యస్థాన శోధన, సమీప సహాయం, నివేదికలు, సర్వర్ స్థితి మరియు SOS కు వెళ్ళవచ్చు.",
@@ -596,7 +579,6 @@
   "guideHomeHi2Val": "4 ముఖ్య సాధనాలు",
   "guideHomeNoticeTitle": "నమూనా & డెమో సమాచారం గురించి",
   "guideHomeNoticeMsg": "సైన్-ఇన్ మరియు ప్రొఫైల్ వివరాలు పరికరంలో స్థానిక డెమో మోడ్‌లో ఉంటాయి. SAMPLE / MODEL INFO కార్డులు కేవలం సామర్థ్యాలను వివరిస్తాయి.",
-
   "guideMapShort": "మ్యాప్ & GPS",
   "guideMapBadge": "ఆన్-డిమాండ్ GPS",
   "guideMapSummary": "SafeRoute మీ ప్రస్తుత స్థానం చుట్టూ OpenStreetMap వీధులను చూపుతుంది. నావిగేషన్, నివేదిక లేదా SOS కోసం మాత్రమే GPS అడుగుతుంది.",
@@ -610,7 +592,6 @@
   "guideMapHi2Val": "నేపథ్య ట్రాకింగ్ లేదు",
   "guideMapNoticeTitle": "మ్యాప్ & GPS లభ్యత",
   "guideMapNoticeMsg": "మ్యాప్ టైల్స్ మరియు చిరునామాలు OpenStreetMap సేవలు మరియు పరికర GPS అనుమతిపై ఆధారపడి ఉంటాయి.",
-
   "guideSearchShort": "శోధన",
   "guideSearchBadge": "NOMINATIM శోధన",
   "guideSearchSummary": "మ్యాప్ పైన ఉన్న తెల్ల శోధన బార్‌లో సమీప గమ్యస్థానాన్ని టైప్ చేయండి. OpenStreetMap Nominatim సూచనలు వెంటనే వస్తాయి.",
@@ -624,7 +605,6 @@
   "guideSearchHi2Val": "వన్-ట్యాప్ పిన్",
   "guideSearchNoticeTitle": "శోధన రేటు పరిమితులు",
   "guideSearchNoticeMsg": "పబ్లిక్ OpenStreetMap Nominatim వేగవంతమైన అభ్యర్థనలను పరిమితం చేస్తుంది. ఫలితాలు రాకపోతే కొన్ని సెకన్ల తర్వాత ప్రయత్నించండి.",
-
   "guideRoutesShort": "మార్గాలు",
   "guideRoutesBadge": "OSRM రూటింగ్",
   "guideRoutesSummary": "GPS ఆన్‌లో ఉన్నప్పుడు గమ్యస్థానాన్ని ఎంచుకున్న వెంటనే OpenStreetMap OSRM నుండి నడక మార్గాలు మరియు సమయం లెక్కించబడతాయి.",
@@ -638,7 +618,6 @@
   "guideRoutesHi2Val": "కి.మీ & నిమిషాలు",
   "guideRoutesNoticeTitle": "రూటింగ్ డేటా నోటీసు",
   "guideRoutesNoticeMsg": "నడక దిశలు OpenStreetMap రహదారి డేటా నుండి వస్తాయి. తాత్కాలిక నిర్మాణాలు కనిపించకపోతే నిజమైన ఫుట్‌పాత్‌లను అనుసరించండి.",
-
   "guideSafetyScoresShort": "భద్రతా స్కోర్",
   "guideSafetyScoresBadge": "సూచనాత్మక అంచనా",
   "guideSafetyScoresSummary": "ఒకటి కంటే ఎక్కువ మార్గాలు ఉన్నప్పుడు SafeRoute వాటిని 0–100 నియమ-ఆధారిత స్కోర్‌తో పోల్చి సిఫార్సు కారణాన్ని చూపుతుంది.",
@@ -652,7 +631,6 @@
   "guideSafetyScoresHi2Val": "5 అంశాలు",
   "guideSafetyScoresNoticeTitle": "ముఖ్యమైన భద్రతా స్కోర్ పరిమితులు",
   "guideSafetyScoresNoticeMsg": "భద్రతా స్కోర్లు మ్యాప్ లక్షణాలు, సమయం మరియు ధృవీకరించని నివేదికలపై ఆధారపడిన అంచనాలు మాత్రమే; ఇవి లైవ్ CCTV కావు.",
-
   "guideReportsShort": "నివేదికలు",
   "guideReportsBadge": "ధృవీకరించని డేటా",
   "guideReportsSummary": "ప్రయాణికులు సమీపంలోని ప్రమాద పిన్‌లను చూడవచ్చు మరియు తమ GPS స్థానంలో అనామకంగా కొత్త సమస్యలను నివేదించవచ్చు.",
@@ -666,7 +644,6 @@
   "guideReportsHi2Val": ">48గం హెచ్చరిక",
   "guideReportsNoticeTitle": "ధృవీకరించని & తాత్కాలిక నివేదిక నిల్వ",
   "guideReportsNoticeMsg": "కమ్యూనిటీ నివేదికలు స్వయంచాలకంగా ధృవీకరించబడవు మరియు పోలీసులకు పంపబడవు.",
-
   "guideNearbyHelpShort": "సహాయ కేంద్రాలు",
   "guideNearbyHelpBadge": "లైవ్ OSM డేటా",
   "guideNearbyHelpSummary": "OpenStreetMap నుండి సమీప పోలీస్ స్టేషన్లు మరియు ఆసుపత్రులను కనుగొని, వర్గం ప్రకారం చూసి, దిశల కోసం మ్యాప్స్ తెరవండి.",
@@ -680,7 +657,6 @@
   "guideNearbyHelpHi2Val": "మ్యాప్స్ హ్యాండ్ఆఫ్",
   "guideNearbyHelpNoticeTitle": "తెరిచే సమయాలు నిర్ధారించబడలేదు",
   "guideNearbyHelpNoticeMsg": "సహాయ కేంద్రాల వివరాలు OpenStreetMap సహాయకుల నుండి వస్తాయి. అవి ఇప్పుడు తెరిచి ఉన్నాయో లేదో SafeRoute నిర్ధారించలేదు.",
-
   "guideProfileShort": "పరిచయాలు",
   "guideProfileBadge": "పరికరంలో సేవ్",
   "guideProfileSummary": "అత్యవసర SOS సిద్ధం చేసినప్పుడు ఎవరి నంబర్లు జతచేయాలో మీ ప్రొఫైల్ లోని నమ్మకమైన పరిచయాల జాబితా నిర్ణయిస్తుంది.",
@@ -694,7 +670,6 @@
   "guideProfileHi2Val": "స్థానిక పరికరం",
   "guideProfileNoticeTitle": "డెమో ప్రొఫైల్ నోటీసు",
   "guideProfileNoticeMsg": "నమూనా గుర్తింపు వివరాలు పరికరంలో మాత్రమే సేవ్ అవుతాయి. పరీక్షించేటప్పుడు నిజమైన ఫోన్ నంబర్లను నిర్ధారించుకోండి.",
-
   "guideSosShort": "అత్యవసర SOS",
   "guideSosBadge": "మాన్యువల్ పంపడం",
   "guideSosSummary": "SafeRoute లో నియంత్రణ ఎప్పుడూ మీ చేతిలోనే ఉంటుంది. SOS నొక్కినప్పుడు GPS తీసుకొని స్పష్టమైన నిర్ధారణ డైలాగ్ తెరుస్తుంది.",
@@ -708,7 +683,6 @@
   "guideSosHi2Val": "మీరే Send నొక్కండి",
   "guideSosNoticeTitle": "ముఖ్య SOS సూచన (స్వయంచాలకంగా పంపబడదు)",
   "guideSosNoticeMsg": "SafeRoute SMS ను సిద్ధం చేసి మీ మెసేజింగ్ యాప్‌ను తెరుస్తుంది — సందేశం వెళ్ళడానికి మీరే Send నొక్కాలి. పోలీస్/112 కు స్వయంచాలకంగా కాల్ చేయబడదు; తక్షణ ప్రమాదంలో 112 కు నేరుగా కాల్ చేయండి.",
-
   "mapFilterSafeRoutes": "సురక్షిత మార్గాలు",
   "mapFilterWellLit": "వెలుతురు గలవి",
   "mapSearchingOsm": "OpenStreetMap Nominatim లో వెతుకుతోంది...",

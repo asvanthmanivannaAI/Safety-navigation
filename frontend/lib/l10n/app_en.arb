@@ -22,7 +22,6 @@
   "commonSettings": "Settings",
   "commonShowPassword": "Show password",
   "commonHidePassword": "Hide password",
-
   "welcomePill": "Women Safety Navigation",
   "welcomeHeroSubtitle": "AI-Powered Women's Safety & Emergency Navigation",
   "welcomeTagline": "\"Navigate with confidence. Reach help when it matters.\"",
@@ -35,7 +34,6 @@
   "welcomeGetStarted": "Get Started",
   "welcomeAlreadyAccount": "I already have an account",
   "welcomeExploreGuest": "Explore as Guest →",
-
   "loginTitle": "Sign In",
   "loginDemoBadge": "DEMO MODE AUTH",
   "loginHeading": "Welcome Back",
@@ -51,7 +49,6 @@
   "loginForgotPasswordDemoMsg": "Demo Mode: Password reset is simulated locally and no email is sent.",
   "loginNoAccountPrompt": "Don't have an account?",
   "loginSignUpAction": "Sign Up",
-
   "registerTitle": "Create Account",
   "registerDemoBadge": "DEMO MODE REGISTRATION",
   "registerHeading": "Join SafeRoute",
@@ -70,7 +67,6 @@
   "registerTermsRequiredMsg": "Please accept the Terms of Service to continue.",
   "registerSubmitButton": "Create Safety Account",
   "registerHaveAccountPrompt": "Already have an account?",
-
   "homeGuideTooltip": "Interactive User Guide",
   "homeAlertsTooltip": "Safety Alerts",
   "homeNoActiveAlertsMsg": "No active safety alerts in your vicinity.",
@@ -78,15 +74,15 @@
   "homeAiFabLabel": "Safety AI",
   "homeGreeting": "Hello, Ananya 👋",
   "homeGreetingSubtitle": "Where do you want to safely walk today?",
-  "homeApiChecking": "Checking API...",
-  "homeApiConnected": "API Connected",
-  "homeApiOffline": "API Offline",
+  "homeApiChecking": "Connecting...",
+  "homeApiConnected": "Connected",
+  "homeApiOffline": "Offline",
   "homeSosTitle": "Emergency SOS",
   "homeSosSubtitle": "Prepare a consent-confirmed alert & GPS link for trusted contacts",
   "homeSearchTitle": "Search safe destination...",
   "homeSearchSubtitle": "Compare walking routes & safety estimates",
   "homeOverviewTitle": "Safety Context Overview",
-  "homeOverviewBadge": "SAMPLE / MODEL INFO",
+  "homeOverviewBadge": "SAFETY OVERVIEW",
   "homeOverviewDesc": "Open Map and select a route to calculate route-specific estimates and query live OpenStreetMap help points.",
   "homeMetricLightingLabel": "Lighting",
   "homeMetricLightingValue": "Rule Model",
@@ -109,7 +105,6 @@
   "homeGuideCardSub": "Learn safe routes, hazard reports & SOS handoff step by step",
   "homeTipTitle": "Safety Companion Tip",
   "homeTipMessage": "When walking after dark, prefer well-lit main streets with open shops. Safety scores are advisory estimates and do not guarantee personal safety.",
-
   "profileTitle": "User & Safety Profile",
   "profileDemoBadge": "DEMO PROFILE",
   "profileDemoIdentityNote": "Sample demo identity stored locally (no cloud account synced).",
@@ -134,7 +129,6 @@
   "profileSettingsCardTitle": "Settings, Preferences & Labs",
   "profileSettingsCardSub": "Language, safety preferences, backend health & Satellite Map PoC",
   "profileLogout": "Log Out",
-
   "contactDialogTitle": "Add Trusted Contact",
   "contactDialogNameLabel": "Contact Name",
   "contactDialogNameHint": "e.g. Sister",
@@ -142,7 +136,6 @@
   "contactDialogRelationLabel": "Relationship",
   "contactDialogRelationHint": "Parent / Friend / Sibling",
   "contactDialogSave": "Save Contact",
-
   "settingsSafetySectionTitle": "Safety Navigation Preferences",
   "settingsSafetySectionSub": "Configure how SafeRoute previews safety options",
   "settingsAvoidDarkTitle": "Prefer Lit & Commercial Streets",
@@ -153,12 +146,12 @@
   "settingsShakeSub": "Preview toggle only — hardware shake detection is not active",
   "settingsScopeTitle": "Preference Scope Disclosure",
   "settingsScopeMessage": "Preferences here are stored for this session only. Emergency SOS always prompts for explicit consent before preparing or sharing any location link.",
-  "settingsBackendSectionTitle": "Backend & Connectivity",
-  "settingsBackendSectionSub": "FastAPI safety scoring, SOS & reports service",
-  "settingsApiStatusTitle": "API Service Status",
+  "settingsBackendSectionTitle": "Service Status",
+  "settingsBackendSectionSub": "Live safety scoring, SOS & report sync",
+  "settingsApiStatusTitle": "Connection Status",
   "settingsStatusChecking": "CHECKING...",
   "settingsStatusOnline": "ONLINE",
-  "settingsStatusOffline": "OFFLINE / LOCAL",
+  "settingsStatusOffline": "OFFLINE",
   "settingsEndpointLabel": "Endpoint: {url}",
   "@settingsEndpointLabel": {
     "placeholders": {
@@ -184,7 +177,6 @@
   "settingsSatelliteBtn": "Open Satellite Map PoC (MapLibre)",
   "settingsPrivacyTitle": "Privacy & Emergency Notice",
   "settingsPrivacyMessage": "SafeRoute never continuously tracks or transmits your GPS location without explicit permission. In immediate danger, always dial 112 directly.",
-
   "aiScreenTitle": "Safety Assistant",
   "aiClearChatTooltip": "Clear chat",
   "aiConversationClearedMsg": "Conversation cleared for this session.",
@@ -217,13 +209,12 @@
   "aiSendBtn": "Send",
   "aiVerifiedOsmTitle": "Verified OpenStreetMap Nearby Help Points",
   "aiTypingText": "SafeRoute Assistant is preparing guidance...",
-
-  "offlineReasonNotConfigured": "(Live Gemini AI is not configured on the server; showing prewritten offline guidance.)",
+  "offlineReasonNotConfigured": "(Live assistant is currently unavailable; showing prewritten offline guidance.)",
   "offlineReasonTimeout": "(Live AI timed out; showing prewritten offline guidance.)",
   "offlineReasonRateLimited": "(Live AI rate limit reached; showing prewritten offline guidance.)",
   "offlineReasonAuthError": "(Live AI credentials unavailable on the server; showing prewritten offline guidance.)",
-  "offlineReasonBackendError": "(Backend AI service returned an error; showing prewritten offline guidance.)",
-  "offlineReasonNetwork": "(No live backend connection detected; showing prewritten offline guidance.)",
+  "offlineReasonBackendError": "(Live assistant is temporarily unavailable; showing prewritten offline guidance.)",
+  "offlineReasonNetwork": "(No internet connection detected; showing prewritten offline guidance.)",
   "offlineReasonDefault": "(Live AI is currently unavailable; showing prewritten offline guidance.)",
   "offlineNearbyRefusalBody": "Live OpenStreetMap lookup is unavailable right now, so I cannot check or invent any nearby police stations, hospitals, addresses, or opening hours while offline.\n\nHow SafeRoute Nearby Help works when online:\n• Tap \"Help Points\" on the Map (or choose the \"Police\" or \"Hospitals\" filter chips at the top).\n• Wait a few seconds for genuine nearby OpenStreetMap Overpass/Nominatim locations to load.\n• Switch cleanly between \"All\", \"Police\", and \"Hospitals\" inside the sheet without closing it.\n• Tap any listing to focus it on the map, or tap \"Open Directions\" to open Google Maps or your browser.\n\nImportant notice: Help Point names, addresses, and hours come from OpenStreetMap contributors. SafeRoute cannot confirm whether a clinic or police post is currently open, staffed, or accepting walk-ins.\n\nIf you need urgent help right now, dial your local emergency helpline directly (for example 112 Emergency, 1091 Women Helpline, or 108 Ambulance).",
   "offlineSafetyScoresBody": "How SafeRoute Route Safety Scores Work (0–100 Scale):\nSafeRoute compares available walking paths using five transparent rule-based factors (weights sum to 100%):\n1. Street Lighting & Visibility — 25% (evaluates street lighting coverage & time-of-day solar model)\n2. Community Safety Reports — 25% (nearby recent user hazard reports & severity)\n3. Road & Area Characteristics — 20% (pedestrian walkways & urban street activity)\n4. Nearby Emergency Services — 20% (proximity to documented police stations & hospitals)\n5. Data Availability & Reliability — 10% (completeness of underlying map data)\n\nRisk Thresholds: Low Risk >= 75 • Medium Risk 50–74 • High Risk < 50.\n\nUsing Alternative Routes:\n• Scroll horizontally across Route 1 (\"SAFEST\") and Route 2 (\"ALT\") cards to compare scores, distances, and walk times.\n• Tap any route card to highlight its path on the map and update the recommendation banner and score index.\n• Tap \"Factors\" inside the Safety Index card to inspect all 5 weighted factor scores (Street Lighting, Community Reports, Road Type, Nearby Help, and Data Coverage).\n• Review the contextual safety tips listed below the factor bars for your chosen path.\n\nImportant Limitation: Safety scores are informational rule-based estimates derived from map attributes, time of day, and unverified/demo hazard notices. They do NOT monitor live CCTV or real-time crime and never guarantee personal safety.",
@@ -232,7 +223,6 @@
   "offlineGuideOverviewIntro": "SafeRoute Interactive User Guide Covers 9 Core Features:",
   "offlineGuideOverviewPrompt": "Ask me about any topic above (for example: \"5 safety score factors\", \"how SOS works\", \"community reports\", or \"night walking safety tips\").",
   "offlineGeneralIntro": "I can help offline with SafeRoute questions, safety scores, SOS steps, and practical safety tips!",
-
   "guideHomeTitle": "Home Dashboard",
   "guideHomeSubtitle": "Your starting point for navigation tools, backend status, and SOS access.",
   "guideHomeBody": "Home Dashboard\nThe Home tab gives you a calm overview without clutter. From here you can jump directly to destination search, open Nearby Help, check community reports, inspect server connectivity, or reach Emergency SOS.\n\nSteps:\n• Check the top-right status pill (\"API Connected\" or \"API Offline\") — tap it anytime to re-check backend connectivity.\n• Tap \"Search safe destination...\" to jump straight to the Map tab and plan a walk.\n• Use the 4 feature cards (\"Safe Routes\", \"SOS Handoff\", \"Safety Reports\", \"Nearby Help\") as one-tap shortcuts.\n• Tap the settings gear icon at the top right to view safety preferences and connectivity diagnostics.\n\nNote (About Sample & Demo Information): Sign-in accounts and profile details use Local Demo Mode on your device. Home overview cards labeled SAMPLE / MODEL INFO explain capabilities rather than showing live crime or street-sensor streams.",
@@ -257,7 +247,6 @@
   "guideProfileBody": "Profile & Trusted Contacts\nYour Profile screen holds your trusted emergency contact list. Choosing who is checked determines whose phone numbers are prefilled if you activate Emergency SOS.\n\nSteps:\n• Open the Profile tab at the bottom right to inspect your Demo Profile card and contact list.\n• Use the checkbox beside each contact to include or exclude them from SOS alert preparation.\n• Tap \"Add Contact\" to save a family member, friend, or guardian with their name, phone, and relation.\n• Keep at least 1 trusted contact checked — Emergency SOS will ask you to select someone before activating.\n\nNote (Demo Profile Disclosure): Sample identity details (\"Ananya Sharma\" / \"DEMO PROFILE\") are stored locally for demonstration without cloud account sync. Always verify real phone numbers when testing with people you trust.",
   "guideSosTitle": "Emergency SOS Process",
   "guideSosSubtitle": "Consent-first alert preparation, manual SMS handoff, and hotline dialer.",
-
   "navHome": "Home",
   "navMap": "Map",
   "navSos": "SOS",
@@ -270,7 +259,6 @@
   "commonFinish": "Finish",
   "commonClear": "Clear",
   "commonUpdate": "Update",
-
   "mapScreenTitle": "Safety Navigation Map",
   "mapRefreshGpsTooltip": "Refresh GPS Position",
   "mapZoomInTooltip": "Zoom In",
@@ -293,13 +281,17 @@
   "mapReportSubmittedMsg": "Community report ({category}) submitted — unverified.",
   "@mapReportSubmittedMsg": {
     "placeholders": {
-      "category": { "type": "String" }
+      "category": {
+        "type": "String"
+      }
     }
   },
   "mapStatusUpdatedMsg": "Report status updated to {status}.",
   "@mapStatusUpdatedMsg": {
     "placeholders": {
-      "status": { "type": "String" }
+      "status": {
+        "type": "String"
+      }
     }
   },
   "mapDirectionsErrorMsg": "No browser or map app available.",
@@ -307,15 +299,17 @@
   "mapRouteToLabel": "Route to {destination}",
   "@mapRouteToLabel": {
     "placeholders": {
-      "destination": { "type": "String" }
+      "destination": {
+        "type": "String"
+      }
     }
   },
   "mapSelectedDestination": "Selected Destination",
   "mapGeneratingRoutes": "Generating walking routes & comparing safety scores...",
   "mapMetricDistance": "Distance",
   "mapMetricWalkTime": "Walk Time",
-  "mapOsrmMultiRoute": "OSRM Multi-Route",
-  "mapRouteCalcViaOsrm": "Walking route calculated via OpenStreetMap OSRM Foot Engine",
+  "mapOsrmMultiRoute": "Multiple Routes",
+  "mapRouteCalcViaOsrm": "Walking route calculated via OpenStreetMap",
   "mapFitMap": "Fit Map",
   "mapClearRoutes": "Clear Routes",
   "mapCalculateCompare": "Calculate & Compare Routes...",
@@ -323,7 +317,9 @@
   "mapRoutesAvailable": "{count} Walking Routes Available",
   "@mapRoutesAvailable": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "mapCompareSafestHint": "Compare options below — Safest route selected",
@@ -331,13 +327,17 @@
   "mapCompareRoutesTitle": "Compare Walking Routes ({count})",
   "@mapCompareRoutesTitle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "mapRouteNumber": "Route {index}",
   "@mapRouteNumber": {
     "placeholders": {
-      "index": { "type": "int" }
+      "index": {
+        "type": "int"
+      }
     }
   },
   "mapBadgeSafest": "SAFEST",
@@ -349,13 +349,17 @@
   "mapRouteSafetyIndex": "{routeName} Safety Index",
   "@mapRouteSafetyIndex": {
     "placeholders": {
-      "routeName": { "type": "String" }
+      "routeName": {
+        "type": "String"
+      }
     }
   },
   "mapScoreOutOf100": "Score: {score}/100",
   "@mapScoreOutOf100": {
     "placeholders": {
-      "score": { "type": "int" }
+      "score": {
+        "type": "int"
+      }
     }
   },
   "mapOfflineEstimate": "Offline Estimate",
@@ -367,28 +371,42 @@
   "mapRecommendationReasonPrefix": "Reason: {reason}",
   "@mapRecommendationReasonPrefix": {
     "placeholders": {
-      "reason": { "type": "String" }
+      "reason": {
+        "type": "String"
+      }
     }
   },
   "mapRecReasonFormatted": "Recommended for Safety: Highest safety score ({score}/100, {risk}) with favorable pedestrian lighting ({lighting}/100) and walkway infrastructure.",
   "@mapRecReasonFormatted": {
     "placeholders": {
-      "score": { "type": "int" },
-      "risk": { "type": "String" },
-      "lighting": { "type": "int" }
+      "score": {
+        "type": "int"
+      },
+      "risk": {
+        "type": "String"
+      },
+      "lighting": {
+        "type": "int"
+      }
     }
   },
   "mapAltReasonFormatted": "Alternative route option ({score}/100 safety score, {diff} pts lower than recommended).",
   "@mapAltReasonFormatted": {
     "placeholders": {
-      "score": { "type": "int" },
-      "diff": { "type": "int" }
+      "score": {
+        "type": "int"
+      },
+      "diff": {
+        "type": "int"
+      }
     }
   },
   "mapWeightTag": "{percent}% wt",
   "@mapWeightTag": {
     "placeholders": {
-      "percent": { "type": "int" }
+      "percent": {
+        "type": "int"
+      }
     }
   },
   "factorLightingName": "Street Lighting & Visibility",
@@ -418,9 +436,15 @@
   "mapCoordsAccuracy": "Lat: {lat}, Lng: {lng} • Accuracy ±{acc}m",
   "@mapCoordsAccuracy": {
     "placeholders": {
-      "lat": { "type": "String" },
-      "lng": { "type": "String" },
-      "acc": { "type": "int" }
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      },
+      "acc": {
+        "type": "int"
+      }
     }
   },
   "mapWaitingGpsFix": "Waiting for GPS fix...",
@@ -441,7 +465,6 @@
   "routingOfflineError": "No internet connection. Please check your network to calculate walking routes.",
   "routingTimeoutError": "Route calculation timed out. Please try again.",
   "routingServiceError": "Could not calculate a pedestrian route right now. Try another destination.",
-
   "reportCatStreetlight": "Broken Streetlight",
   "reportCatDarkRoad": "Dark Road",
   "reportCatHarassment": "Harassment Concern",
@@ -458,14 +481,20 @@
   "reportReportedAt": "Reported: {time}",
   "@reportReportedAt": {
     "placeholders": {
-      "time": { "type": "String" }
+      "time": {
+        "type": "String"
+      }
     }
   },
   "reportCoordinatesLabel": "Coordinates: {lat}, {lng}",
   "@reportCoordinatesLabel": {
     "placeholders": {
-      "lat": { "type": "String" },
-      "lng": { "type": "String" }
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
     }
   },
   "reportModeratorReview": "Moderator Review",
@@ -479,7 +508,9 @@
   "reportsSheetCount": "{count} nearby reports",
   "@reportsSheetCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "reportsRefreshTooltip": "Refresh Reports",
@@ -492,8 +523,12 @@
   "reportLocationCoords": "Report Location: {lat}, {lng}",
   "@reportLocationCoords": {
     "placeholders": {
-      "lat": { "type": "String" },
-      "lng": { "type": "String" }
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
     }
   },
   "reportGpsRequired": "GPS Location Required",
@@ -507,15 +542,21 @@
   "reportDuplicateError": "A '{category}' report was already submitted nearby ({meters}m away) within the last 30 minutes.",
   "@reportDuplicateError": {
     "placeholders": {
-      "category": { "type": "String" },
-      "meters": { "type": "int" }
+      "category": {
+        "type": "String"
+      },
+      "meters": {
+        "type": "int"
+      }
     }
   },
   "helpSheetTitle": "Nearby Help Points (OpenStreetMap)",
   "helpSheetCount": "{count} nearby places shown",
   "@helpSheetCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "helpSheetGpsNeeded": "GPS location needed for nearby lookup",
@@ -530,48 +571,63 @@
   "distanceMetersAway": "{meters} m away",
   "@distanceMetersAway": {
     "placeholders": {
-      "meters": { "type": "int" }
+      "meters": {
+        "type": "int"
+      }
     }
   },
   "distanceKmAway": "{km} km away",
   "@distanceKmAway": {
     "placeholders": {
-      "km": { "type": "String" }
+      "km": {
+        "type": "String"
+      }
     }
   },
   "routeDistanceMeters": "{meters} m",
   "@routeDistanceMeters": {
     "placeholders": {
-      "meters": { "type": "int" }
+      "meters": {
+        "type": "int"
+      }
     }
   },
   "routeDistanceKm": "{km} km",
   "@routeDistanceKm": {
     "placeholders": {
-      "km": { "type": "String" }
+      "km": {
+        "type": "String"
+      }
     }
   },
   "routeTimeLessOneMin": "< 1 min",
   "routeTimeMins": "{mins} mins",
   "@routeTimeMins": {
     "placeholders": {
-      "mins": { "type": "int" }
+      "mins": {
+        "type": "int"
+      }
     }
   },
   "routeTimeHr": "{hours} hr",
   "@routeTimeHr": {
     "placeholders": {
-      "hours": { "type": "int" }
+      "hours": {
+        "type": "int"
+      }
     }
   },
   "routeTimeHrMin": "{hours} hr {mins} min",
   "@routeTimeHrMin": {
     "placeholders": {
-      "hours": { "type": "int" },
-      "mins": { "type": "int" }
+      "hours": {
+        "type": "int"
+      },
+      "mins": {
+        "type": "int"
+      }
     }
   },
-
   "sosAppBarTitle": "Emergency SOS Center",
   "sosHotlinesTitle": "National Emergency Hotlines",
   "sosHotlinesSub": "Opens your phone dialer after confirmation (never auto-calls)",
@@ -590,13 +646,15 @@
   "sosBannerIdle": "Privacy Protected: Location is requested only when you tap SOS ({count} contacts selected).",
   "@sosBannerIdle": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "sosBannerPending": "Pending: Requesting GPS or preparing your SOS alert...",
   "sosBannerDemoOnly": "Demo Only: Alert recorded on backend. Use Open Device SMS below and press Send in your SMS app.",
   "sosBannerSent": "Handed off to device messaging app. Confirm by pressing Send in your messaging app.",
-  "sosBannerFailed": "Backend unreachable. Prepared alert & Google Maps link are ready locally for SMS or sharing.",
+  "sosBannerFailed": "Server unavailable. Prepared alert & Google Maps link are ready locally for SMS or sharing.",
   "sosBannerCancelled": "Cancelled: No alert was sent and location sharing is inactive.",
   "sosBannerStopped": "Stopped: SOS alert ended and no location sharing is active.",
   "sosSirenArmed": "SIREN INDICATOR ARMED",
@@ -617,7 +675,9 @@
   "sosOpenMapLinkLabel": "Open Map Link: {url}",
   "@sosOpenMapLinkLabel": {
     "placeholders": {
-      "url": { "type": "String" }
+      "url": {
+        "type": "String"
+      }
     }
   },
   "sosContactStatusesHeading": "CONTACT DELIVERY STATUS",
@@ -633,8 +693,12 @@
   "sosContactsSelectedSub": "{selected} of {total} selected for SOS",
   "@sosContactsSelectedSub": {
     "placeholders": {
-      "selected": { "type": "int" },
-      "total": { "type": "int" }
+      "selected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "sosAddBtn": "Add",
@@ -651,8 +715,12 @@
   "sosConfirmGpsReadyCoords": "GPS Location Ready ({lat}, {lng})",
   "@sosConfirmGpsReadyCoords": {
     "placeholders": {
-      "lat": { "type": "String" },
-      "lng": { "type": "String" }
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
     }
   },
   "sosConfirmGpsUnavailable": "GPS Location Unavailable",
@@ -660,15 +728,21 @@
   "sosConfirmMapsLinkLabel": "Maps Link: {url}",
   "@sosConfirmMapsLinkLabel": {
     "placeholders": {
-      "url": { "type": "String" }
+      "url": {
+        "type": "String"
+      }
     }
   },
   "sosConfirmGpsWillNotAttach": "GPS link will NOT be attached unless checked below.",
   "sosConfirmSelectedContacts": "Selected Contacts ({count}): {summary}",
   "@sosConfirmSelectedContacts": {
     "placeholders": {
-      "count": { "type": "int" },
-      "summary": { "type": "String" }
+      "count": {
+        "type": "int"
+      },
+      "summary": {
+        "type": "String"
+      }
     }
   },
   "sosConfirmPreparedHeading": "PREPARED EMERGENCY MESSAGE",
@@ -683,31 +757,41 @@
   "sosDialerTitle": "Call {label} ({number})?",
   "@sosDialerTitle": {
     "placeholders": {
-      "number": { "type": "String" },
-      "label": { "type": "String" }
+      "number": {
+        "type": "String"
+      },
+      "label": {
+        "type": "String"
+      }
     }
   },
   "sosDialerBody": "SafeRoute will open your device phone dialer with {number}. SafeRoute never places automatic calls.",
   "@sosDialerBody": {
     "placeholders": {
-      "number": { "type": "String" }
+      "number": {
+        "type": "String"
+      }
     }
   },
   "sosDialerOpenBtn": "Open Dialer",
   "sosDialerFailedSnack": "Could not open phone dialer for {number} on this device.",
   "@sosDialerFailedSnack": {
     "placeholders": {
-      "number": { "type": "String" }
+      "number": {
+        "type": "String"
+      }
     }
   },
   "sosStatusLabelCancelled": "Cancelled by User",
   "sosStatusLabelStopped": "Stopped by User",
   "sosStatusLabelPending": "Pending — Contacting SafeRoute Service...",
-  "sosStatusLabelFailedLocal": "Failed to Reach Backend (Prepared Locally)",
+  "sosStatusLabelFailedLocal": "Server Unavailable (Prepared Locally)",
   "sosStatusLabelHandedOff": "Handed Off to {channel} (User-Confirmed)",
   "@sosStatusLabelHandedOff": {
     "placeholders": {
-      "channel": { "type": "String" }
+      "channel": {
+        "type": "String"
+      }
     }
   },
   "sosCancelledNotice": "SOS activation cancelled. No location was shared and no alert was sent.",
@@ -717,7 +801,9 @@
   "sosNoticeFailedLocal": "Failed to dispatch via backend ({errorDetails}). Your alert and Google Maps link are ready below — tap \"Open Device SMS\" or \"Share via Apps\" to notify contacts directly.",
   "@sosNoticeFailedLocal": {
     "placeholders": {
-      "errorDetails": { "type": "String" }
+      "errorDetails": {
+        "type": "String"
+      }
     }
   },
   "sosNoticeStopped": "SOS alert stopped. No background location tracking or alert broadcasting is active.",
@@ -725,21 +811,31 @@
   "sosNoticeHandedOff": "Prepared alert handed off to {channel}. Please confirm tapping Send inside your device app. Police/112 services are NOT automatically notified.",
   "@sosNoticeHandedOff": {
     "placeholders": {
-      "channel": { "type": "String" }
+      "channel": {
+        "type": "String"
+      }
     }
   },
   "sosSmsLead": "EMERGENCY SOS from {userName}: I need urgent help!",
   "@sosSmsLead": {
     "placeholders": {
-      "userName": { "type": "String" }
+      "userName": {
+        "type": "String"
+      }
     }
   },
   "sosSmsGpsPart": " My current GPS location: {lat}, {lng}. Google Maps: {link}",
   "@sosSmsGpsPart": {
     "placeholders": {
-      "lat": { "type": "String" },
-      "lng": { "type": "String" },
-      "link": { "type": "String" }
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
     }
   },
   "sosSmsOmittedPart": " Location sharing was omitted by sender preference.",
@@ -747,11 +843,12 @@
   "sosSmsNotePart": " Note: {note}",
   "@sosSmsNotePart": {
     "placeholders": {
-      "note": { "type": "String" }
+      "note": {
+        "type": "String"
+      }
     }
   },
   "sosSmsTail": " Please contact me immediately. (Prepared via SafeRoute — manual SMS Send required; not sent automatically)",
-
   "practiceTitle": "SOS Practice Mode",
   "practiceExitBtn": "Exit Practice",
   "practiceBannerBadge": "PRACTICE MODE — SIMULATION ONLY",
@@ -759,8 +856,12 @@
   "practiceStepOf": "Step {current} of {total}",
   "@practiceStepOf": {
     "placeholders": {
-      "current": { "type": "int" },
-      "total": { "type": "int" }
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "practiceLocalSimBadge": "LOCAL SIMULATION",
@@ -780,7 +881,9 @@
   "practiceStartBtn": "Simulate SOS Tap ({count} Sample Selected)",
   "@practiceStartBtn": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "practiceGpsTitle": "Simulated One-Time GPS Lookup",
@@ -803,17 +906,27 @@
   "practiceSampleGpsLine": "Sample GPS: {lat}, {lng} (Preview Link: {url}).",
   "@practiceSampleGpsLine": {
     "placeholders": {
-      "lat": { "type": "String" },
-      "lng": { "type": "String" },
-      "url": { "type": "String" }
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
     }
   },
   "practiceSampleGpsWithheld": "Sample GPS withheld by your practice choice.",
   "practiceSampleSmsBody": "[PRACTICE SIMULATION — NOT SENT] Sample SOS preview for selected contacts. {locPart}{notePart}",
   "@practiceSampleSmsBody": {
     "placeholders": {
-      "locPart": { "type": "String" },
-      "notePart": { "type": "String" }
+      "locPart": {
+        "type": "String"
+      },
+      "notePart": {
+        "type": "String"
+      }
     }
   },
   "practiceSampleRecipientsHeading": "Sample Recipients (Not Contacted):",
@@ -835,7 +948,6 @@
   "practiceCancelledBody": "You exited the simulation early. Real GPS, backend SOS APIs, trusted contacts, SMS, and phone dialers were not accessed.",
   "practiceResultLabel": "PRACTICE RESULT",
   "practiceCancelledResultVal": "0 messages sent • 0 calls placed",
-
   "guideScreenTitle": "Interactive User Guide",
   "guideAllTopicsTitle": "All Guide Topics",
   "guideAllTopicsSub": "Jump to any SafeRoute feature explanation",
@@ -844,21 +956,31 @@
   "guideStepOf": "Step {current} of {total}",
   "@guideStepOf": {
     "placeholders": {
-      "current": { "type": "int" },
-      "total": { "type": "int" }
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "guidePercentComplete": "{percent}% Complete",
   "@guidePercentComplete": {
     "placeholders": {
-      "percent": { "type": "int" }
+      "percent": {
+        "type": "int"
+      }
     }
   },
   "guideTopicOf": "Topic {step} of {total}",
   "@guideTopicOf": {
     "placeholders": {
-      "step": { "type": "int" },
-      "total": { "type": "int" }
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "guideHowItWorksTitle": "How It Works",
@@ -867,7 +989,6 @@
   "guideRehearseBadge": "PRACTICE MODE",
   "guideRehearseDesc": "Try every SOS step with sample contacts and sample GPS coordinates. Practice Mode never contacts emergency services or opens SMS.",
   "guideTryPracticeBtn": "Try SOS Practice Mode",
-
   "guideHomeShort": "Home",
   "guideHomeBadge": "OVERVIEW",
   "guideHomeSummary": "The Home tab gives you a calm overview without clutter. From here you can jump directly to destination search, open Nearby Help, check community reports, inspect server connectivity, or reach Emergency SOS.",
@@ -881,7 +1002,6 @@
   "guideHomeHi2Val": "4 Core Tools",
   "guideHomeNoticeTitle": "About Sample & Demo Information",
   "guideHomeNoticeMsg": "Sign-in accounts and profile details use Local Demo Mode on your device. Home overview cards labeled SAMPLE / MODEL INFO explain capabilities rather than showing live crime or street-sensor streams.",
-
   "guideMapShort": "Map & GPS",
   "guideMapBadge": "ON-DEMAND GPS",
   "guideMapSummary": "SafeRoute displays interactive OpenStreetMap street maps centered around your current position. GPS is requested only when needed for navigation, reporting, or SOS — never tracked secretly in the background.",
@@ -895,7 +1015,6 @@
   "guideMapHi2Val": "No Background Track",
   "guideMapNoticeTitle": "Map & GPS Availability",
   "guideMapNoticeMsg": "Map tiles and addresses rely on public OpenStreetMap services and active device GPS permissions. Indoors or on emulators without a mock location fix, GPS may stay pending until granted or set.",
-
   "guideSearchShort": "Search",
   "guideSearchBadge": "NOMINATIM SEARCH",
   "guideSearchSummary": "Type any nearby destination in the white search bar at the top of the Map screen. Matching places from OpenStreetMap Nominatim appear automatically after a short pause so you can pick the exact spot.",
@@ -909,7 +1028,6 @@
   "guideSearchHi2Val": "One-Tap Pin",
   "guideSearchNoticeTitle": "Public Search Rate Limits",
   "guideSearchNoticeMsg": "Public OpenStreetMap Nominatim servers limit rapid requests. If a search fails or returns no matches, wait a few seconds or try a clearer street or landmark name.",
-
   "guideRoutesShort": "Routes",
   "guideRoutesBadge": "OSRM ROUTING",
   "guideRoutesSummary": "As soon as you choose a destination with GPS active, SafeRoute requests pedestrian walking routes from OpenStreetMap OSRM and calculates walking distance and estimated walk duration.",
@@ -923,7 +1041,6 @@
   "guideRoutesHi2Val": "km & Walk Mins",
   "guideRoutesNoticeTitle": "Routing Data Disclosure",
   "guideRoutesNoticeMsg": "Walking directions come from OpenStreetMap road and footpath data. Temporary construction, closed gates, or local obstructions may not appear on the map — always follow real-world sidewalks and signals.",
-
   "guideSafetyScoresShort": "Safety Score",
   "guideSafetyScoresBadge": "ADVISORY ESTIMATE",
   "guideSafetyScoresSummary": "When multiple walking routes exist, SafeRoute compares them side by side so you do not have to guess blindly. Each route gets a transparent rule-based score from 0 to 100 and highlights why the recommended route scored higher.",
@@ -937,7 +1054,6 @@
   "guideSafetyScoresHi2Val": "5 Factors",
   "guideSafetyScoresNoticeTitle": "Important Safety Score Limitations",
   "guideSafetyScoresNoticeMsg": "Safety scores are informational rule-based estimates derived from map attributes, time of day, and unverified/demo hazard notices. They do NOT monitor live CCTV or real-time crime and never guarantee personal safety.",
-
   "guideReportsShort": "Reports",
   "guideReportsBadge": "UNVERIFIED DATA",
   "guideReportsSummary": "Travelers can view nearby hazard pins (like broken streetlights or dark stretches) and anonymously flag new concerns at their current GPS location to inform others nearby.",
@@ -951,7 +1067,6 @@
   "guideReportsHi2Val": "Stale >48h Flag",
   "guideReportsNoticeTitle": "Unverified & In-Memory Report Storage",
   "guideReportsNoticeMsg": "Community reports are user-submitted, NOT automatically verified, and NOT sent to police. Sample reports labeled DEMO SAMPLE exist for demonstration, and backend report storage resets when the server restarts.",
-
   "guideNearbyHelpShort": "Help Points",
   "guideNearbyHelpBadge": "LIVE OSM DATA",
   "guideNearbyHelpSummary": "Use Help Points to locate documented police stations and hospitals near your GPS location from OpenStreetMap, filter by category, preview distance, and hand off to your maps app for turn-by-turn directions.",
@@ -965,7 +1080,6 @@
   "guideNearbyHelpHi2Val": "Maps Handoff",
   "guideNearbyHelpNoticeTitle": "Availability Not Verified in Real Time",
   "guideNearbyHelpNoticeMsg": "Help Point names, addresses, and hours come from OpenStreetMap contributors. SafeRoute cannot confirm whether a clinic or police post is currently open, staffed, or accepting walk-ins.",
-
   "guideProfileShort": "Contacts",
   "guideProfileBadge": "SAVED ON DEVICE",
   "guideProfileSummary": "Your Profile screen holds your trusted emergency contact list. Choosing who is checked determines whose phone numbers are prefilled if you activate Emergency SOS.",
@@ -979,7 +1093,6 @@
   "guideProfileHi2Val": "Local Device",
   "guideProfileNoticeTitle": "Demo Profile Disclosure",
   "guideProfileNoticeMsg": "Sample identity details (\"Ananya Sharma\" / \"DEMO PROFILE\") are stored locally for demonstration without cloud account sync. Always verify real phone numbers when testing with people you trust.",
-
   "guideSosShort": "Emergency SOS",
   "guideSosBadge": "MANUAL SEND",
   "guideSosSummary": "SafeRoute is built so you are always in control. Tapping SOS gathers one-time GPS and opens a confirmation dialog where you explicitly decide whether to attach coordinates and share a prepared message.",
@@ -993,7 +1106,6 @@
   "guideSosHi2Val": "You Press Send",
   "guideSosNoticeTitle": "Critical SOS Disclosure (No Automatic Dispatch)",
   "guideSosNoticeMsg": "SafeRoute prepares an SMS handoff and opens your device messaging app — YOU must press Send inside your SMS app for messages to leave your phone. Police or 112 are never contacted automatically; dial 112 directly in immediate danger.",
-
   "mapFilterSafeRoutes": "Safe Routes",
   "mapFilterWellLit": "Well-Lit",
   "mapSearchingOsm": "Searching OpenStreetMap Nominatim...",
@@ -1001,7 +1113,9 @@
   "mapOptionsFound": "{count} options found",
   "@mapOptionsFound": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "mapFromLiveGps": "From Live GPS",
@@ -1012,7 +1126,9 @@
   "mapOsmHoursLabel": "OSM Hours: {hours}",
   "@mapOsmHoursLabel": {
     "placeholders": {
-      "hours": { "type": "String" }
+      "hours": {
+        "type": "String"
+      }
     }
   }
 }

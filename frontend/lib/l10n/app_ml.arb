@@ -15,7 +15,6 @@
   "commonSettings": "ക്രമീകരണങ്ങൾ",
   "commonShowPassword": "പാസ്‌വേഡ് കാണിക്കുക",
   "commonHidePassword": "പാസ്‌വേഡ് മറയ്ക്കുക",
-
   "welcomePill": "വനിതാ സുരക്ഷാ നാവിഗേഷൻ",
   "welcomeHeroSubtitle": "AI-പിന്തുണയുള്ള വനിതാ സുരക്ഷയും അടിയന്തര നാവിഗേഷനും",
   "welcomeTagline": "\"ആത്മവിശ്വാസത്തോടെ നടക്കൂ. ആവശ്യമുള്ളപ്പോൾ സഹായം നേടൂ.\"",
@@ -28,7 +27,6 @@
   "welcomeGetStarted": "ആരംഭിക്കുക",
   "welcomeAlreadyAccount": "എനിക്ക് ഇതിനകം അക്കൗണ്ട് ഉണ്ട്",
   "welcomeExploreGuest": "അതിഥിയായി കാണുക →",
-
   "loginTitle": "സൈൻ ഇൻ",
   "loginDemoBadge": "ഡെമോ ലോഗിൻ",
   "loginHeading": "തിരികെ സ്വാഗതം",
@@ -44,7 +42,6 @@
   "loginForgotPasswordDemoMsg": "ഡെമോ മോഡ്: പാസ്‌വേഡ് റീസെറ്റ് ലോക്കലായി മാത്രമാണ് കാണിക്കുന്നത്; ഇമെയിൽ അയക്കില്ല.",
   "loginNoAccountPrompt": "അക്കൗണ്ട് ഇല്ലേ?",
   "loginSignUpAction": "സൈൻ അപ്പ്",
-
   "registerTitle": "അക്കൗണ്ട് സൃഷ്ടിക്കുക",
   "registerDemoBadge": "ഡെമോ രജിസ്ട്രേഷൻ",
   "registerHeading": "SafeRoute-ൽ ചേരുക",
@@ -63,7 +60,6 @@
   "registerTermsRequiredMsg": "തുടരാൻ ദയവായി സേവന നിബന്ധനകൾ അംഗീകരിക്കുക.",
   "registerSubmitButton": "സുരക്ഷാ അക്കൗണ്ട് സൃഷ്ടിക്കുക",
   "registerHaveAccountPrompt": "ഇതിനകം അക്കൗണ്ട് ഉണ്ടോ?",
-
   "homeGuideTooltip": "ഇന്ററാക്ടീവ് യൂസർ ഗൈഡ്",
   "homeAlertsTooltip": "സുരക്ഷാ അറിയിപ്പുകൾ",
   "homeNoActiveAlertsMsg": "നിങ്ങളുടെ സമീപത്ത് സജീവ സുരക്ഷാ മുന്നറിയിപ്പുകളൊന്നുമില്ല.",
@@ -71,15 +67,15 @@
   "homeAiFabLabel": "സുരക്ഷാ AI",
   "homeGreeting": "നമസ്കാരം, അനന്യ 👋",
   "homeGreetingSubtitle": "ഇന്ന് സുരക്ഷിതമായി എവിടേക്കാണ് നടക്കാൻ ആഗ്രഹിക്കുന്നത്?",
-  "homeApiChecking": "API പരിശോധിക്കുന്നു...",
-  "homeApiConnected": "API ബന്ധിപ്പിച്ചു",
-  "homeApiOffline": "API ഓഫ്‌ലൈൻ",
+  "homeApiChecking": "ബന്ധിപ്പിക്കുന്നു...",
+  "homeApiConnected": "ബന്ധിപ്പിച്ചു",
+  "homeApiOffline": "ഓഫ്‌ലൈൻ",
   "homeSosTitle": "അടിയന്തര SOS",
   "homeSosSubtitle": "വിശ്വസ്ത കോൺടാക്റ്റുകൾക്കായി സമ്മതത്തോടെയുള്ള അലർട്ടും GPS ലിങ്കും തയ്യാറാക്കുക",
   "homeSearchTitle": "സുരക്ഷിത ലക്ഷ്യസ്ഥാനം തിരയുക...",
   "homeSearchSubtitle": "നടപ്പാതകളും സുരക്ഷാ വിലയിരുത്തലുകളും താരതമ്യം ചെയ്യുക",
   "homeOverviewTitle": "സുരക്ഷാ സാഹചര്യ അവലോകനം",
-  "homeOverviewBadge": "സാമ്പിൾ / മോഡൽ വിവരം",
+  "homeOverviewBadge": "സുരക്ഷാ സംഗ്രഹം",
   "homeOverviewDesc": "റൂട്ട് വിലയിരുത്തലുകൾ കണക്കാക്കാനും ലൈവ് OpenStreetMap സഹായ കേന്ദ്രങ്ങൾ കാണാനും മാപ്പ് തുറക്കുക.",
   "homeMetricLightingLabel": "തെരുവുവിളക്ക്",
   "homeMetricLightingValue": "റൂൾ മോഡൽ",
@@ -102,7 +98,6 @@
   "homeGuideCardSub": "സുരക്ഷിത വഴികൾ, റിപ്പോർട്ടുകൾ, SOS എന്നിവ ഘട്ടം ഘട്ടമായി പഠിക്കുക",
   "homeTipTitle": "സുരക്ഷാ കൂട്ടാളി നിർദേശം",
   "homeTipMessage": "ഇരുട്ടിയ ശേഷം നടക്കുമ്പോൾ നല്ല വെളിച്ചവും തുറന്ന കടകളുമുള്ള പ്രധാന റോഡുകൾ തിരഞ്ഞെടുക്കുക. സുരക്ഷാ സ്കോറുകൾ സൂചനകൾ മാത്രമാണ്; വ്യക്തിഗത സുരക്ഷയ്ക്ക് ഉറപ്പുനൽകുന്നില്ല.",
-
   "profileTitle": "ഉപയോക്താവും സുരക്ഷാ പ്രൊഫൈലും",
   "profileDemoBadge": "ഡെമോ പ്രൊഫൈൽ",
   "profileDemoIdentityNote": "സാമ്പിൾ തിരിച്ചറിയൽ വിവരങ്ങൾ ഉപകരണത്തിൽ മാത്രം സൂക്ഷിച്ചിരിക്കുന്നു (ക്ലൗഡ് സിങ്ക് ഇല്ല).",
@@ -117,7 +112,6 @@
   "profileSettingsCardTitle": "ക്രമീകരണങ്ങൾ, മുൻഗണനകൾ & ലാബ്സ്",
   "profileSettingsCardSub": "ഭാഷ, സുരക്ഷാ മുൻഗണനകൾ, ബാക്കെൻഡ് നില & സാറ്റലൈറ്റ് മാപ്പ് PoC",
   "profileLogout": "ലോഗ് ഔട്ട്",
-
   "contactDialogTitle": "വിശ്വസ്ത കോൺടാക്റ്റ് ചേർക്കുക",
   "contactDialogNameLabel": "കോൺടാക്റ്റിന്റെ പേര്",
   "contactDialogNameHint": "ഉദാ. സഹോദരി",
@@ -125,7 +119,6 @@
   "contactDialogRelationLabel": "ബന്ധം",
   "contactDialogRelationHint": "മാതാപിതാക്കൾ / സുഹൃത്ത് / സഹോദരങ്ങൾ",
   "contactDialogSave": "കോൺടാക്റ്റ് സംരക്ഷിക്കുക",
-
   "settingsSafetySectionTitle": "സുരക്ഷാ നാവിഗേഷൻ മുൻഗണനകൾ",
   "settingsSafetySectionSub": "SafeRoute സുരക്ഷാ ഓപ്ഷനുകൾ എങ്ങനെ കാണിക്കണമെന്ന് സജ്ജമാക്കുക",
   "settingsAvoidDarkTitle": "വെളിച്ചമുള്ളതും തിരക്കുള്ളതുമായ തെരുവുകൾക്ക് മുൻഗണന",
@@ -136,12 +129,12 @@
   "settingsShakeSub": "പ്രിവ്യൂ ടോഗിൾ മാത്രം — ഹാർഡ്‌വെയർ ഷേക്ക് ഡിറ്റക്ഷൻ സജീവമല്ല",
   "settingsScopeTitle": "മുൻഗണനാ പരിധി അറിയിപ്പ്",
   "settingsScopeMessage": "ഇവിടെയുള്ള മുൻഗണനകൾ ഈ സെഷനിൽ മാത്രമേ സൂക്ഷിക്കൂ. ഏതെങ്കിലും ലൊക്കേഷൻ ലിങ്ക് തയ്യാറാക്കുന്നതിന് മുമ്പ് അടിയന്തര SOS എപ്പോഴും വ്യക്തമായ സമ്മതം ചോദിക്കും.",
-  "settingsBackendSectionTitle": "ബാക്കെൻഡും കണക്റ്റിവിറ്റിയും",
-  "settingsBackendSectionSub": "FastAPI സുരക്ഷാ സ്കോറിംഗ്, SOS & റിപ്പോർട്ട് സേവനം",
-  "settingsApiStatusTitle": "API സേവന നില",
+  "settingsBackendSectionTitle": "സേവന നില",
+  "settingsBackendSectionSub": "തത്സമയ സുരക്ഷാ സ്കോറിംഗ്, SOS & റിപ്പോർട്ട് സിങ്ക്",
+  "settingsApiStatusTitle": "കണക്ഷൻ നില",
   "settingsStatusChecking": "പരിശോധിക്കുന്നു...",
   "settingsStatusOnline": "ഓൺലൈൻ",
-  "settingsStatusOffline": "ഓഫ്‌ലൈൻ / ലോക്കൽ",
+  "settingsStatusOffline": "ഓഫ്‌ലൈൻ",
   "settingsEndpointLabel": "എൻഡ്‌പോയിന്റ്: {url}",
   "settingsCheckingBtn": "പരിശോധിക്കുന്നു...",
   "settingsTestConnectionBtn": "കണക്ഷൻ പരിശോധിക്കുക",
@@ -160,7 +153,6 @@
   "settingsSatelliteBtn": "സാറ്റലൈറ്റ് മാപ്പ് PoC തുറക്കുക (MapLibre)",
   "settingsPrivacyTitle": "സ്വകാര്യതയും അടിയന്തര അറിയിപ്പും",
   "settingsPrivacyMessage": "നിങ്ങളുടെ വ്യക്തമായ അനുമതിയില്ലാതെ SafeRoute ഒരിക്കലും GPS തുടർച്ചയായി ട്രാക്ക് ചെയ്യുകയോ അയക്കുകയോ ചെയ്യുന്നില്ല. അടിയന്തര അപകടത്തിൽ എപ്പോഴും നേരിട്ട് 112 വിളിക്കുക.",
-
   "aiScreenTitle": "സുരക്ഷാ സഹായി",
   "aiClearChatTooltip": "ചാറ്റ് മായ്ക്കുക",
   "aiConversationClearedMsg": "ഈ സെഷനിലെ സംഭാഷണം മായ്ച്ചു.",
@@ -193,13 +185,12 @@
   "aiSendBtn": "അയക്കുക",
   "aiVerifiedOsmTitle": "പരിശോധിച്ച OpenStreetMap അടുത്തുള്ള സഹായ കേന്ദ്രങ്ങൾ",
   "aiTypingText": "SafeRoute സഹായി നിർദേശം തയ്യാറാക്കുന്നു...",
-
-  "offlineReasonNotConfigured": "(സെർവറിൽ ലൈവ് Gemini AI സജ്ജമാക്കിയിട്ടില്ല; മുൻകൂട്ടി എഴുതിയ ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)",
+  "offlineReasonNotConfigured": "(തത്സമയ സഹായി ഇപ്പോൾ ലഭ്യമല്ല; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)",
   "offlineReasonTimeout": "(ലൈവ് AI സമയം കഴിഞ്ഞു; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)",
   "offlineReasonRateLimited": "(ലൈవ్ AI പരിധി എത്തി; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)",
   "offlineReasonAuthError": "(സെർവറിൽ ലൈവ് AI അനുമതി ലഭ്യമല്ല; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)",
-  "offlineReasonBackendError": "(ബാക്കെൻഡ് AI സേവനത്തിൽ പിശക് ഉണ്ടായി; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)",
-  "offlineReasonNetwork": "(ലൈവ് ബാക്കെൻഡ് കണക്ഷൻ ലഭ്യമല്ല; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)",
+  "offlineReasonBackendError": "(തത്സമയ സഹായി താൽക്കാലികമായി ലഭ്യമല്ല; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)",
+  "offlineReasonNetwork": "(ഇന്റർനെറ്റ് കണക്ഷൻ കണ്ടെത്തിയില്ല; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)",
   "offlineReasonDefault": "(ലൈവ് AI ഇപ്പോൾ ലഭ്യമല്ല; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)",
   "offlineNearbyRefusalBody": "ലൈവ് OpenStreetMap തിരയൽ ഇപ്പോൾ ലഭ്യമല്ലാത്തതിനാൽ, ഓഫ്‌ലൈനിൽ അടുത്തുള്ള പോലീസ് സ്റ്റേഷനുകളോ ആശുപത്രികളോ വിലാസങ്ങളോ പരിശോധിക്കാനോ ഭാവനയിൽ പറയാനോ എനിക്കാകില്ല.\n\nഓൺലൈനിൽ SafeRoute അടുത്തുള്ള സഹായം പ്രവർത്തിക്കുന്ന വിധം:\n• മാപ്പിൽ \"Help Points\" ടാപ്പ് ചെയ്യുക (അല്ലെങ്കിൽ മുകളിലെ \"Police\" / \"Hospitals\" ഫിൽട്ടർ തിരഞ്ഞെടുക്കുക).\n• OpenStreetMap സ്ഥലങ്ങൾ ലോഡ് ആകുന്നത് വരെ കുറച്ച് സെക്കൻഡ് കാത്തിരിക്കുക.\n• \"All\", \"Police\", \"Hospitals\" എന്നിവയ്ക്കിടയിൽ മാറ്റുക, ദിശകൾക്കായി \"Open Directions\" ടാപ്പ് ചെയ്യുക.\n\nപ്രധാന അറിയിപ്പ്: സ്ഥലവിവരങ്ങൾ OpenStreetMap സംഭാവകരിൽ നിന്ന് വരുന്നു; അവ ഇപ്പോൾ തുറന്നിട്ടുണ്ടോ എന്ന് SafeRoute ഉറപ്പാക്കുന്നില്ല.\n\nഅടിയന്തര സഹായത്തിന് നേരിട്ട് 112 എമർജൻസി, 1091 വനിതാ ഹെൽപ്പ്‌ലൈൻ അല്ലെങ്കിൽ 108 ആംബുലൻസ് വിളിക്കുക.",
   "offlineSafetyScoresBody": "SafeRoute റൂട്ട് സുരക്ഷാ സ്കോറുകൾ പ്രവർത്തിക്കുന്ന വിധം (0–100 സ്കെയിൽ):\nഅഞ്ച് സുതാര്യമായ ഘടകങ്ങൾ ഉപയോഗിച്ച് SafeRoute നടപ്പാതകൾ താരതമ്യം ചെയ്യുന്നു (ആകെ 100%):\n1. തെരുവുവിളക്കുകളും വെളിച്ചവും — 25% (വിളക്കുകളുടെ ലഭ്യതയും സമയ മോഡലും)\n2. കമ്മ്യൂണിറ്റി സുരക്ഷാ റിപ്പോർട്ടുകൾ — 25% (സമീപത്തെ ഉപയോക്തൃ ജാഗ്രതാ റിപ്പോർട്ടുകൾ)\n3. റോഡും പ്രദേശ സ്വഭാവവും — 20% (നടപ്പാതകളും നഗര പ്രവർത്തനവും)\n4. അടുത്തുള്ള അടിയന്തര സേവനങ്ങൾ — 20% (പോലീസ് സ്റ്റേഷനുകളിലേക്കും ആശുപത്രികളിലേക്കുമുള്ള സാമീപ്യം)\n5. ഡാറ്റ ലഭ്യതയും വിശ്വാസ്യതയും — 10% (മാപ്പ് ഡാറ്റയുടെ പൂർണ്ണത)\n\nറിസ്ക് നിലകൾ: കുറഞ്ഞ റിസ്ക് >= 75 • മിതമായ റിസ്ക് 50–74 • ഉയർന്ന റിസ്ക് < 50.\n\nബദൽ വഴികൾ:\n• സ്കോറുകളും ദൂരവും താരതമ്യം ചെയ്യാൻ Route 1 (\"SAFEST\"), Route 2 (\"ALT\") കാർഡുകൾ കാണുക.\n• 5 ഘടകങ്ങളും കാണാൻ \"Factors\" ടാപ്പ് ചെയ്യുക.\n\nപ്രധാന പരിമിതി: ഇവ സൂചനാപരമായ കണക്കുകൾ മാത്രമാണ്; ലൈവ് സിസിടിവി നിരീക്ഷിക്കുന്നില്ല, വ്യക്തിഗത സുരക്ഷയ്ക്ക് ഉറപ്പുനൽകുന്നില്ല.",
@@ -208,7 +199,6 @@
   "offlineGuideOverviewIntro": "SafeRoute ഇന്ററാക്ടീവ് യൂസർ ഗൈഡ് 9 പ്രധാന സവിശേഷതകൾ വിശദീകരിക്കുന്നു:",
   "offlineGuideOverviewPrompt": "മുകളിലുള്ള ഏതെങ്കിലും വിഷയത്തെക്കുറിച്ച് ചോദിക്കുക (ഉദാ: \"5 സുരക്ഷാ ഘടകങ്ങൾ\", \"SOS എങ്ങനെ പ്രവർത്തിക്കും\", \"കമ്മ്യൂണിറ്റി റിപ്പോർട്ടുകൾ\", അല്ലെങ്കിൽ \"രാത്രി സുരക്ഷാ ടിപ്പുകൾ\").",
   "offlineGeneralIntro": "SafeRoute ചോദ്യങ്ങൾ, സുരക്ഷാ സ്കോറുകൾ, SOS ഘട്ടങ്ങൾ, സുരക്ഷാ നിർദ്ദേശങ്ങൾ എന്നിവയിൽ ഓഫ്‌ലൈനിൽ സഹായിക്കാം!",
-
   "guideHomeTitle": "ഹോം ഡാഷ്‌ബോർഡ്",
   "guideHomeSubtitle": "നാവിഗേഷൻ ടൂളുകൾ, ബാക്കെൻഡ് നില, SOS എന്നിവയ്ക്കുള്ള തുടക്കം.",
   "guideHomeBody": "ഹോം ഡാഷ്‌బోർഡ്\nഹോം ടാബ് ലളിതമായ തുടക്കം നൽകുന്നു. ഇവിടെ നിന്ന് ലക്ഷ്യസ്ഥാന തിരയൽ, അടുത്തുള്ള സഹായം, കമ്മ്യൂണിറ്റി റിപ്പോർട്ടുകൾ, API നില, SOS എന്നിവ തുറക്കാം.\n\nകുറിപ്പ്: സൈൻ-ഇൻ, പ്രൊഫൈൽ വിവരങ്ങൾ ഉപകരണത്തിൽ ഡെമോ മോഡിൽ മാത്രം പ്രവർത്തിക്കുന്നു.",
@@ -233,7 +223,6 @@
   "guideProfileBody": "പ്രൊഫൈലും വിശ്വസ്ത കോൺടാക്റ്റുകളും\nനിങ്ങളുടെ പ്രൊഫൈൽ ടാബിൽ അടിയന്തര കോൺടാക്റ്റുകൾ സംരക്ഷിക്കാം. SOS-നായി കുറഞ്ഞത് 1 കോൺടാക്റ്റെങ്കിലും തിരഞ്ഞെടുക്കുക.",
   "guideSosTitle": "അടിയന്തര SOS പ്രക്രിയ",
   "guideSosSubtitle": "സമ്മതത്തോടെയുള്ള അലർട്ട് തയ്യാറാക്കൽ, മാനുവൽ SMS ഹാൻഡ്ഓഫ്, ഹെൽപ്പ്‌ലൈൻ ഡയലർ.",
-
   "navHome": "ഹോം",
   "navMap": "മാപ്പ്",
   "navSos": "SOS",
@@ -246,7 +235,6 @@
   "commonFinish": "പൂർത്തിയാക്കുക",
   "commonClear": "മായ്ക്കുക",
   "commonUpdate": "അപ്ഡേറ്റ് ചെയ്യുക",
-
   "mapScreenTitle": "സുരക്ഷാ നാവിഗേഷൻ മാപ്പ്",
   "mapRefreshGpsTooltip": "GPS സ്ഥാനം പുതുക്കുക",
   "mapZoomInTooltip": "വലുതാക്കുക",
@@ -275,8 +263,8 @@
   "mapGeneratingRoutes": "നടപ്പാതകളും സുരക്ഷാ സ്കോറുകളും താരതമ്യം ചെയ്യുന്നു...",
   "mapMetricDistance": "ദൂരം",
   "mapMetricWalkTime": "നടത്ത സമയം",
-  "mapOsrmMultiRoute": "OSRM മൾട്ടി-റൂട്ട്",
-  "mapRouteCalcViaOsrm": "OpenStreetMap OSRM വാക്കിംഗ് എഞ്ചിൻ വഴി കണക്കാക്കിയ വഴി",
+  "mapOsrmMultiRoute": "ഒന്നിലധികം വഴികൾ",
+  "mapRouteCalcViaOsrm": "OpenStreetMap വഴി കാൽനട വഴി കണക്കാക്കി",
   "mapFitMap": "മാപ്പിൽ ഒതുക്കുക",
   "mapClearRoutes": "വഴികൾ മായ്ക്കുക",
   "mapCalculateCompare": "വഴികൾ താരതമ്യം ചെയ്യുന്നു...",
@@ -347,7 +335,6 @@
   "routingOfflineError": "ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല. നടപ്പാതകൾക്കായി നെറ്റ്‌വർക്ക് പരിശോധിക്കുക.",
   "routingTimeoutError": "വഴി കണക്കാക്കൽ സമയം കഴിഞ്ഞു. വീണ്ടും ശ്രമിക്കുക.",
   "routingServiceError": "ഇപ്പോൾ നടപ്പാത കണക്കാക്കാനായില്ല. മറ്റൊരു ലക്ഷ്യസ്ഥാനം ശ്രമിക്കുക.",
-
   "reportCatStreetlight": "കേടായ തെരുവുവിളക്ക്",
   "reportCatDarkRoad": "ഇരുണ്ട റോഡ്",
   "reportCatHarassment": "ഉപദ്രവ ആശങ്ക",
@@ -408,7 +395,6 @@
   "routeTimeMins": "{mins} മിനിറ്റ്",
   "routeTimeHr": "{hours} മണിക്കൂർ",
   "routeTimeHrMin": "{hours} മണി {mins} മിനി",
-
   "sosAppBarTitle": "അടിയന്തര SOS കേന്ദ്രം",
   "sosHotlinesTitle": "ദേശീയ അടിയന്തര ഹെൽപ്പ്‌ലൈനുകൾ",
   "sosHotlinesSub": "സ്ഥിരീകരിച്ച ശേഷം ഫോൺ ഡയലർ തുറക്കും (സ്വയം വിളിക്കില്ല)",
@@ -428,7 +414,7 @@
   "sosBannerPending": "കാത്തിരിക്കുന്നു: GPS തേടുന്നു അല്ലെങ്കിൽ SOS അലർട്ട് തയ്യാറാക്കുന്നു...",
   "sosBannerDemoOnly": "ഡെമോ മാത്രം: അലർട്ട് ബാക്കെൻഡിൽ രേഖപ്പെടുത്തി. താഴെ Open Device SMS അമർത്തി നിങ്ങളുടെ SMS ആപ്പിൽ Send അമർത്തുക.",
   "sosBannerSent": "ഉപകരണ മെസേജിംഗ് ആപ്പിൽ തുറന്നു. ആപ്പിൽ Send അമർത്തി സ്ഥിരീകരിക്കുക.",
-  "sosBannerFailed": "ബാക്കെൻഡ് ലഭ്യമല്ല. SMS അല്ലെങ്കിൽ ഷെയറിനായി അലർട്ടും Google Maps ലിങ്കും പ്രാദേശികമായി തയ്യാറാണ്.",
+  "sosBannerFailed": "സെർവർ ലഭ്യമല്ല. SMS അല്ലെങ്കിൽ പങ്കിടലിനായി അലേർട്ടും Google Maps ലിങ്കും പ്രാദേശികമായി തയ്യാറാണ്.",
   "sosBannerCancelled": "റദ്ദാക്കി: അലർട്ടുകളൊന്നും അയച്ചില്ല, സ്ഥാനം പങ്കിട്ടില്ല.",
   "sosBannerStopped": "നിർത്തി: SOS അലർട്ട് അവസാനിപ്പിച്ചു, സ്ഥാനം പങ്കിടൽ നിർത്തി.",
   "sosSirenArmed": "സൈറൺ സൂചകം സജ്ജം",
@@ -491,7 +477,7 @@
   "sosStatusLabelCancelled": "ഉപയോക്താവ് റദ്ദാക്കി",
   "sosStatusLabelStopped": "ഉപയോക്താവ് നിർത്തി",
   "sosStatusLabelPending": "കാത്തിരിക്കുന്നു — SafeRoute സേവനവുമായി ബന്ധപ്പെടുന്നു...",
-  "sosStatusLabelFailedLocal": "ബാക്കെൻഡ് ലഭ്യമല്ല (പ്രാദേശികമായി തയ്യാറാക്കി)",
+  "sosStatusLabelFailedLocal": "സെർവർ ലഭ്യമല്ല (പ്രാദേശികമായി തയ്യാർ)",
   "sosStatusLabelHandedOff": "{channel}-ലേക്ക് നൽകി (ഉപയോക്താവ് സ്ഥിരീകരിച്ചു)",
   "sosCancelledNotice": "SOS ആരംഭം റദ്ദാക്കി. സ്ഥാനം പങ്കിട്ടില്ല, അലർട്ട് അയച്ചില്ല.",
   "sosCancelledBeforeConfirmNotice": "സ്ഥിരീകരിക്കുന്നതിന് മുമ്പ് SOS റദ്ദാക്കി. ഒന്നും അയച്ചിട്ടില്ല.",
@@ -507,7 +493,6 @@
   "sosSmsUnavailablePart": " ഇപ്പോൾ തത്സമയ GPS സ്ഥാനം ലഭ്യമായില്ല.",
   "sosSmsNotePart": " കുറിപ്പ്: {note}",
   "sosSmsTail": " ദയവായി ഉടൻ എന്നെ ബന്ധപ്പെടുക. (SafeRoute വഴി തയ്യാറാക്കിയത് — SMS സ്വയം അയക്കില്ല, ആപ്പിൽ Send നിങ്ങൾ തന്നെ അമർത്തണം)",
-
   "practiceTitle": "SOS പരിശീലന മോഡ്",
   "practiceExitBtn": "പരിശീലനം അവസാനിപ്പിക്കുക",
   "practiceBannerBadge": "പരിശീലന മോഡ് — അനുകരണം മാത്രം",
@@ -567,7 +552,6 @@
   "practiceCancelledBody": "നിങ്ങൾ അനുകരണം നേരത്തെ അവസാനിപ്പിച്ചു. യഥാർത്ഥ GPS, SOS API, കോൺടാക്റ്റുകൾ, SMS, ഡയലർ എന്നിവ ഉപയോഗിച്ചിട്ടില്ല.",
   "practiceResultLabel": "പരിശീലന ഫലം",
   "practiceCancelledResultVal": "0 സന്ദേശങ്ങൾ • 0 വിളികൾ",
-
   "guideScreenTitle": "ഇന്ററാക്ടീവ് ഉപയോക്തൃ ഗൈഡ്",
   "guideAllTopicsTitle": "എല്ലാ ഗൈഡ് വിഷയങ്ങളും",
   "guideAllTopicsSub": "ഏതൊരു SafeRoute സവിശേഷത വിശദീകരണത്തിലേക്കും നേരിട്ട് പോവുക",
@@ -582,7 +566,6 @@
   "guideRehearseBadge": "പരിശീലന മോഡ്",
   "guideRehearseDesc": "മാതൃകാ കോൺടാക്റ്റുകളും മാതൃകാ GPS-ഉം ഉപയോഗിച്ച് എല്ലാ SOS ഘട്ടങ്ങളും പരീക്ഷിക്കുക. ഇത് യഥാർത്ഥ വിളികളോ SMS-ഓ ചെയ്യില്ല.",
   "guideTryPracticeBtn": "SOS പരിശീലന മോഡ് പരീക്ഷിക്കുക",
-
   "guideHomeShort": "ഹോം",
   "guideHomeBadge": "അവലോകനം",
   "guideHomeSummary": "ഹോം ടാബ് വ്യക്തമായ ഒരു അവലോകനം നൽകുന്നു. ഇവിടെ നിന്ന് ലക്ഷ്യസ്ഥാന തിരയൽ, സമീപ സഹായം, റിപ്പോർട്ടുകൾ, സെർവർ നില, SOS എന്നിവയിലേക്ക് പോകാം.",
@@ -596,7 +579,6 @@
   "guideHomeHi2Val": "4 പ്രധാന ടൂളുകൾ",
   "guideHomeNoticeTitle": "മാതൃകാ & ഡെമോ വിവരങ്ങളെക്കുറിച്ച്",
   "guideHomeNoticeMsg": "സൈൻ-ഇൻ, പ്രൊഫൈൽ വിവരങ്ങൾ ഉപകരണത്തിൽ പ്രാദേശിക ഡെമോ മോഡിലാണ്. SAMPLE / MODEL INFO കാർഡുകൾ സവിശേഷതകൾ മാത്രമാണ് വിശദീകരിക്കുന്നത്.",
-
   "guideMapShort": "മാപ്പും GPS-ഉം",
   "guideMapBadge": "ആവശ്യമുള്ളപ്പോൾ GPS",
   "guideMapSummary": "നിങ്ങളുടെ സ്ഥാനം കേന്ദ്രീകരിച്ച് OpenStreetMap തെരുവുകൾ കാണിക്കുന്നു. നാവിഗേഷൻ, റിപ്പോർട്ട്, അല്ലെങ്കിൽ SOS എന്നിവയ്ക്ക് മാത്രമേ GPS ചോദിക്കൂ.",
@@ -610,7 +592,6 @@
   "guideMapHi2Val": "പശ്ചാത്തല ട്രാക്കിംഗ് ഇല്ല",
   "guideMapNoticeTitle": "മാപ്പും GPS ലഭ്യതയും",
   "guideMapNoticeMsg": "മാപ്പ് ടൈലുകളും വിലാസങ്ങളും OpenStreetMap സേവനങ്ങളെയും ഉപകരണ GPS അനുമതിയെയും ആശ്രയിച്ചിരിക്കുന്നു.",
-
   "guideSearchShort": "തിരയൽ",
   "guideSearchBadge": "NOMINATIM തിരയൽ",
   "guideSearchSummary": "മാപ്പിന് മുകളിലുള്ള വെളുത്ത തിരയൽ ബാറിൽ അടുത്തുള്ള ലക്ഷ്യസ്ഥാനം ടൈപ്പ് ചെയ്യുക. OpenStreetMap Nominatim നിർദ്ദേശങ്ങൾ ഉടൻ വരും.",
@@ -624,7 +605,6 @@
   "guideSearchHi2Val": "ഒറ്റ-ടാപ്പ് പിൻ",
   "guideSearchNoticeTitle": "പൊതു തിരയൽ പരിധികൾ",
   "guideSearchNoticeMsg": "പൊതു OpenStreetMap Nominatim വേഗത്തിലുള്ള അഭ്യർത്ഥനകൾ പരിമിതപ്പെടുത്തുന്നു. ഫലങ്ങൾ കണ്ടില്ലെങ്കിൽ അല്പം കഴിഞ്ഞ് ശ്രമിക്കുക.",
-
   "guideRoutesShort": "വഴികൾ",
   "guideRoutesBadge": "OSRM റൂട്ടിംഗ്",
   "guideRoutesSummary": "GPS സജീവമായിരിക്കുമ്പോൾ ലക്ഷ്യസ്ഥാനം തിരഞ്ഞെടുത്താലുടൻ OpenStreetMap OSRM വഴി നടപ്പാതകളും ദൂരവും സമയവും കണക്കാക്കുന്നു.",
@@ -638,7 +618,6 @@
   "guideRoutesHi2Val": "കി.മീ & മിനിറ്റ്",
   "guideRoutesNoticeTitle": "റൂട്ടിംഗ് ഡാറ്റാ അറിയിപ്പ്",
   "guideRoutesNoticeMsg": "നടത്ത ദിശകൾ OpenStreetMap റോഡ് ഡാറ്റയിൽ നിന്നാണ്. താൽക്കാലിക നിർമ്മാണങ്ങൾ കണ്ടില്ലെങ്കിൽ യഥാർത്ഥ നടപ്പാതകൾ ശ്രദ്ധിക്കുക.",
-
   "guideSafetyScoresShort": "സുരക്ഷാ സ്കോർ",
   "guideSafetyScoresBadge": "ഉപദേശക കണക്ക്",
   "guideSafetyScoresSummary": "ഒന്നിലധികം നടപ്പാതകൾ ഉള്ളപ്പോൾ SafeRoute അവയെ 0–100 നിയമ-അധിഷ്ഠിത സ്കോറുമായി താരതമ്യം ചെയ്ത് കാരണം വ്യക്തമാക്കുന്നു.",
@@ -652,7 +631,6 @@
   "guideSafetyScoresHi2Val": "5 ഘടകങ്ങൾ",
   "guideSafetyScoresNoticeTitle": "പ്രധാന സുരക്ഷാ സ്കോർ പരിമിതികൾ",
   "guideSafetyScoresNoticeMsg": "സുരക്ഷാ സ്കോറുകൾ മാപ്പ് വിവരങ്ങൾ, സമയം, സ്ഥിരീകരിക്കാത്ത റിപ്പോർട്ടുകൾ എന്നിവയെ അടിസ്ഥാനമാക്കിയ കണക്കുകൾ മാത്രമാണ്; തത്സമയ CCTV അല്ല.",
-
   "guideReportsShort": "റിപ്പോർട്ടുകൾ",
   "guideReportsBadge": "സ്ഥിരീകരിക്കാത്ത ഡാറ്റ",
   "guideReportsSummary": "യാത്രക്കാർക്ക് അടുത്തുള്ള അപകട പിന്നുകൾ കാണാനും അവരുടെ GPS സ്ഥാനത്ത് പുതിയ ആശങ്കകൾ അജ്ഞാതമായി റിപ്പോർട്ട് ചെയ്യാനും കഴിയും.",
@@ -666,7 +644,6 @@
   "guideReportsHi2Val": ">48മണി മുന്നറിയിപ്പ്",
   "guideReportsNoticeTitle": "സ്ഥിരീകരിക്കാത്തതും താൽക്കാലികവുമായ ശേഖരണം",
   "guideReportsNoticeMsg": "കമ്മ്യൂണിറ്റി റിപ്പോർട്ടുകൾ സ്വയം സ്ഥിരീകരിക്കുന്നവയല്ല, പോലീസിന് അയക്കപ്പെടുന്നുമില്ല.",
-
   "guideNearbyHelpShort": "സഹായ കേന്ദ്രങ്ങൾ",
   "guideNearbyHelpBadge": "തത്സമയ OSM ഡാറ്റ",
   "guideNearbyHelpSummary": "OpenStreetMap-ൽ നിന്ന് അടുത്തുള്ള പോലീസ് സ്റ്റേഷനുകളും ആശുപത്രികളും കണ്ടെത്തി വിഭാഗം തിരിച്ച് ദിശകൾക്കായി മാപ്പ്സ് തുറക്കാം.",
@@ -680,7 +657,6 @@
   "guideNearbyHelpHi2Val": "മാപ്പ്സ് ഹാൻഡ്ഓഫ്",
   "guideNearbyHelpNoticeTitle": "പ്രവർത്തന സമയം സ്ഥിരീകരിച്ചിട്ടില്ല",
   "guideNearbyHelpNoticeMsg": "വിവരങ്ങൾ OpenStreetMap സംഭാവകരിൽ നിന്നാണ്. കേന്ദ്രങ്ങൾ ഇപ്പോൾ തുറന്നിട്ടുണ്ടോ എന്ന് SafeRoute ഉറപ്പുനൽകുന്നില്ല.",
-
   "guideProfileShort": "കോൺടാക്റ്റുകൾ",
   "guideProfileBadge": "ഉപകരണത്തിൽ സേവ്",
   "guideProfileSummary": "അടിയന്തര SOS തയ്യാറാക്കുമ്പോൾ ആരുടെ നമ്പറുകൾ ചേർക്കണം എന്ന് പ്രൊഫൈലിലെ വിശ്വസ്ത കോൺടാക്റ്റ് പട്ടിക തീരുമാനിക്കുന്നു.",
@@ -694,7 +670,6 @@
   "guideProfileHi2Val": "പ്രാദേശിക ഉപകരണം",
   "guideProfileNoticeTitle": "ഡെമോ പ്രൊഫൈൽ അറിയിപ്പ്",
   "guideProfileNoticeMsg": "മാതൃകാ വിവരങ്ങൾ ഉപകരണത്തിൽ മാത്രമേ സൂക്ഷിക്കൂ. പരീക്ഷിക്കുമ്പോൾ ശരിയായ ഫോൺ നമ്പറുകൾ ഉറപ്പാക്കുക.",
-
   "guideSosShort": "അടിയന്തര SOS",
   "guideSosBadge": "മാനുവൽ അയക്കൽ",
   "guideSosSummary": "SafeRoute-ൽ നിയന്ത്രണം എപ്പോഴും നിങ്ങളുടെ കയ്യിലാണ്. SOS അമർത്തുമ്പോൾ GPS എടുത്ത് വ്യക്തമായ സ്ഥിരീകരണ ഡയലോഗ് തുറക്കുന്നു.",
@@ -708,7 +683,6 @@
   "guideSosHi2Val": "നിങ്ങൾ Send അമർത്തുക",
   "guideSosNoticeTitle": "പ്രധാന SOS അറിയിപ്പ് (സ്വയം അയക്കില്ല)",
   "guideSosNoticeMsg": "SafeRoute സന്ദേശം തയ്യാറാക്കി നിങ്ങളുടെ SMS ആപ്പ് തുറക്കും — സന്ദേശം പോകാൻ നിങ്ങൾ തന്നെ Send അമർത്തണം. പോലീസിനെയോ 112-നെയോ സ്വയം വിളിക്കില്ല; ഉടനടി അപകടത്തിൽ നേരിട്ട് 112 വിളിക്കുക.",
-
   "mapFilterSafeRoutes": "സുരക്ഷിത വഴികൾ",
   "mapFilterWellLit": "നല്ല വെളിച്ചം",
   "mapSearchingOsm": "OpenStreetMap Nominatim-ൽ തിരയുന്നു...",

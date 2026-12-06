@@ -56,6 +56,7 @@ class SosService:
     """Session-backed repository and business logic for Stage 8 SOS alerts."""
 
     _alerts: Dict[str, SosAlertResponse] = {}
+    _alert_owners: Dict[str, Optional[str]] = {}
 
     @classmethod
     def clear_alerts(cls, db: Optional[Session] = None) -> None:
@@ -70,6 +71,7 @@ class SosService:
                 raise
             return
         cls._alerts.clear()
+        cls._alert_owners.clear()
 
     @staticmethod
     def is_sms_gateway_configured() -> bool:
@@ -143,6 +145,7 @@ class SosService:
         cls,
         request: SosTriggerRequest,
         db: Optional[Session] = None,
+        user_id: Optional[str] = None,
     ) -> SosAlertResponse:
         """Validates explicit consent, prepares message/link, and records honest delivery state."""
         if not request.explicit_consent_confirmed:
@@ -204,6 +207,7 @@ class SosService:
                 updated_at=now_iso,
             )
             cls._alerts[alert_id] = alert
+            cls._alert_owners[alert_id] = user_id
             return alert
 
         clean_note = request.custom_note.strip() if request.custom_note else None
@@ -213,6 +217,7 @@ class SosService:
         loc = request.location if request.include_location else None
         alert_row = SosAlertModel(
             alert_id=alert_id,
+            user_id=user_id,
             user_name=request.user_name,
             status=status_val,
             status_label=status_label,
@@ -337,6 +342,17 @@ class SosService:
         if row is None:
             return None
         return cls._model_to_response(row)
+
+    @classmethod
+    def get_alert_owner_id(
+        cls,
+        alert_id: str,
+        db: Optional[Session] = None,
+    ) -> Optional[str]:
+        if db is None:
+            return cls._alert_owners.get(alert_id)
+        stmt = select(SosAlertModel.user_id).where(SosAlertModel.alert_id == alert_id)
+        return db.scalar(stmt)
 
     @classmethod
     def list_recent_events(

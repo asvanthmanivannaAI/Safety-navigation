@@ -94,7 +94,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('API Connected'), findsOneWidget);
+    expect(find.text('Connected'), findsOneWidget);
     expect(find.text('DEMO MODE AUTH'), findsNothing);
     expect(find.text('Local Demo Authentication'), findsNothing);
 
@@ -195,7 +195,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('API Connected'), findsOneWidget);
+    expect(find.text('Connected'), findsOneWidget);
     expect(find.text('DEMO MODE REGISTRATION'), findsNothing);
     expect(find.text('Local Demo Mode'), findsNothing);
 

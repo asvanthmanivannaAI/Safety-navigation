@@ -228,13 +228,13 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఈరోజు మీరు ఎక్కడికి సురక్షితంగా నడవాలనుకుంటున్నారు?';
 
   @override
-  String get homeApiChecking => 'API తనిఖీ...';
+  String get homeApiChecking => 'కనెక్ట్ అవుతోంది...';
 
   @override
-  String get homeApiConnected => 'API కనెక్ట్ అయింది';
+  String get homeApiConnected => 'కనెక్ట్ అయింది';
 
   @override
-  String get homeApiOffline => 'API ఆఫ్‌లైన్';
+  String get homeApiOffline => 'ఆఫ్‌లైన్';
 
   @override
   String get homeSosTitle => 'అత్యవసర SOS';
@@ -253,7 +253,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get homeOverviewTitle => 'భద్రతా సందర్భ సమీక్ష';
 
   @override
-  String get homeOverviewBadge => 'నమూనా / మోడల్ సమాచారం';
+  String get homeOverviewBadge => 'భద్రతా సారాంశం';
 
   @override
   String get homeOverviewDesc =>
@@ -429,14 +429,14 @@ class AppLocalizationsTe extends AppLocalizations {
       'ఇక్కడి ప్రాధాన్యతలు ఈ సెషన్ కోసం మాత్రమే సేవ్ చేయబడతాయి. అత్యవసర SOS ఎల్లప్పుడూ లొకేషన్ లింక్ సిద్ధం చేసే ముందు స్పష్టమైన అనుమతి తీసుకుంటుంది.';
 
   @override
-  String get settingsBackendSectionTitle => 'బ్యాకెండ్ & కనెక్టివిటీ';
+  String get settingsBackendSectionTitle => 'సేవా స్థితి';
 
   @override
   String get settingsBackendSectionSub =>
-      'FastAPI భద్రతా స్కోరింగ్, SOS & నివేదికల సేవ';
+      'లైవ్ సేఫ్టీ స్కోరింగ్, SOS & రిపోర్ట్ సింక్';
 
   @override
-  String get settingsApiStatusTitle => 'API సేవ స్థితి';
+  String get settingsApiStatusTitle => 'కనెక్షన్ స్థితి';
 
   @override
   String get settingsStatusChecking => 'తనిఖీ...';
@@ -445,7 +445,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get settingsStatusOnline => 'ఆన్‌లైన్';
 
   @override
-  String get settingsStatusOffline => 'ఆఫ్‌లైన్ / స్థానిక';
+  String get settingsStatusOffline => 'ఆఫ్‌లైన్';
 
   @override
   String settingsEndpointLabel(String url) {
@@ -620,7 +620,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get offlineReasonNotConfigured =>
-      '(సర్వర్‌లో లైవ్ Gemini AI కాన్ఫిగర్ కాలేదు; ముందుగా రాసిన ఆఫ్‌లైన్ మార్గదర్శకత్వం చూపబడుతోంది.)';
+      '(లైవ్ సహాయకుడు ప్రస్తుతం అందుబాటులో లేరు; ఆఫ్‌లైన్ మార్గదర్శకం చూపబడుతోంది.)';
 
   @override
   String get offlineReasonTimeout =>
@@ -636,11 +636,11 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get offlineReasonBackendError =>
-      '(బ్యాకెండ్ AI సేవ లోపం చూపింది; ఆఫ్‌లైన్ మార్గదర్శకత్వం చూపబడుతోంది.)';
+      '(లైవ్ సహాయకుడు తాత్కాలికంగా అందుబాటులో లేరు; ఆఫ్‌లైన్ మార్గదర్శకం చూపబడుతోంది.)';
 
   @override
   String get offlineReasonNetwork =>
-      '(లైవ్ సర్వర్ కనెక్షన్ లేదు; ఆఫ్‌లైన్ మార్గదర్శకత్వం చూపబడుతోంది.)';
+      '(ఇంటర్నెట్ కనెక్షన్ లేదు; ఆఫ్‌లైన్ మార్గదర్శకం చూపబడుతోంది.)';
 
   @override
   String get offlineReasonDefault =>
@@ -896,11 +896,11 @@ class AppLocalizationsTe extends AppLocalizations {
   String get mapMetricWalkTime => 'నడక సమయం';
 
   @override
-  String get mapOsrmMultiRoute => 'OSRM బహుళ మార్గం';
+  String get mapOsrmMultiRoute => 'బహుళ మార్గాలు';
 
   @override
   String get mapRouteCalcViaOsrm =>
-      'OpenStreetMap OSRM నడక ఇంజిన్ ద్వారా లెక్కించిన మార్గం';
+      'OpenStreetMap ద్వారా నడక మార్గం లెక్కించబడింది';
 
   @override
   String get mapFitMap => 'మ్యాప్ సరిచేయి';
@@ -1437,7 +1437,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get sosBannerFailed =>
-      'బ్యాకెండ్ అందుబాటులో లేదు. SMS లేదా షేర్ కోసం అలర్ట్ మరియు Google Maps లింక్ స్థానికంగా సిద్ధంగా ఉన్నాయి.';
+      'సర్వర్ అందుబాటులో లేదు. SMS లేదా షేర్ కోసం అలర్ట్ మరియు Google Maps లింక్ స్థానికంగా సిద్ధంగా ఉన్నాయి.';
 
   @override
   String get sosBannerCancelled =>
@@ -1665,7 +1665,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get sosStatusLabelFailedLocal =>
-      'బ్యాకెండ్ అందలేదు (స్థానికంగా సిద్ధమైంది)';
+      'సర్వర్ అందుబాటులో లేదు (స్థానికంగా సిద్ధం)';
 
   @override
   String sosStatusLabelHandedOff(String channel) {

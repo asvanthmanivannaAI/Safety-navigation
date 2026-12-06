@@ -2,6 +2,7 @@
 from app.models.community_report import CommunityReport
 from app.models.sos import SosAlert, SosContactStatusRecord
 from app.models.user_data import (
+    AdminAuditLogRecord,
     EmergencyContactRecord,
     EmergencyEventRecord,
     RouteSafetyHistoryRecord,
@@ -20,4 +21,5 @@ __all__ = [
     "UserPreferenceRecord",
     "RouteSafetyHistoryRecord",
     "EmergencyEventRecord",
+    "AdminAuditLogRecord",
 ]

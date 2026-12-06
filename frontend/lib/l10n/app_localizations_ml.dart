@@ -230,13 +230,13 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഇന്ന് സുരക്ഷിതമായി എവിടേക്കാണ് നടക്കാൻ ആഗ്രഹിക്കുന്നത്?';
 
   @override
-  String get homeApiChecking => 'API പരിശോധിക്കുന്നു...';
+  String get homeApiChecking => 'ബന്ധിപ്പിക്കുന്നു...';
 
   @override
-  String get homeApiConnected => 'API ബന്ധിപ്പിച്ചു';
+  String get homeApiConnected => 'ബന്ധിപ്പിച്ചു';
 
   @override
-  String get homeApiOffline => 'API ഓഫ്‌ലൈൻ';
+  String get homeApiOffline => 'ഓഫ്‌ലൈൻ';
 
   @override
   String get homeSosTitle => 'അടിയന്തര SOS';
@@ -256,7 +256,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get homeOverviewTitle => 'സുരക്ഷാ സാഹചര്യ അവലോകനം';
 
   @override
-  String get homeOverviewBadge => 'സാമ്പിൾ / മോഡൽ വിവരം';
+  String get homeOverviewBadge => 'സുരക്ഷാ സംഗ്രഹം';
 
   @override
   String get homeOverviewDesc =>
@@ -435,14 +435,14 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഇവിടെയുള്ള മുൻഗണനകൾ ഈ സെഷനിൽ മാത്രമേ സൂക്ഷിക്കൂ. ഏതെങ്കിലും ലൊക്കേഷൻ ലിങ്ക് തയ്യാറാക്കുന്നതിന് മുമ്പ് അടിയന്തര SOS എപ്പോഴും വ്യക്തമായ സമ്മതം ചോദിക്കും.';
 
   @override
-  String get settingsBackendSectionTitle => 'ബാക്കെൻഡും കണക്റ്റിവിറ്റിയും';
+  String get settingsBackendSectionTitle => 'സേവന നില';
 
   @override
   String get settingsBackendSectionSub =>
-      'FastAPI സുരക്ഷാ സ്കോറിംഗ്, SOS & റിപ്പോർട്ട് സേവനം';
+      'തത്സമയ സുരക്ഷാ സ്കോറിംഗ്, SOS & റിപ്പോർട്ട് സിങ്ക്';
 
   @override
-  String get settingsApiStatusTitle => 'API സേവന നില';
+  String get settingsApiStatusTitle => 'കണക്ഷൻ നില';
 
   @override
   String get settingsStatusChecking => 'പരിശോധിക്കുന്നു...';
@@ -451,7 +451,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get settingsStatusOnline => 'ഓൺലൈൻ';
 
   @override
-  String get settingsStatusOffline => 'ഓഫ്‌ലൈൻ / ലോക്കൽ';
+  String get settingsStatusOffline => 'ഓഫ്‌ലൈൻ';
 
   @override
   String settingsEndpointLabel(String url) {
@@ -629,7 +629,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get offlineReasonNotConfigured =>
-      '(സെർവറിൽ ലൈവ് Gemini AI സജ്ജമാക്കിയിട്ടില്ല; മുൻകൂട്ടി എഴുതിയ ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)';
+      '(തത്സമയ സഹായി ഇപ്പോൾ ലഭ്യമല്ല; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)';
 
   @override
   String get offlineReasonTimeout =>
@@ -645,11 +645,11 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get offlineReasonBackendError =>
-      '(ബാക്കെൻഡ് AI സേവനത്തിൽ പിശക് ഉണ്ടായി; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)';
+      '(തത്സമയ സഹായി താൽക്കാലികമായി ലഭ്യമല്ല; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)';
 
   @override
   String get offlineReasonNetwork =>
-      '(ലൈവ് ബാക്കെൻഡ് കണക്ഷൻ ലഭ്യമല്ല; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)';
+      '(ഇന്റർനെറ്റ് കണക്ഷൻ കണ്ടെത്തിയില്ല; ഓഫ്‌ലൈൻ മാർഗ്ഗനിർദ്ദേശം കാണിക്കുന്നു.)';
 
   @override
   String get offlineReasonDefault =>
@@ -903,11 +903,10 @@ class AppLocalizationsMl extends AppLocalizations {
   String get mapMetricWalkTime => 'നടത്ത സമയം';
 
   @override
-  String get mapOsrmMultiRoute => 'OSRM മൾട്ടി-റൂട്ട്';
+  String get mapOsrmMultiRoute => 'ഒന്നിലധികം വഴികൾ';
 
   @override
-  String get mapRouteCalcViaOsrm =>
-      'OpenStreetMap OSRM വാക്കിംഗ് എഞ്ചിൻ വഴി കണക്കാക്കിയ വഴി';
+  String get mapRouteCalcViaOsrm => 'OpenStreetMap വഴി കാൽനട വഴി കണക്കാക്കി';
 
   @override
   String get mapFitMap => 'മാപ്പിൽ ഒതുക്കുക';
@@ -1445,7 +1444,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get sosBannerFailed =>
-      'ബാക്കെൻഡ് ലഭ്യമല്ല. SMS അല്ലെങ്കിൽ ഷെയറിനായി അലർട്ടും Google Maps ലിങ്കും പ്രാദേശികമായി തയ്യാറാണ്.';
+      'സെർവർ ലഭ്യമല്ല. SMS അല്ലെങ്കിൽ പങ്കിടലിനായി അലേർട്ടും Google Maps ലിങ്കും പ്രാദേശികമായി തയ്യാറാണ്.';
 
   @override
   String get sosBannerCancelled =>
@@ -1672,7 +1671,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get sosStatusLabelFailedLocal =>
-      'ബാക്കെൻഡ് ലഭ്യമല്ല (പ്രാദേശികമായി തയ്യാറാക്കി)';
+      'സെർവർ ലഭ്യമല്ല (പ്രാദേശികമായി തയ്യാർ)';
 
   @override
   String sosStatusLabelHandedOff(String channel) {

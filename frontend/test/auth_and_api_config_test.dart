@@ -22,7 +22,10 @@ void main() {
     expect(ApiService.baseUrl, 'https://api.saferoute.example/api/v1');
 
     ApiService.setBaseUrlOverride(null);
-    expect(ApiService.baseUrl.endsWith('/api/v1'), isTrue);
+    expect(
+      ApiService.baseUrl,
+      'https://saferoute-backend-0bz1.onrender.com/api/v1',
+    );
   });
 
   test('ApiService persists and restores runtime baseUrl override via SharedPreferences', () async {

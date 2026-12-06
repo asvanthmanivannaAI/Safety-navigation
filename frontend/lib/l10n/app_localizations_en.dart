@@ -228,13 +228,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeGreetingSubtitle => 'Where do you want to safely walk today?';
 
   @override
-  String get homeApiChecking => 'Checking API...';
+  String get homeApiChecking => 'Connecting...';
 
   @override
-  String get homeApiConnected => 'API Connected';
+  String get homeApiConnected => 'Connected';
 
   @override
-  String get homeApiOffline => 'API Offline';
+  String get homeApiOffline => 'Offline';
 
   @override
   String get homeSosTitle => 'Emergency SOS';
@@ -253,7 +253,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeOverviewTitle => 'Safety Context Overview';
 
   @override
-  String get homeOverviewBadge => 'SAMPLE / MODEL INFO';
+  String get homeOverviewBadge => 'SAFETY OVERVIEW';
 
   @override
   String get homeOverviewDesc =>
@@ -429,14 +429,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Preferences here are stored for this session only. Emergency SOS always prompts for explicit consent before preparing or sharing any location link.';
 
   @override
-  String get settingsBackendSectionTitle => 'Backend & Connectivity';
+  String get settingsBackendSectionTitle => 'Service Status';
 
   @override
   String get settingsBackendSectionSub =>
-      'FastAPI safety scoring, SOS & reports service';
+      'Live safety scoring, SOS & report sync';
 
   @override
-  String get settingsApiStatusTitle => 'API Service Status';
+  String get settingsApiStatusTitle => 'Connection Status';
 
   @override
   String get settingsStatusChecking => 'CHECKING...';
@@ -445,7 +445,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsStatusOnline => 'ONLINE';
 
   @override
-  String get settingsStatusOffline => 'OFFLINE / LOCAL';
+  String get settingsStatusOffline => 'OFFLINE';
 
   @override
   String settingsEndpointLabel(String url) {
@@ -619,7 +619,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineReasonNotConfigured =>
-      '(Live Gemini AI is not configured on the server; showing prewritten offline guidance.)';
+      '(Live assistant is currently unavailable; showing prewritten offline guidance.)';
 
   @override
   String get offlineReasonTimeout =>
@@ -635,11 +635,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineReasonBackendError =>
-      '(Backend AI service returned an error; showing prewritten offline guidance.)';
+      '(Live assistant is temporarily unavailable; showing prewritten offline guidance.)';
 
   @override
   String get offlineReasonNetwork =>
-      '(No live backend connection detected; showing prewritten offline guidance.)';
+      '(No internet connection detected; showing prewritten offline guidance.)';
 
   @override
   String get offlineReasonDefault =>
@@ -891,11 +891,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapMetricWalkTime => 'Walk Time';
 
   @override
-  String get mapOsrmMultiRoute => 'OSRM Multi-Route';
+  String get mapOsrmMultiRoute => 'Multiple Routes';
 
   @override
   String get mapRouteCalcViaOsrm =>
-      'Walking route calculated via OpenStreetMap OSRM Foot Engine';
+      'Walking route calculated via OpenStreetMap';
 
   @override
   String get mapFitMap => 'Fit Map';
@@ -1431,7 +1431,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sosBannerFailed =>
-      'Backend unreachable. Prepared alert & Google Maps link are ready locally for SMS or sharing.';
+      'Server unavailable. Prepared alert & Google Maps link are ready locally for SMS or sharing.';
 
   @override
   String get sosBannerCancelled =>
@@ -1658,7 +1658,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sosStatusLabelFailedLocal =>
-      'Failed to Reach Backend (Prepared Locally)';
+      'Server Unavailable (Prepared Locally)';
 
   @override
   String sosStatusLabelHandedOff(String channel) {

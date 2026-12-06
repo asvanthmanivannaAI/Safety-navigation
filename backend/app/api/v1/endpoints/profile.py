@@ -18,6 +18,7 @@ from app.schemas.auth import (
     RouteHistoryItem,
     UserDataSnapshotResponse,
 )
+from app.services.admin_audit_service import AdminAuditService
 from app.services.user_service import UserService
 
 router = APIRouter()
@@ -68,7 +69,19 @@ def sync_emergency_contacts(
     db: Optional[Session] = Depends(get_optional_db),
 ):
     try:
-        return UserService.sync_contacts(user_id, request, db=db)
+        items = UserService.sync_contacts(user_id, request, db=db)
+        AdminAuditService.record_event(
+            category="contacts_sync",
+            action="sync_emergency_contacts",
+            outcome="success",
+            actor_type="user",
+            actor_id=user_id,
+            target_type="emergency_contacts",
+            target_id=user_id,
+            summary=f"Synchronized {len(items)} trusted emergency contacts.",
+            db=db,
+        )
+        return items
     except KeyError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc))
 
