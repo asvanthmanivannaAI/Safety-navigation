@@ -39,7 +39,17 @@ def test_health_includes_database_and_ai_readiness():
     assert "model" in data["ai"]
 
 
-def test_auth_profile_contacts_and_consent_gated_history_with_sqlite(tmp_path):
+def test_auth_profile_contacts_and_consent_gated_history_with_sqlite(tmp_path, monkeypatch):
+    from app.services.email_service import EmailDeliveryResult, EmailService
+
+    captured_codes: list[str] = []
+
+    def _fake_send_verification(*, to_email: str, full_name: str, code: str, expires_minutes: int = 30):
+        captured_codes.append(code)
+        return EmailDeliveryResult(sent=True, provider="brevo")
+
+    monkeypatch.setattr(EmailService, "send_verification_code", _fake_send_verification)
+
     SessionLocal, engine = _sqlite_session_factory(tmp_path)
 
     def _override_db():
@@ -53,7 +63,7 @@ def test_auth_profile_contacts_and_consent_gated_history_with_sqlite(tmp_path):
     try:
         client = TestClient(app)
 
-        # Register
+        # Register (unverified, no JWT issued yet)
         reg = client.post(
             "/api/v1/auth/register",
             json={
@@ -66,9 +76,19 @@ def test_auth_profile_contacts_and_consent_gated_history_with_sqlite(tmp_path):
         )
         assert reg.status_code == 201
         auth_data = reg.json()
-        token = auth_data["access_token"]
+        assert auth_data["access_token"] is None
+        assert auth_data["verification_required"] is True
         assert auth_data["user"]["email"] == "ananya@example.com"
         assert auth_data["user"]["preferred_language"] == "ta"
+
+        # Verify email -> issues JWT
+        verify = client.post(
+            "/api/v1/auth/verify-email",
+            json={"email": "ananya@example.com", "code": captured_codes[-1]},
+        )
+        assert verify.status_code == 200
+        token = verify.json()["access_token"]
+        assert token
 
         # Duplicate email rejected
         dup = client.post(
@@ -168,7 +188,16 @@ def test_auth_profile_contacts_and_consent_gated_history_with_sqlite(tmp_path):
         engine.dispose()
 
 
-def test_auth_in_memory_fallback():
+def test_auth_in_memory_fallback(monkeypatch):
+    from app.services.email_service import EmailDeliveryResult, EmailService
+
+    captured_codes: list[str] = []
+
+    def _fake_send_verification(*, to_email: str, full_name: str, code: str, expires_minutes: int = 30):
+        captured_codes.append(code)
+        return EmailDeliveryResult(sent=True, provider="brevo")
+
+    monkeypatch.setattr(EmailService, "send_verification_code", _fake_send_verification)
     UserService.clear_in_memory()
 
     def _no_db():
@@ -186,7 +215,13 @@ def test_auth_in_memory_fallback():
             },
         )
         assert reg.status_code == 201
-        token = reg.json()["access_token"]
+        assert reg.json()["access_token"] is None
+        verify = client.post(
+            "/api/v1/auth/verify-email",
+            json={"email": "guest_sync@example.com", "code": captured_codes[-1]},
+        )
+        assert verify.status_code == 200
+        token = verify.json()["access_token"]
         me = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"})
         assert me.status_code == 200
         assert me.json()["email"] == "guest_sync@example.com"

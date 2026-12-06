@@ -2423,4 +2423,93 @@ class AppLocalizationsTe extends AppLocalizations {
   String mapOsmHoursLabel(String hours) {
     return 'OSM సమయాలు: $hours';
   }
+
+  @override
+  String get verifyEmailTitle => 'మీ ఇమెయిల్‌ను ధృవీకరించండి';
+
+  @override
+  String get verifyEmailHeading => 'ధృవీకరణ కోడ్‌ను నమోదు చేయండి';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return '$email కు పంపిన 6-అంకెల ధృవీకరణ కోడ్‌ను నమోదు చేయండి';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => '6-అంకెల ధృవీకరణ కోడ్';
+
+  @override
+  String get verifyEmailCodeError =>
+      'దయచేసి 6-అంకెల సంఖ్యా కోడ్‌ను నమోదు చేయండి';
+
+  @override
+  String get verifyEmailSubmitBtn => 'ధృవీకరించి కొనసాగండి';
+
+  @override
+  String get verifyEmailResendBtn => 'కోడ్‌ను మళ్లీ పంపండి';
+
+  @override
+  String verifyEmailResendCooldown(int seconds) {
+    return '$secondsసెలో మళ్లీ పంపండి';
+  }
+
+  @override
+  String get verifyEmailSuccessMsg =>
+      'ఇమెయిల్ ధృవీకరించబడింది! సైన్ ఇన్ అవుతోంది...';
+
+  @override
+  String get loginVerifyAccountAction => 'ఇమెయిల్ ధృవీకరించండి';
+
+  @override
+  String get forgotPasswordTitle => 'పాస్‌వర్డ్ రీసెట్ చేయండి';
+
+  @override
+  String get forgotPasswordHeading => 'పాస్‌వర్డ్ మర్చిపోయారా?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      '6-అంకెల పాస్‌వర్డ్ రీసెట్ కోడ్ పొందడానికి మీ ఖాతా ఇమెయిల్‌ను నమోదు చేయండి.';
+
+  @override
+  String get forgotPasswordSendBtn => 'రీసెట్ కోడ్ పంపండి';
+
+  @override
+  String get forgotPasswordCodeSentMsg =>
+      'ఈ ఇమెయిల్‌కు ఖాతా ఉంటే, పాస్‌వర్డ్ రీసెట్ కోడ్ పంపబడింది.';
+
+  @override
+  String get forgotPasswordResetHeading => 'కొత్త పాస్‌వర్డ్ సెట్ చేయండి';
+
+  @override
+  String forgotPasswordResetSubtitle(String email) {
+    return '$email కు పంపిన 6-అంకెల కోడ్‌ను నమోదు చేసి కొత్త పాస్‌వర్డ్‌ను ఎంచుకోండి.';
+  }
+
+  @override
+  String get forgotPasswordCodeLabel => '6-అంకెల రీసెట్ కోడ్';
+
+  @override
+  String get forgotPasswordNewPasswordLabel => 'కొత్త పాస్‌వర్డ్';
+
+  @override
+  String get forgotPasswordConfirmPasswordLabel =>
+      'కొత్త పాస్‌వర్డ్‌ను నిర్ధారించండి';
+
+  @override
+  String get forgotPasswordPasswordLengthError =>
+      'పాస్‌వర్డ్ కనీసం 8 అక్షరాలు ఉండాలి';
+
+  @override
+  String get forgotPasswordPasswordMismatchError =>
+      'పాస్‌వర్డ్‌లు సరిపోలడం లేదు';
+
+  @override
+  String get forgotPasswordResetBtn => 'పాస్‌వర్డ్ రీసెట్ చేయండి';
+
+  @override
+  String get forgotPasswordResetSuccessMsg =>
+      'పాస్‌వర్డ్ విజయవంతంగా రీసెట్ చేయబడింది. దయచేసి మీ కొత్త పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి.';
+
+  @override
+  String get forgotPasswordChangeEmailBtn => 'వేరే ఇమెయిల్ ఉపయోగించండి';
 }

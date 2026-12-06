@@ -4269,6 +4269,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OSM Hours: {hours}'**
   String mapOsmHoursLabel(String hours);
+
+  /// No description provided for @verifyEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Your Email'**
+  String get verifyEmailTitle;
+
+  /// No description provided for @verifyEmailHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Verification Code'**
+  String get verifyEmailHeading;
+
+  /// No description provided for @verifyEmailSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit verification code sent to {email}'**
+  String verifyEmailSubtitle(String email);
+
+  /// No description provided for @verifyEmailCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-Digit Verification Code'**
+  String get verifyEmailCodeLabel;
+
+  /// No description provided for @verifyEmailCodeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the 6-digit numeric code'**
+  String get verifyEmailCodeError;
+
+  /// No description provided for @verifyEmailSubmitBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify & Continue'**
+  String get verifyEmailSubmitBtn;
+
+  /// No description provided for @verifyEmailResendBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend Code'**
+  String get verifyEmailResendBtn;
+
+  /// No description provided for @verifyEmailResendCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {seconds}s'**
+  String verifyEmailResendCooldown(int seconds);
+
+  /// No description provided for @verifyEmailSuccessMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verified! Signing you in...'**
+  String get verifyEmailSuccessMsg;
+
+  /// No description provided for @loginVerifyAccountAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Email'**
+  String get loginVerifyAccountAction;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Your Password?'**
+  String get forgotPasswordHeading;
+
+  /// No description provided for @forgotPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account email to receive a 6-digit password reset code.'**
+  String get forgotPasswordSubtitle;
+
+  /// No description provided for @forgotPasswordSendBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Code'**
+  String get forgotPasswordSendBtn;
+
+  /// No description provided for @forgotPasswordCodeSentMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for this email, a password reset code has been sent.'**
+  String get forgotPasswordCodeSentMsg;
+
+  /// No description provided for @forgotPasswordResetHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Set New Password'**
+  String get forgotPasswordResetHeading;
+
+  /// No description provided for @forgotPasswordResetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to {email} and choose a new password.'**
+  String forgotPasswordResetSubtitle(String email);
+
+  /// No description provided for @forgotPasswordCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-Digit Reset Code'**
+  String get forgotPasswordCodeLabel;
+
+  /// No description provided for @forgotPasswordNewPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get forgotPasswordNewPasswordLabel;
+
+  /// No description provided for @forgotPasswordConfirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm New Password'**
+  String get forgotPasswordConfirmPasswordLabel;
+
+  /// No description provided for @forgotPasswordPasswordLengthError.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get forgotPasswordPasswordLengthError;
+
+  /// No description provided for @forgotPasswordPasswordMismatchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get forgotPasswordPasswordMismatchError;
+
+  /// No description provided for @forgotPasswordResetBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get forgotPasswordResetBtn;
+
+  /// No description provided for @forgotPasswordResetSuccessMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset successfully. Please sign in with your new password.'**
+  String get forgotPasswordResetSuccessMsg;
+
+  /// No description provided for @forgotPasswordChangeEmailBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different email'**
+  String get forgotPasswordChangeEmailBtn;
 }
 
 class _AppLocalizationsDelegate

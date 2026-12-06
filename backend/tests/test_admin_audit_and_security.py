@@ -109,7 +109,17 @@ def test_admin_logs_reject_anonymous_ordinary_users_and_moderators(sqlite_test_d
 
 
 def test_admin_logs_record_events_without_secrets_and_support_filters(sqlite_test_db, monkeypatch):
-    # 1. Registration & failed login & successful login
+    from app.services.email_service import EmailDeliveryResult, EmailService
+
+    captured_codes: list[str] = []
+
+    def _fake_send_verification(*, to_email: str, full_name: str, code: str, expires_minutes: int = 30):
+        captured_codes.append(code)
+        return EmailDeliveryResult(sent=True, provider="brevo")
+
+    monkeypatch.setattr(EmailService, "send_verification_code", _fake_send_verification)
+
+    # 1. Registration & email verification & failed login & successful login
     reg = client.post(
         "/api/v1/auth/register",
         json={
@@ -119,7 +129,15 @@ def test_admin_logs_record_events_without_secrets_and_support_filters(sqlite_tes
         },
     )
     assert reg.status_code == 201
-    token = reg.json()["access_token"]
+    assert reg.json()["access_token"] is None
+    assert reg.json()["verification_required"] is True
+
+    verified = client.post(
+        "/api/v1/auth/verify-email",
+        json={"email": "meera@example.com", "code": captured_codes[-1]},
+    )
+    assert verified.status_code == 200
+    token = verified.json()["access_token"]
 
     bad_login = client.post(
         "/api/v1/auth/login",
@@ -173,7 +191,13 @@ def test_admin_logs_record_events_without_secrets_and_support_filters(sqlite_tes
             "full_name": "Other User",
         },
     )
-    other_token = other.json()["access_token"]
+    assert other.status_code == 201
+    other_verified = client.post(
+        "/api/v1/auth/verify-email",
+        json={"email": "other@example.com", "code": captured_codes[-1]},
+    )
+    assert other_verified.status_code == 200
+    other_token = other_verified.json()["access_token"]
     assert (
         client.get(
             f"/api/v1/sos/{alert_id}",
@@ -281,6 +305,21 @@ def test_production_secret_validation_rejects_defaults(monkeypatch):
         settings.validate_production_secrets()
 
     monkeypatch.setattr(settings, "ADMIN_API_KEY", "prod-admin-secret-strong-value-123456")
+    monkeypatch.setattr(settings, "EMAIL_PROVIDER", "disabled")
+    with pytest.raises(RuntimeError, match="SAFEROUTE_EMAIL_PROVIDER"):
+        settings.validate_production_secrets()
+
+    monkeypatch.setattr(settings, "EMAIL_PROVIDER", "brevo")
+    monkeypatch.setattr(settings, "EMAIL_API_KEY", "")
+    with pytest.raises(RuntimeError, match="SAFEROUTE_EMAIL_API_KEY"):
+        settings.validate_production_secrets()
+
+    monkeypatch.setattr(settings, "EMAIL_API_KEY", "xkeysib-prod-key-123456")
+    monkeypatch.setattr(settings, "EMAIL_FROM", "invalid-email")
+    with pytest.raises(RuntimeError, match="SAFEROUTE_EMAIL_FROM"):
+        settings.validate_production_secrets()
+
+    monkeypatch.setattr(settings, "EMAIL_FROM", "noreply@saferoute.app")
     settings.validate_production_secrets()
 
 
@@ -288,6 +327,7 @@ def test_app_startup_validates_production_secrets_only_in_production(monkeypatch
     # Non-production startup succeeds even with dev/empty secrets
     monkeypatch.setattr(settings, "ENVIRONMENT", "development")
     monkeypatch.setattr(settings, "ADMIN_API_KEY", "")
+    monkeypatch.setattr(settings, "EMAIL_PROVIDER", "disabled")
     with TestClient(app) as c:
         assert c.get("/api/v1/health/").status_code == 200
 
@@ -302,7 +342,10 @@ def test_app_startup_validates_production_secrets_only_in_production(monkeypatch
     assert "SAFEROUTE_ADMIN_KEY" in str(exc_info.value)
     assert "weak-secret" not in str(exc_info.value)
 
-    # Production startup succeeds when all secrets are strong
+    # Production startup succeeds when all secrets and Brevo config are strong
     monkeypatch.setattr(settings, "ADMIN_API_KEY", "prod-admin-secret-strong-value-123456")
+    monkeypatch.setattr(settings, "EMAIL_PROVIDER", "brevo")
+    monkeypatch.setattr(settings, "EMAIL_API_KEY", "xkeysib-prod-key-123456")
+    monkeypatch.setattr(settings, "EMAIL_FROM", "noreply@saferoute.app")
     with TestClient(app) as c:
         assert c.get("/api/v1/health/").status_code == 200

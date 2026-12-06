@@ -39,14 +39,41 @@ class UserSummary(BaseModel):
     full_name: str
     phone: Optional[str] = None
     preferred_language: str = "en"
+    email_verified: bool = False
     created_at: datetime
 
 
 class AuthResponse(BaseModel):
-    access_token: str
+    access_token: Optional[str] = None
     token_type: str = "bearer"
-    expires_in_seconds: int
+    expires_in_seconds: int = 0
+    verification_required: bool = False
+    email_sent: bool = False
+    message: Optional[str] = None
     user: UserSummary
+
+
+class VerifyEmailRequest(BaseModel):
+    email: str = Field(..., min_length=5, max_length=255)
+    code: str = Field(..., min_length=6, max_length=12)
+
+
+class ResendVerificationRequest(BaseModel):
+    email: str = Field(..., min_length=5, max_length=255)
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: str = Field(..., min_length=5, max_length=255)
+
+
+class ResetPasswordRequest(BaseModel):
+    email: str = Field(..., min_length=5, max_length=255)
+    code: str = Field(..., min_length=6, max_length=12)
+    new_password: str = Field(..., min_length=8, max_length=128)
+
+
+class GenericAuthMessageResponse(BaseModel):
+    message: str
 
 
 class ProfileUpdateRequest(BaseModel):

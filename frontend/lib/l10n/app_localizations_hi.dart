@@ -2422,4 +2422,90 @@ class AppLocalizationsHi extends AppLocalizations {
   String mapOsmHoursLabel(String hours) {
     return 'OSM समय: $hours';
   }
+
+  @override
+  String get verifyEmailTitle => 'अपना ईमेल सत्यापित करें';
+
+  @override
+  String get verifyEmailHeading => 'सत्यापन कोड दर्ज करें';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return '$email पर भेजा गया 6-अंकीय सत्यापन कोड दर्ज करें';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => '6-अंकीय सत्यापन कोड';
+
+  @override
+  String get verifyEmailCodeError => 'कृपया 6-अंकीय संख्यात्मक कोड दर्ज करें';
+
+  @override
+  String get verifyEmailSubmitBtn => 'सत्यापित करें और जारी रखें';
+
+  @override
+  String get verifyEmailResendBtn => 'कोड पुनः भेजें';
+
+  @override
+  String verifyEmailResendCooldown(int seconds) {
+    return '${seconds}s में पुनः भेजें';
+  }
+
+  @override
+  String get verifyEmailSuccessMsg =>
+      'ईमेल सत्यापित हो गया! साइन इन किया जा रहा है...';
+
+  @override
+  String get loginVerifyAccountAction => 'ईमेल सत्यापित करें';
+
+  @override
+  String get forgotPasswordTitle => 'पासवर्ड रीसेट करें';
+
+  @override
+  String get forgotPasswordHeading => 'अपना पासवर्ड भूल गए?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      '6-अंकीय पासवर्ड रीसेट कोड प्राप्त करने के लिए अपना खाता ईमेल दर्ज करें।';
+
+  @override
+  String get forgotPasswordSendBtn => 'रीसेट कोड भेजें';
+
+  @override
+  String get forgotPasswordCodeSentMsg =>
+      'यदि इस ईमेल के लिए कोई खाता मौजूद है, तो पासवर्ड रीसेट कोड भेज दिया गया है।';
+
+  @override
+  String get forgotPasswordResetHeading => 'नया पासवर्ड सेट करें';
+
+  @override
+  String forgotPasswordResetSubtitle(String email) {
+    return '$email पर भेजा गया 6-अंकीय कोड दर्ज करें और नया पासवर्ड चुनें।';
+  }
+
+  @override
+  String get forgotPasswordCodeLabel => '6-अंकीय रीसेट कोड';
+
+  @override
+  String get forgotPasswordNewPasswordLabel => 'नया पासवर्ड';
+
+  @override
+  String get forgotPasswordConfirmPasswordLabel => 'नया पासवर्ड पुष्टि करें';
+
+  @override
+  String get forgotPasswordPasswordLengthError =>
+      'पासवर्ड कम से कम 8 अक्षरों का होना चाहिए';
+
+  @override
+  String get forgotPasswordPasswordMismatchError => 'पासवर्ड मेल नहीं खाते';
+
+  @override
+  String get forgotPasswordResetBtn => 'पासवर्ड रीसेट करें';
+
+  @override
+  String get forgotPasswordResetSuccessMsg =>
+      'पासवर्ड सफलतापूर्वक रीसेट हो गया। कृपया अपने नए पासवर्ड से साइन इन करें।';
+
+  @override
+  String get forgotPasswordChangeEmailBtn => 'दूसरा ईमेल उपयोग करें';
 }

@@ -13,6 +13,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/common/safe_common_widgets.dart';
 import '../main_navigation.dart';
 import 'login_screen.dart';
+import 'verify_email_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   final http.Client? httpClient;
@@ -107,6 +108,30 @@ class _RegisterScreenState extends State<RegisterScreen> {
       );
       return;
     }
+    if (result.requiresVerification) {
+      Navigator.push(
+        context,
+        safeFadeSlideRoute(
+          VerifyEmailScreen(
+            email: _emailController.text.trim().toLowerCase(),
+            initialMessage: result.message,
+            httpClient: widget.httpClient,
+          ),
+        ),
+      );
+      return;
+    }
+
+    if (!AuthService.instance.isAuthenticated) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Verification is required before signing in.'),
+          backgroundColor: AppTheme.alertRed,
+        ),
+      );
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       safeFadeSlideRoute(const MainNavigation()),

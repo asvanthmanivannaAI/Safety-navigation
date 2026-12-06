@@ -12,7 +12,9 @@ import '../../services/language_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common/safe_common_widgets.dart';
 import '../main_navigation.dart';
+import 'forgot_password_screen.dart';
 import 'register_screen.dart';
+import 'verify_email_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   final http.Client? httpClient;
@@ -78,6 +80,8 @@ class _LoginScreenState extends State<LoginScreen> {
           _isBackendOnline = false;
         }
       });
+      final submittedEmail = _emailController.text.trim().toLowerCase();
+      final l10n = LocaleController.l10nOf(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -85,6 +89,25 @@ class _LoginScreenState extends State<LoginScreen> {
                 'Sign-in failed. A live backend connection is required.',
           ),
           backgroundColor: AppTheme.alertRed,
+          action: result.requiresVerification
+              ? SnackBarAction(
+                  label: l10n.loginVerifyAccountAction,
+                  textColor: Colors.white,
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      safeFadeSlideRoute(
+                        VerifyEmailScreen(
+                          email: submittedEmail,
+                          initialMessage: result.errorMessage,
+                          httpClient: widget.httpClient,
+                          initialCooldownSeconds: 0,
+                        ),
+                      ),
+                    );
+                  },
+                )
+              : null,
         ),
       );
       return;
@@ -247,11 +270,14 @@ class _LoginScreenState extends State<LoginScreen> {
                           Align(
                             alignment: Alignment.centerRight,
                             child: TextButton(
+                              key: const ValueKey('login_forgot_password_btn'),
                               onPressed: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      l10n.loginForgotPasswordDemoMsg,
+                                Navigator.push(
+                                  context,
+                                  safeFadeSlideRoute(
+                                    ForgotPasswordScreen(
+                                      initialEmail: _emailController.text,
+                                      httpClient: widget.httpClient,
                                     ),
                                   ),
                                 );

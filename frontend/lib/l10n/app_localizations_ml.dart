@@ -2432,4 +2432,92 @@ class AppLocalizationsMl extends AppLocalizations {
   String mapOsmHoursLabel(String hours) {
     return 'OSM സമയം: $hours';
   }
+
+  @override
+  String get verifyEmailTitle => 'ഇമെയിൽ സ്ഥിരീകരിക്കുക';
+
+  @override
+  String get verifyEmailHeading => 'സ്ഥിരീകരണ കോഡ് നൽകുക';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return '$email വിലാസത്തിലേക്ക് അയച്ച 6-അക്ക സ്ഥിരീകരണ കോഡ് നൽകുക';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => '6-അക്ക സ്ഥിരീകരണ കോഡ്';
+
+  @override
+  String get verifyEmailCodeError => 'ദയവായി 6-അക്ക അക്ക കോഡ് നൽകുക';
+
+  @override
+  String get verifyEmailSubmitBtn => 'സ്ഥിരീകരിച്ച് തുടരുക';
+
+  @override
+  String get verifyEmailResendBtn => 'കോഡ് വീണ്ടും അയക്കുക';
+
+  @override
+  String verifyEmailResendCooldown(int seconds) {
+    return '$secondsസെ കഴിഞ്ഞു വീണ്ടും അയക്കുക';
+  }
+
+  @override
+  String get verifyEmailSuccessMsg =>
+      'ഇമെയിൽ സ്ഥിരീകരിച്ചു! സൈൻ ഇൻ ചെയ്യുന്നു...';
+
+  @override
+  String get loginVerifyAccountAction => 'ഇമെയിൽ സ്ഥിരീകരിക്കുക';
+
+  @override
+  String get forgotPasswordTitle => 'പാസ്‌വേഡ് പുനഃസജ്ജമാക്കുക';
+
+  @override
+  String get forgotPasswordHeading => 'പാസ്‌വേഡ് മറന്നോ?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      '6-അക്ക പാസ്‌വേഡ് പുനഃസജ്ജീകരണ കോഡ് ലഭിക്കാൻ നിങ്ങളുടെ അക്കൗണ്ട് ഇമെയിൽ നൽകുക.';
+
+  @override
+  String get forgotPasswordSendBtn => 'റീസെറ്റ് കോഡ് അയക്കുക';
+
+  @override
+  String get forgotPasswordCodeSentMsg =>
+      'ഈ ഇമെയിലിൽ ഒരു അക്കൗണ്ട് ഉണ്ടെങ്കിൽ, പാസ്‌വേഡ് റീസെറ്റ് കോഡ് അയച്ചിട്ടുണ്ട്.';
+
+  @override
+  String get forgotPasswordResetHeading => 'പുതിയ പാസ്‌വേഡ് നൽകുക';
+
+  @override
+  String forgotPasswordResetSubtitle(String email) {
+    return '$email വിലാസത്തിലേക്ക് അയച്ച 6-അക്ക കോഡ് നൽകി പുതിയ പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക.';
+  }
+
+  @override
+  String get forgotPasswordCodeLabel => '6-അക്ക റീസെറ്റ് കോഡ്';
+
+  @override
+  String get forgotPasswordNewPasswordLabel => 'പുതിയ പാസ്‌വേഡ്';
+
+  @override
+  String get forgotPasswordConfirmPasswordLabel =>
+      'പുതിയ പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക';
+
+  @override
+  String get forgotPasswordPasswordLengthError =>
+      'പാസ്‌വേഡിൽ കുറഞ്ഞത് 8 അക്ഷരങ്ങൾ വേണം';
+
+  @override
+  String get forgotPasswordPasswordMismatchError =>
+      'പാസ്‌വേഡുകൾ പൊരുത്തപ്പെടുന്നില്ല';
+
+  @override
+  String get forgotPasswordResetBtn => 'പാസ്‌വേഡ് പുനഃസജ്ജമാക്കുക';
+
+  @override
+  String get forgotPasswordResetSuccessMsg =>
+      'പാസ്‌വേഡ് വിജയകരമായി പുനഃസജ്ജമാക്കി. പുതിയ പാസ്‌വേഡ് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.';
+
+  @override
+  String get forgotPasswordChangeEmailBtn => 'മറ്റൊരു ഇമെയിൽ ഉപയോഗിക്കുക';
 }

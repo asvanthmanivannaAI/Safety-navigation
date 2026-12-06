@@ -1130,5 +1130,51 @@
         "type": "String"
       }
     }
-  }
+  },
+  "verifyEmailTitle": "Verify Your Email",
+  "verifyEmailHeading": "Enter Verification Code",
+  "verifyEmailSubtitle": "Enter the 6-digit verification code sent to {email}",
+  "@verifyEmailSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyEmailCodeLabel": "6-Digit Verification Code",
+  "verifyEmailCodeError": "Please enter the 6-digit numeric code",
+  "verifyEmailSubmitBtn": "Verify & Continue",
+  "verifyEmailResendBtn": "Resend Code",
+  "verifyEmailResendCooldown": "Resend in {seconds}s",
+  "@verifyEmailResendCooldown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verifyEmailSuccessMsg": "Email verified! Signing you in...",
+  "loginVerifyAccountAction": "Verify Email",
+  "forgotPasswordTitle": "Reset Password",
+  "forgotPasswordHeading": "Forgot Your Password?",
+  "forgotPasswordSubtitle": "Enter your account email to receive a 6-digit password reset code.",
+  "forgotPasswordSendBtn": "Send Reset Code",
+  "forgotPasswordCodeSentMsg": "If an account exists for this email, a password reset code has been sent.",
+  "forgotPasswordResetHeading": "Set New Password",
+  "forgotPasswordResetSubtitle": "Enter the 6-digit code sent to {email} and choose a new password.",
+  "@forgotPasswordResetSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotPasswordCodeLabel": "6-Digit Reset Code",
+  "forgotPasswordNewPasswordLabel": "New Password",
+  "forgotPasswordConfirmPasswordLabel": "Confirm New Password",
+  "forgotPasswordPasswordLengthError": "Password must be at least 8 characters",
+  "forgotPasswordPasswordMismatchError": "Passwords do not match",
+  "forgotPasswordResetBtn": "Reset Password",
+  "forgotPasswordResetSuccessMsg": "Password reset successfully. Please sign in with your new password.",
+  "forgotPasswordChangeEmailBtn": "Use a different email"
 }

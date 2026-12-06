@@ -2426,4 +2426,91 @@ class AppLocalizationsKn extends AppLocalizations {
   String mapOsmHoursLabel(String hours) {
     return 'OSM ಸಮಯ: $hours';
   }
+
+  @override
+  String get verifyEmailTitle => 'ನಿಮ್ಮ ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ';
+
+  @override
+  String get verifyEmailHeading => 'ಪರಿಶೀಲನಾ ಕೋಡ್ ನಮೂದಿಸಿ';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return '$email ಗೆ ಕಳುಹಿಸಲಾದ 6-ಅಂಕಿಯ ಪರಿಶೀಲನಾ ಕೋಡ್ ನಮೂದಿಸಿ';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => '6-ಅಂಕಿಯ ಪರಿಶೀಲನಾ ಕೋಡ್';
+
+  @override
+  String get verifyEmailCodeError => 'ದಯವಿಟ್ಟು 6-ಅಂಕಿಯ ಸಂಖ್ಯೆಯ ಕೋಡ್ ನಮೂದಿಸಿ';
+
+  @override
+  String get verifyEmailSubmitBtn => 'ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮುಂದುವರಿಸಿ';
+
+  @override
+  String get verifyEmailResendBtn => 'ಕೋಡ್ ಮರುಕಳುಹಿಸಿ';
+
+  @override
+  String verifyEmailResendCooldown(int seconds) {
+    return '$secondsಸೆ ನಂತರ ಮರುಕಳುಹಿಸಿ';
+  }
+
+  @override
+  String get verifyEmailSuccessMsg =>
+      'ಇಮೇಲ್ ಪರಿಶೀಲಿಸಲಾಗಿದೆ! ಸೈನ್ ಇನ್ ಆಗುತ್ತಿದೆ...';
+
+  @override
+  String get loginVerifyAccountAction => 'ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ';
+
+  @override
+  String get forgotPasswordTitle => 'ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ';
+
+  @override
+  String get forgotPasswordHeading => 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರುವಿರಾ?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      '6-ಅಂಕಿಯ ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ಕೋಡ್ ಪಡೆಯಲು ನಿಮ್ಮ ಖಾತೆಯ ಇಮೇಲ್ ನಮೂದಿಸಿ.';
+
+  @override
+  String get forgotPasswordSendBtn => 'ಮರುಹೊಂದಿಸುವ ಕೋಡ್ ಕಳುಹಿಸಿ';
+
+  @override
+  String get forgotPasswordCodeSentMsg =>
+      'ಈ ಇಮೇಲ್‌ಗೆ ಖಾತೆ ಅಸ್ತಿತ್ವದಲ್ಲಿದ್ದರೆ, ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸುವ ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿದೆ.';
+
+  @override
+  String get forgotPasswordResetHeading => 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ';
+
+  @override
+  String forgotPasswordResetSubtitle(String email) {
+    return '$email ಗೆ ಕಳುಹಿಸಿದ 6-ಅಂಕಿಯ ಕೋಡ್ ನಮೂದಿಸಿ ಮತ್ತು ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ.';
+  }
+
+  @override
+  String get forgotPasswordCodeLabel => '6-ಅಂಕಿಯ ಮರುಹೊಂದಿಸುವ ಕೋಡ್';
+
+  @override
+  String get forgotPasswordNewPasswordLabel => 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್';
+
+  @override
+  String get forgotPasswordConfirmPasswordLabel => 'ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ';
+
+  @override
+  String get forgotPasswordPasswordLengthError =>
+      'ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳಾಗಿರಬೇಕು';
+
+  @override
+  String get forgotPasswordPasswordMismatchError =>
+      'ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ';
+
+  @override
+  String get forgotPasswordResetBtn => 'ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ';
+
+  @override
+  String get forgotPasswordResetSuccessMsg =>
+      'ಪಾಸ್‌ವರ್ಡ್ ಯಶಸ್ವಿಯಾಗಿ ಮರುಹೊಂದಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.';
+
+  @override
+  String get forgotPasswordChangeEmailBtn => 'ಬೇರೆ ಇಮೇಲ್ ಬಳಸಿ';
 }

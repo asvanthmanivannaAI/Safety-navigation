@@ -103,24 +103,48 @@ void main() {
     expect(res.errorMessage, contains('already exists'));
   });
 
-  test('AuthService.register persists user details without password, restoreSession loads it, fetchProfile updates it, and logout clears it', () async {
+  test('AuthService.register requiring verification does not create a session until verifyEmail succeeds, restoreSession loads it, fetchProfile updates it, and logout clears it', () async {
     final registerClient = MockClient((request) async {
-      expect(request.url.path, endsWith('/auth/register'));
+      if (request.url.path.endsWith('/auth/register')) {
+        return http.Response(
+          jsonEncode({
+            'access_token': null,
+            'token_type': 'bearer',
+            'expires_in_seconds': 0,
+            'verification_required': true,
+            'email_sent': true,
+            'message': 'Account created. Check your email for the 6-digit verification code.',
+            'user': {
+              'id': 'usr_asvanth',
+              'email': 'asvanth@example.com',
+              'full_name': 'Asvanth Kumar',
+              'phone': '+91 90000 12345',
+              'preferred_language': 'en',
+              'email_verified': false,
+              'created_at': '2026-12-05T00:00:00Z',
+            },
+          }),
+          201,
+        );
+      }
+      expect(request.url.path, endsWith('/auth/verify-email'));
       return http.Response(
         jsonEncode({
           'access_token': 'reg.jwt.token',
           'token_type': 'bearer',
           'expires_in_seconds': 3600,
+          'verification_required': false,
           'user': {
             'id': 'usr_asvanth',
             'email': 'asvanth@example.com',
             'full_name': 'Asvanth Kumar',
             'phone': '+91 90000 12345',
             'preferred_language': 'en',
+            'email_verified': true,
             'created_at': '2026-12-05T00:00:00Z',
           },
         }),
-        201,
+        200,
       );
     });
 
@@ -132,13 +156,25 @@ void main() {
       client: registerClient,
     );
     expect(reg.success, isTrue);
-    expect(reg.isOfflineDemo, isFalse);
+    expect(reg.requiresVerification, isTrue);
+    expect(reg.session, isNull);
+    expect(AuthService.instance.isAuthenticated, isFalse);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('saferoute_auth_session_v1'), isNull);
+
+    final verified = await AuthService.instance.verifyEmail(
+      email: 'asvanth@example.com',
+      code: '123456',
+      client: registerClient,
+    );
+    expect(verified.success, isTrue);
+    expect(verified.isOfflineDemo, isFalse);
     expect(AuthService.instance.isAuthenticated, isTrue);
     expect(AuthService.instance.currentSession?.fullName, 'Asvanth Kumar');
     expect(AuthService.instance.currentSession?.firstName, 'Asvanth');
     expect(AuthService.instance.currentSession?.initials, 'AK');
 
-    final prefs = await SharedPreferences.getInstance();
     final storedRaw = prefs.getString('saferoute_auth_session_v1');
     expect(storedRaw, isNotNull);
     expect(storedRaw, contains('Asvanth Kumar'));

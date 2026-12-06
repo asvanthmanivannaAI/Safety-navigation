@@ -129,6 +129,42 @@ def verify_secret_token(
     )
 
 
+def generate_six_digit_code() -> str:
+    """Generate a cryptographically random 6-digit numeric code."""
+    return f"{secrets.randbelow(1_000_000):06d}"
+
+
+def hash_action_token(
+    code: str,
+    *,
+    purpose: str,
+    user_id: str,
+    secret_key: str,
+) -> str:
+    """Hash a short-lived verification/reset code using HMAC-SHA256."""
+    normalized = (code or "").strip()
+    message = f"{purpose}:{user_id}:{normalized}".encode("utf-8")
+    return hmac.new(secret_key.encode("utf-8"), message, hashlib.sha256).hexdigest()
+
+
+def verify_action_token_hash(
+    code: str,
+    expected_hash: str,
+    *,
+    purpose: str,
+    user_id: str,
+    secret_key: str,
+) -> bool:
+    """Constant-time verification of a hashed verification/reset code."""
+    candidate = hash_action_token(
+        code,
+        purpose=purpose,
+        user_id=user_id,
+        secret_key=secret_key,
+    )
+    return hmac.compare_digest(candidate.encode("ascii"), expected_hash.encode("ascii"))
+
+
 class InMemoryRateLimiter:
     """Sliding-window per-client rate limiter (requests per 60 seconds)."""
 

@@ -2418,4 +2418,89 @@ class AppLocalizationsEn extends AppLocalizations {
   String mapOsmHoursLabel(String hours) {
     return 'OSM Hours: $hours';
   }
+
+  @override
+  String get verifyEmailTitle => 'Verify Your Email';
+
+  @override
+  String get verifyEmailHeading => 'Enter Verification Code';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return 'Enter the 6-digit verification code sent to $email';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => '6-Digit Verification Code';
+
+  @override
+  String get verifyEmailCodeError => 'Please enter the 6-digit numeric code';
+
+  @override
+  String get verifyEmailSubmitBtn => 'Verify & Continue';
+
+  @override
+  String get verifyEmailResendBtn => 'Resend Code';
+
+  @override
+  String verifyEmailResendCooldown(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get verifyEmailSuccessMsg => 'Email verified! Signing you in...';
+
+  @override
+  String get loginVerifyAccountAction => 'Verify Email';
+
+  @override
+  String get forgotPasswordTitle => 'Reset Password';
+
+  @override
+  String get forgotPasswordHeading => 'Forgot Your Password?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Enter your account email to receive a 6-digit password reset code.';
+
+  @override
+  String get forgotPasswordSendBtn => 'Send Reset Code';
+
+  @override
+  String get forgotPasswordCodeSentMsg =>
+      'If an account exists for this email, a password reset code has been sent.';
+
+  @override
+  String get forgotPasswordResetHeading => 'Set New Password';
+
+  @override
+  String forgotPasswordResetSubtitle(String email) {
+    return 'Enter the 6-digit code sent to $email and choose a new password.';
+  }
+
+  @override
+  String get forgotPasswordCodeLabel => '6-Digit Reset Code';
+
+  @override
+  String get forgotPasswordNewPasswordLabel => 'New Password';
+
+  @override
+  String get forgotPasswordConfirmPasswordLabel => 'Confirm New Password';
+
+  @override
+  String get forgotPasswordPasswordLengthError =>
+      'Password must be at least 8 characters';
+
+  @override
+  String get forgotPasswordPasswordMismatchError => 'Passwords do not match';
+
+  @override
+  String get forgotPasswordResetBtn => 'Reset Password';
+
+  @override
+  String get forgotPasswordResetSuccessMsg =>
+      'Password reset successfully. Please sign in with your new password.';
+
+  @override
+  String get forgotPasswordChangeEmailBtn => 'Use a different email';
 }

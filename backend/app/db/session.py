@@ -51,6 +51,12 @@ def get_session_factory() -> Optional[sessionmaker[Session]]:
     return _session_factory
 
 
+def SessionLocal() -> Optional[Session]:
+    """Opens a fresh request-independent SQLAlchemy Session, or None if unconfigured."""
+    factory = get_session_factory()
+    return factory() if factory is not None else None
+
+
 def reset_db_engine() -> None:
     """Disposes the cached engine and resets session factory (for tests/reconfig)."""
     global _engine, _session_factory

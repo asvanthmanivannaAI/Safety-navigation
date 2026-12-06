@@ -2449,4 +2449,92 @@ class AppLocalizationsTa extends AppLocalizations {
   String mapOsmHoursLabel(String hours) {
     return 'OSM நேரம்: $hours';
   }
+
+  @override
+  String get verifyEmailTitle => 'உங்கள் மின்னஞ்சலை சரிபார்க்கவும்';
+
+  @override
+  String get verifyEmailHeading => 'சரிபார்ப்புக் குறியீட்டை உள்ளிடவும்';
+
+  @override
+  String verifyEmailSubtitle(String email) {
+    return '$email முகவரிக்கு அனுப்பப்பட்ட 6-இலக்க சரிபார்ப்புக் குறியீட்டை உள்ளிடவும்';
+  }
+
+  @override
+  String get verifyEmailCodeLabel => '6-இலக்க சரிபார்ப்புக் குறியீடு';
+
+  @override
+  String get verifyEmailCodeError => '6-இலக்க எண் குறியீட்டை உள்ளிடவும்';
+
+  @override
+  String get verifyEmailSubmitBtn => 'சரிபார்த்து தொடரவும்';
+
+  @override
+  String get verifyEmailResendBtn => 'குறியீட்டை மீண்டும் அனுப்பு';
+
+  @override
+  String verifyEmailResendCooldown(int seconds) {
+    return '$secondsவி-இல் மீண்டும் அனுப்பு';
+  }
+
+  @override
+  String get verifyEmailSuccessMsg =>
+      'மின்னஞ்சல் சரிபார்க்கப்பட்டது! உள்நுழைகிறது...';
+
+  @override
+  String get loginVerifyAccountAction => 'மின்னஞ்சலை சரிபார்';
+
+  @override
+  String get forgotPasswordTitle => 'கடவுச்சொல்லை மீட்டமைக்கவும்';
+
+  @override
+  String get forgotPasswordHeading => 'கடவுச்சொல்லை மறந்துவிட்டீர்களா?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      '6-இலக்க கடவுச்சொல் மீட்டமைப்புக் குறியீட்டைப் பெற உங்கள் கணக்கு மின்னஞ்சலை உள்ளிடவும்.';
+
+  @override
+  String get forgotPasswordSendBtn => 'மீட்டமைப்புக் குறியீட்டை அனுப்பு';
+
+  @override
+  String get forgotPasswordCodeSentMsg =>
+      'இந்த மின்னஞ்சலுக்கு கணக்கு இருந்தால், கடவுச்சொல் மீட்டமைப்புக் குறியீடு அனுப்பப்பட்டுள்ளது.';
+
+  @override
+  String get forgotPasswordResetHeading => 'புதிய கடவுச்சொல்லை அமைக்கவும்';
+
+  @override
+  String forgotPasswordResetSubtitle(String email) {
+    return '$email முகவரிக்கு அனுப்பப்பட்ட 6-இலக்க குறியீட்டை உள்ளிட்டு புதிய கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.';
+  }
+
+  @override
+  String get forgotPasswordCodeLabel => '6-இலக்க மீட்டமைப்புக் குறியீடு';
+
+  @override
+  String get forgotPasswordNewPasswordLabel => 'புதிய கடவுச்சொல்';
+
+  @override
+  String get forgotPasswordConfirmPasswordLabel =>
+      'புதிய கடவுச்சொல்லை உறுதிப்படுத்து';
+
+  @override
+  String get forgotPasswordPasswordLengthError =>
+      'கடவுச்சொல் குறைந்தது 8 எழுத்துகள் இருக்க வேண்டும்';
+
+  @override
+  String get forgotPasswordPasswordMismatchError =>
+      'கடவுச்சொற்கள் பொருந்தவில்லை';
+
+  @override
+  String get forgotPasswordResetBtn => 'கடவுச்சொல்லை மீட்டமை';
+
+  @override
+  String get forgotPasswordResetSuccessMsg =>
+      'கடவுச்சொல் வெற்றிகரமாக மீட்டமைக்கப்பட்டது. புதிய கடவுச்சொல்லுடன் உள்நுழையவும்.';
+
+  @override
+  String get forgotPasswordChangeEmailBtn => 'வேறு மின்னஞ்சலைப் பயன்படுத்து';
 }

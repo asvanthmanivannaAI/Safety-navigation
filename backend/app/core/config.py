@@ -58,6 +58,25 @@ class Settings(BaseModel):
     AI_TIMEOUT_SECONDS: float = float(os.getenv("SAFEROUTE_AI_TIMEOUT_SECONDS", "12"))
     AI_MAX_OUTPUT_TOKENS: int = int(os.getenv("SAFEROUTE_AI_MAX_OUTPUT_TOKENS", "512"))
 
+    # Transactional Email (Brevo HTTPS API)
+    EMAIL_PROVIDER: str = os.getenv("SAFEROUTE_EMAIL_PROVIDER", "disabled").strip().lower()
+    EMAIL_API_KEY: str = os.getenv("SAFEROUTE_EMAIL_API_KEY", "").strip()
+    EMAIL_FROM: str = os.getenv("SAFEROUTE_EMAIL_FROM", "").strip()
+    EMAIL_FROM_NAME: str = os.getenv("SAFEROUTE_EMAIL_FROM_NAME", "SafeRoute").strip() or "SafeRoute"
+    EMAIL_TIMEOUT_SECONDS: float = float(os.getenv("SAFEROUTE_EMAIL_TIMEOUT_SECONDS", "10"))
+
+    def is_email_configured(self) -> bool:
+        if self.EMAIL_PROVIDER != "brevo":
+            return False
+        key = self.EMAIL_API_KEY.strip()
+        if not key:
+            return False
+        lowered = key.lower()
+        if lowered.startswith(("replace-with", "your-", "<your", "paste-")):
+            return False
+        sender = self.EMAIL_FROM.strip()
+        return bool(sender and "@" in sender)
+
     def is_ai_configured(self) -> bool:
         key = self.AI_API_KEY.strip()
         if not key:
@@ -117,5 +136,13 @@ class Settings(BaseModel):
             raise RuntimeError("SAFEROUTE_MODERATOR_KEY must be set to a strong secret in production.")
         if not self.is_admin_configured():
             raise RuntimeError("SAFEROUTE_ADMIN_KEY must be set to a strong secret in production.")
+        if self.EMAIL_PROVIDER != "brevo":
+            raise RuntimeError("SAFEROUTE_EMAIL_PROVIDER must be set to 'brevo' in production.")
+        key = self.EMAIL_API_KEY.strip()
+        if not key or key.lower().startswith(("replace-with", "your-", "<your", "paste-")):
+            raise RuntimeError("SAFEROUTE_EMAIL_API_KEY must be set to a valid key in production.")
+        sender = self.EMAIL_FROM.strip()
+        if not sender or "@" not in sender:
+            raise RuntimeError("SAFEROUTE_EMAIL_FROM must be set to a valid sender email address in production.")
 
 settings = Settings()

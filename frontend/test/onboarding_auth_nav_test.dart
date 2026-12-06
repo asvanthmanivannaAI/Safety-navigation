@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:saferoute_app/screens/auth/login_screen.dart';
 import 'package:saferoute_app/screens/auth/register_screen.dart';
+import 'package:saferoute_app/screens/auth/verify_email_screen.dart';
 import 'package:saferoute_app/screens/main_navigation.dart';
 import 'package:saferoute_app/screens/welcome_screen.dart';
 import 'package:saferoute_app/services/auth_service.dart';
@@ -165,22 +166,46 @@ void main() {
     tester.view.devicePixelRatio = 2.625;
     addTearDown(() => tester.view.resetPhysicalSize());
 
-    final registerClient = MockClient((_) async {
+    final registerClient = MockClient((request) async {
+      if (request.url.path.endsWith('/auth/register')) {
+        return http.Response(
+          jsonEncode({
+            'access_token': null,
+            'token_type': 'bearer',
+            'expires_in_seconds': 0,
+            'verification_required': true,
+            'email_sent': true,
+            'message': 'Account created. Check your email for the 6-digit verification code.',
+            'user': {
+              'id': 'usr_reg_1',
+              'email': 'asvanth@example.com',
+              'full_name': 'Asvanth K',
+              'phone': '+91 98765 43210',
+              'preferred_language': 'en',
+              'email_verified': false,
+              'created_at': '2026-12-05T00:00:00Z',
+            },
+          }),
+          201,
+        );
+      }
       return http.Response(
         jsonEncode({
           'access_token': 'jwt.reg.ok',
           'token_type': 'bearer',
           'expires_in_seconds': 3600,
+          'verification_required': false,
           'user': {
             'id': 'usr_reg_1',
             'email': 'asvanth@example.com',
             'full_name': 'Asvanth K',
             'phone': '+91 98765 43210',
             'preferred_language': 'en',
+            'email_verified': true,
             'created_at': '2026-12-05T00:00:00Z',
           },
         }),
-        201,
+        200,
       );
     });
 
@@ -209,13 +234,22 @@ void main() {
     expect(find.text('Please accept the Terms of Service to continue.'), findsOneWidget);
     expect(find.byType(RegisterScreen), findsOneWidget);
 
-    // Re-check Terms & fill valid fields -> registers and navigates
+    // Re-check Terms & fill valid fields -> navigates to VerifyEmailScreen without creating session
     await tester.tap(find.byKey(const ValueKey('register_terms_checkbox')));
     await tester.enterText(find.byKey(const ValueKey('register_name_field')), 'Asvanth K');
     await tester.enterText(find.byKey(const ValueKey('register_email_field')), 'asvanth@example.com');
     await tester.enterText(find.byKey(const ValueKey('register_phone_field')), '+91 98765 43210');
     await tester.enterText(find.byKey(const ValueKey('register_password_field')), 'password123');
     await tester.tap(find.byKey(const ValueKey('register_submit_btn')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+
+    expect(find.byType(VerifyEmailScreen), findsOneWidget);
+    expect(AuthService.instance.isAuthenticated, isFalse);
+
+    // Enter 6-digit verification code -> authenticates and navigates to MainNavigation
+    await tester.enterText(find.byKey(const ValueKey('verify_email_code_field')), '123456');
+    await tester.tap(find.byKey(const ValueKey('verify_email_submit_btn')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 350));
 
